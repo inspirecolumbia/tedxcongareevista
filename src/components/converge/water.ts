@@ -46,7 +46,8 @@ void main() {
   // The ripple that spreads from the ribbon when the wordmark closes.
   vec2 away = (q - ctr) * vec2(asp, 1.), lie = normalize(vec2(1., 1.));
   float far = length(vec2(dot(away, lie) * .55, dot(away, vec2(lie.y, -lie.x))));
-  float ring = hit < 0. ? 0. : exp(-pow((far - hit * 1.15) * 5., 2.)) * exp(-hit * 2.) * min(1., .15 + asp * .6);
+  float land = smoothstep(0., .06, hit);
+  float ring = land * exp(-pow((far - hit * 1.15) * 5., 2.)) * exp(-hit * 2.) * min(1., .15 + asp * .6);
   uv -= away / max(length(away), .02) * ring * .032;
 
   // Two copies of the flow, cross-faded, so it never visibly restarts.
@@ -66,7 +67,7 @@ void main() {
   // Light: brighter at the seam, dark in the gap while the opening waits.
   float meet = exp(-edge * edge * 60.) * .35;
   float shore = abs(edge) - gap + (l - .4) * .3 + n(q * vec2(3., 8.)) * .05;
-  float glint = (ring * .7 + (hit < 0. ? 0. : 1.1 * exp(-edge * edge * 40. - far * far * 5.) * exp(-hit * 3.4)))
+  float glint = (ring * .7 + land * 1.1 * exp(-edge * edge * 40. - far * far * 5.) * exp(-hit * 3.4))
     * (1. - smoothstep(.74, .88, q.y));
   l *= 1. + meet;
   l += (1. - l) * l * glint * 1.5;
@@ -75,7 +76,7 @@ void main() {
   vec3 grey = vec3(.93, .94, .96) * l;
   vec3 r = mix(vec3(.92, .0, .13), vec3(1., .62, .62), smoothstep(.72, 1., l)) * l * 1.25 + vec3(.05, .0, .008);
   vec3 col = grey * pow(1. - m, 1.7) + r * pow(m, .85);
-  float strike = hit < 0. ? 0. : exp(-edge * edge * 90. - dot(away, away) * 9.) * exp(-hit * 7.)
+  float strike = land * exp(-edge * edge * 90. - dot(away, away) * 9.) * exp(-hit * 7.)
     * (1. - smoothstep(.76, .88, q.y)) * smoothstep(-.17, -.07, away.y) * min(1., .4 + asp * .5);
 
   // Keep the middle and the navigation strip dark enough to read text on.
@@ -92,8 +93,11 @@ export type Water = {
   /** Resolves once the water can be drawn, or has failed and hidden itself. */
   ready: Promise<void>;
   setPlaying: (playing: boolean) => void;
-  /** Start the opening. x and y are where the ribbon closes, from 0 to 1. */
-  begin: (x: number, y: number) => void;
+  /**
+   * Start the opening. x and y are where the ribbon closes, from 0 to 1. The
+   * clock gives the seconds since the letters set off, so both stay together.
+   */
+  begin: (x: number, y: number, clock: () => number) => void;
   /** Skip to the end of the opening. */
   finish: () => void;
   destroy: () => void;
@@ -115,7 +119,7 @@ export function createWater(canvas: HTMLCanvasElement, src: string, waitForOpeni
   let visible = true;
   let running = false;
   let loaded = false;
-  let begun = false;
+  let clock: (() => number) | null = null;
   let opening = waitForOpening ? 0 : END;
   let ribbon = [0.42, 0.65];
   let time = waitForOpening ? 0 : 3;
@@ -164,9 +168,8 @@ export function createWater(canvas: HTMLCanvasElement, src: string, waitForOpeni
       running = false;
       return;
     }
-    // A frame can be stamped slightly before the moment run() or begin() was called.
-    const elapsed = Math.max(0, now - last) / 1000;
-    const dt = Math.min(0.05, elapsed);
+    // A frame can be stamped slightly before the moment run() was called.
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
     last = now;
     // Drop the resolution when the device cannot keep up.
     slowFrames = dt >= 0.045 ? slowFrames + 1 : 0;
@@ -175,7 +178,7 @@ export function createWater(canvas: HTMLCanvasElement, src: string, waitForOpeni
       slowFrames = 0;
     }
     if (!document.hidden) {
-      if (begun && opening < END) opening += Math.min(0.25, elapsed);
+      if (clock && opening < END) opening = clock();
       const rush = opening >= END ? 0 : opening < HIT ? 5 - (3 * opening) / HIT : 2 * Math.exp(-(opening - HIT) * 3);
       time += dt * (opening >= END ? 1 : (1 + rush) * (canvas.width < canvas.height ? 0.5 : 1));
       const follow = 1 - Math.exp(-dt * 3);
@@ -246,24 +249,27 @@ export function createWater(canvas: HTMLCanvasElement, src: string, waitForOpeni
     }
     canvas.addEventListener("webglcontextlost", () => giveUp(), { signal });
 
-    const image = new Image();
-    image.onerror = () => giveUp(new Error("The water photograph did not load"));
-    image.onload = () => {
+    // Decoding from a blob happens off the main thread, so it does not hold up the page.
+    const showPhotograph = async () => {
+      const response = await fetch(src, { signal });
+      if (!response.ok) throw new Error(`The water photograph did not load: ${response.status}`);
+      const image = await createImageBitmap(await response.blob(), { imageOrientation: "flipY" });
       if (signal.aborted) return;
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      image.close();
       loaded = true;
       draw();
       run();
       resolve();
     };
-    image.fetchPriority = "high";
-    image.src = src;
+    showPhotograph().catch((error) => {
+      if (!signal.aborted) giveUp(error);
+    });
     inView.observe(canvas);
     resized.observe(canvas);
   });
@@ -274,15 +280,15 @@ export function createWater(canvas: HTMLCanvasElement, src: string, waitForOpeni
       playing = next;
       run();
     },
-    begin(x, y) {
+    begin(x, y, openingClock) {
       ribbon = [x, y];
       opening = 0;
-      begun = true;
-      last = performance.now();
+      clock = openingClock;
       run();
     },
     finish() {
       opening = END;
+      clock = null;
       draw();
     },
     destroy() {

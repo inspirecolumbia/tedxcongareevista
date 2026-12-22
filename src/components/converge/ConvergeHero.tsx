@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCw } from "lucide-react";
 import { createWater, type Water } from "./water";
 import { TicketAlertsLink } from "./TicketAlertsLink";
@@ -18,6 +18,8 @@ const LETTERS = Object.entries(
 const SKIP_EVENTS = ["wheel", "keydown", "pointerdown", "touchmove"] as const;
 /** If the opening's files take longer than this, show the finished hero. */
 const LOAD_LIMIT_MS = 1500;
+/** The longest to wait, once loaded, for the browser to catch up. */
+const SETTLE_LIMIT_MS = 700;
 const OPENING_MS = 3300;
 /** Matches the fade to black in converge.css. */
 const FADE_MS = 250;
@@ -25,6 +27,25 @@ const FADE_MS = 250;
 // Lasts until the page is reloaded, so coming back from another page of the site
 // skips the opening and a reload plays it again.
 let openingPlayed = false;
+
+/**
+ * Resolves after ten smooth frames in a row, or after SETTLE_LIMIT_MS. Loading
+ * leaves the browser busy for a moment, which would show as a stutter.
+ */
+function settled() {
+  return new Promise<void>((resolve) => {
+    const start = performance.now();
+    let last = start;
+    let smooth = 0;
+    const check = (now: number) => {
+      smooth = now - last < 25 ? smooth + 1 : 0;
+      last = now;
+      if (smooth >= 10 || now - start > SETTLE_LIMIT_MS) resolve();
+      else requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  });
+}
 
 /** Whole days from today to April 17, 2027, in the visitor's time zone. */
 function daysUntilEvent() {
@@ -80,21 +101,17 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
     for (const name of SKIP_EVENTS) {
       window.addEventListener(name, finish, { passive: true, signal: listeners.signal });
     }
-    const letters = [...titleRef.current!.querySelectorAll<HTMLImageElement>(".wm img")];
+    const letters = [...titleRef.current!.querySelectorAll("img")];
     // On a replay, let the finished hero fade to black first.
     const faded = new Promise((resolve) => window.setTimeout(resolve, showing > 1 || !opensFirst ? FADE_MS : 0));
-    const loaded = Promise.all([faded, sea.ready, ...letters.map((img) => img.decode().catch(() => {}))]);
+    const loaded = Promise.all([faded, sea.ready, document.fonts.ready, ...letters.map((img) => img.decode().catch(() => {}))]);
     const late = new Promise<"late">((resolve) => window.setTimeout(() => resolve("late"), LOAD_LIMIT_MS));
-    Promise.race([loaded, late]).then((result) => {
+    Promise.race([loaded, late]).then(async (result) => {
       if (over) return;
       if (result === "late") return finish();
-      // Tell the water where the ribbon closes, so the ripple starts there.
-      const hero = heroRef.current!.getBoundingClientRect();
-      const title = titleRef.current!.getBoundingClientRect();
-      sea.begin(
-        (title.left + title.width * 0.405 - hero.left) / hero.width,
-        1 - (title.top + title.height / 2 - hero.top) / hero.height,
-      );
+      // The water is already drawing behind the black, so this warms it up too.
+      await settled();
+      if (over) return;
       setPhase("open");
       timer = window.setTimeout(finish, OPENING_MS);
     });
@@ -104,6 +121,21 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
       listeners.abort();
     };
   }, [showing, opensFirst]);
+
+  // Before the first frame of the opening, hand the water the letters' own clock
+  // and the place where the ribbon closes, which is where the ripple starts.
+  useLayoutEffect(() => {
+    if (phase !== "open") return;
+    const hero = heroRef.current!.getBoundingClientRect();
+    const title = titleRef.current!.getBoundingClientRect();
+    const letters = titleRef.current!.querySelector(".w0")!.getAnimations()[0];
+    waterRef.current!.begin(
+      (title.left + title.width * 0.405 - hero.left) / hero.width,
+      1 - (title.top + title.height / 2 - hero.top) / hero.height,
+      // No start time yet means the browser has not shown the first frame.
+      () => (letters?.startTime == null ? 0 : Number(document.timeline.currentTime) - Number(letters.startTime)) / 1000,
+    );
+  }, [phase]);
 
   useEffect(() => waterRef.current?.setPlaying(playing), [playing]);
 

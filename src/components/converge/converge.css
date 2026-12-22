@@ -241,6 +241,11 @@ body:has(.cv) .vm-player-fallback-play {
   width: 100%;
   height: 100%;
 }
+/* Only for browsers that cannot draw the water. Painting it behind the canvas
+   would cost a dropped frame. */
+:where(.cv) .hero:not(:has(.sea[hidden])) .still {
+  display: none;
+}
 :where(.cv) .still {
   background: url(../../assets/converge/water.webp) center/cover;
 }
@@ -747,14 +752,14 @@ body:has(.cv) .vm-player-fallback-play {
   text-wrap: balance;
   font-size: 16px;
 }
+:where(.cv) .mark img {
+  width: min(300px, 70vw);
+}
 :where(.cv) .icons,
 :where(.cv) .pages {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-:where(.cv) .mark img {
-  width: min(300px, 70vw);
-}
 }
 :where(.cv) .icons {
   gap: 4px;
@@ -934,20 +939,21 @@ body:has(.cv) .vm-player-fallback-play {
   :where(.cv) .involved ul {
     margin-top: 28px;
   }
-  :where(.cv) .involved a {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  :where(.cv) .involved a span {
-    grid-row: 2;
-    grid-column: 1/-1;
-    font-size: 17px;
-    overflow-wrap: anywhere;
   :where(.cv) .involved b {
     font-size: clamp(24px, 7vw, 32px);
   }
 }
 /* Below this the title, the text and the arrow no longer fit on one line. */
 @media (max-width: 1240px) {
+  :where(.cv) .involved a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+  :where(.cv) .involved a span {
+    grid-row: 2;
+    grid-column: 1/-1;
+    font-size: 17px;
+    overflow-wrap: anywhere;
   }
 }
 @media (max-width: 600px) {
@@ -998,10 +1004,20 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .pre .controls,
 :where(.cv) .pre .sea,
 :where(.cv) .pre .still,
-:where(.cv) .open .still,
-:where(.cv) .open h1 > img,
-:where(.cv) .pre .wm {
+:where(.cv) .open .still {
   opacity: 0;
+}
+/* Not quite zero, because browsers put off drawing what is fully invisible. This
+   way the water, letters and finished wordmark are ready before they are needed. */
+:where(.cv) .pre .lead > h1,
+:where(.cv) .pre .sea {
+  opacity: .001;
+}
+:where(.cv) .lead h1 > img {
+  will-change: opacity;
+}
+:where(.cv) .open h1 > img {
+  opacity: .001;
 }
 :where(.cv) .pre :is(.lead > *, .controls, .sea, .still) {
   transition: opacity .25s;
@@ -1019,44 +1035,36 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .w0 {
   --x:-40vw;
   --g:-4.7vw;
-  --c:.7%;
 }
 :where(.cv) .w1,
 :where(.cv) .wl {
   --x:-36vw;
   --g:-4.5vw;
-  --c:.4%;
 }
 :where(.cv) .w2 {
   --x:-34vw;
   --g:-4.4vw;
-  --c:.2%;
 }
 :where(.cv) .w3 {
   --x:44vw;
   --g:4.4vw;
-  --c:-.2%;
 }
 :where(.cv) .w4,
 :where(.cv) .wr {
   --x:46vw;
   --g:4.6vw;
-  --c:-.4%;
 }
 :where(.cv) .w5 {
   --x:49vw;
   --g:4.6vw;
-  --c:-.6%;
 }
 :where(.cv) .w6 {
   --x:52vw;
   --g:4.65vw;
-  --c:-.8%;
 }
 :where(.cv) .w7 {
   --x:55vw;
   --g:4.7vw;
-  --c:-1%;
 }
 :where(.cv) .open .wm .w2 {
   animation-name:
@@ -1094,6 +1102,9 @@ body:has(.cv) .vm-player-fallback-play {
   --l:1.1s;
 }
 @media (prefers-reduced-motion: reduce) {
+  :where(.cv) .scribble :is(g, .line, .head) {
+    transition: none !important;
+  }
   :where(.cv) .controls .replay {
     display: none;
   }
@@ -1105,44 +1116,35 @@ body:has(.cv) .vm-player-fallback-play {
     scroll-behavior: auto !important;
   }
 }
-  :where(.cv) .scribble :is(g, .line, .head) {
-    transition: none !important;
-  }
 @keyframes cv-fade {
   from {
     opacity: 0;
   }
 }
+/* The halves rush in, hang for a breath, then close on the 72% mark. That is
+   0.9s in, HIT in water.ts. They stop where they meet, with no slide back. */
 @keyframes cv-carry {
   0% {
     transform: translateX(var(--x));
     animation-timing-function: cubic-bezier(.15, .6, .3, 1);
   }
-  42% {
+  44% {
     transform: translateX(var(--g));
-    animation-timing-function: linear;
+    animation-timing-function: cubic-bezier(.55, 0, .9, .55);
   }
-  51% {
-    transform: translateX(calc(var(--g)*.94));
-    animation-timing-function: cubic-bezier(.5, .05, .95, .6);
-  }
-  72% {
-    transform: translateX(var(--c));
-    animation-timing-function: cubic-bezier(.3, 0, .3, 1);
-  }
-  100% {
+  72%, 100% {
     transform: none;
   }
 }
 @keyframes cv-strike {
-  0%, 66% {
-    filter: none;
+  0%, 72% {
+    filter: brightness(1) saturate(1);
   }
-  72% {
+  76% {
     filter: brightness(1.5) saturate(1.25);
   }
-  90%, 100% {
-    filter: none;
+  100% {
+    filter: brightness(1) saturate(1);
   }
 }
 @keyframes cv-foldn {

@@ -30,11 +30,16 @@ const INVOLVED = [
 const newTab = (href: string) =>
   href.startsWith("mailto:") ? { href } : { href, target: "_blank", rel: "noreferrer" };
 
+// On its own, so counting up redraws one number and not the whole page.
+function TotalViews() {
+  const views = useTotalViews();
+  return <strong style={views === null ? { visibility: "hidden" } : undefined}>{views ?? "300,000+"}</strong>;
+}
+
 export function ConvergePage() {
   const pageRef = useRef<HTMLDivElement>(null);
   // One switch for everything that moves by itself: the water and the photos.
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
-  const views = useTotalViews();
   useReveal(pageRef);
 
   return (
@@ -98,7 +103,7 @@ export function ConvergePage() {
           <p>Sixteen speakers took the stage in March 2026. Their talks have kept travelling since.</p>
         </div>
         <p className="views">
-          <strong style={views === null ? { visibility: "hidden" } : undefined}>{views ?? "300,000+"}</strong>{" "}
+          <TotalViews />{" "}
           <span>total views across our talks on YouTube</span>
         </p>
         <TalkRow />
