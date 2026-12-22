@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { socials } from "../FooterPage";
 import wordmark from "../../assets/converge/wordmark.webp";
 
 const PAGES = [
@@ -6,13 +7,6 @@ const PAGES = [
   ["News", "/news"],
   ["Sponsors", "/sponsors"],
   ["Contact", "/support"],
-];
-
-const SOCIALS = [
-  ["Instagram", "https://www.instagram.com/tedxcongareevista/"],
-  ["Facebook", "https://www.facebook.com/TEDxCongareeVista"],
-  ["LinkedIn", "https://www.linkedin.com/company/tedxcongareevista/"],
-  ["YouTube", "https://www.youtube.com/@tedxcongareevista"],
 ];
 
 export function ConvergeFooter() {
@@ -32,13 +26,18 @@ export function ConvergeFooter() {
               </Link>
             ))}
           </p>
-          <p className="soc">
-            {SOCIALS.map(([label, href]) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer">
-                {label}
+          <p className="soc icons">
+            {socials.map(({ Icon, href, label }) => (
+              <a
+                key={href}
+                href={href}
+                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                rel="noreferrer"
+                aria-label={label}
+              >
+                <Icon size={24} aria-hidden="true" />
               </a>
             ))}
-            <a href="mailto:info@tedxcongareevista.org">Email</a>
           </p>
           <p className="cred">
             Water photograph by{" "}
