@@ -45,7 +45,8 @@ function useCountUp(target: number, duration = 1600) {
   return value;
 }
 
-export function ViewCounter() {
+/** The total as text, counting up once it arrives. Null while loading. */
+export function useTotalViews(): string | null {
   const [state, setState] = useState<{
     status: "loading" | "done" | "error";
     totalViews: number;
@@ -74,6 +75,13 @@ export function ViewCounter() {
 
   // If the total can't be calculated, show a conservative fallback rather than 0.
   const failed = state.status === "error" || (state.status === "done" && state.totalViews <= 0);
+
+  if (state.status === "loading") return null;
+  return failed ? FALLBACK_TOTAL : displayed.toLocaleString();
+}
+
+export function ViewCounter() {
+  const total = useTotalViews();
 
   return (
     <section className="px-4 bg-transparent" style={{ paddingTop: "1.5rem", paddingBottom: "1.5rem" }}>
@@ -108,13 +116,7 @@ export function ViewCounter() {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {state.status === "loading" ? (
-              <span style={{ opacity: 0.35 }}>—</span>
-            ) : failed ? (
-              FALLBACK_TOTAL
-            ) : (
-              displayed.toLocaleString()
-            )}
+            {total ?? <span style={{ opacity: 0.35 }}>—</span>}
           </div>
 
           <p className="text-lg text-gray-700" style={{ marginTop: "0.25rem" }}>
