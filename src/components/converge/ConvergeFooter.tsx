@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { socials } from "../FooterPage";
+import logo from "../../assets/longlogo-white.webp";
 import wordmark from "../../assets/converge/wordmark.webp";
 
 const PAGES = [
@@ -15,6 +16,9 @@ export function ConvergeFooter() {
       <footer>
         <img src={wordmark} alt="Converge" />
         <div>
+          <Link to="/" className="mark" onClick={() => window.scrollTo({ top: 0 })}>
+            <img src={logo} alt="TEDxCongaree Vista" width={2000} height={438} loading="lazy" />
+          </Link>
           <p>
             This independent TEDx event is operated under license from <a href="https://www.ted.com/">TED</a>.
             <br />© 2027 TEDxCongaree Vista Organizing Team
