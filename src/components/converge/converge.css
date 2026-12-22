@@ -243,7 +243,7 @@ body:has(.cv) .vm-player-fallback-play {
 }
 /* Only for browsers that cannot draw the water. Painting it behind the canvas
    would cost a dropped frame. */
-:where(.cv) .hero:not(:has(.sea[hidden])) .still {
+:where(.cv) .hero:has(.sea:not([hidden])) .still {
   display: none;
 }
 :where(.cv) .still {
@@ -1101,7 +1101,55 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .controls {
   --l:1.1s;
 }
+/* The not found and error screens */
+:where(.cv) .lost .still {
+  opacity: .5;
+}
+:where(.cv) .lost .lead {
+  width: min(1100px, 100%);
+}
+:where(.cv) .apart {
+  position: relative;
+  aspect-ratio: 2624/276;
+  margin: 0 7% 44px;
+}
+:where(.cv) .apart img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+:where(.cv) .apart span {
+  position: absolute;
+  inset: 0;
+  animation: cv-apart 4s ease-in-out infinite alternate;
+  --by: -7%;
+}
+:where(.cv) .apart span + span {
+  --by: 7%;
+}
+:where(.cv) .lost h1 {
+  font: 750 clamp(32px, 5vw, 66px)/1.05 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+:where(.cv) .others {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-top: 28px;
+}
+:where(.cv) .others a {
+  padding: 8px 0;
+  color: #fff;
+  font-weight: 600;
+}
 @media (prefers-reduced-motion: reduce) {
+  :where(.cv) .apart span {
+    animation: none;
+    transform: translateX(var(--by));
+  }
   :where(.cv) .scribble :is(g, .line, .head) {
     transition: none !important;
   }
@@ -1114,6 +1162,14 @@ body:has(.cv) .vm-player-fallback-play {
   :where(.cv) * {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+@keyframes cv-apart {
+  from {
+    transform: translateX(var(--by));
+  }
+  to {
+    transform: translateX(calc(var(--by)*.35));
   }
 }
 @keyframes cv-fade {

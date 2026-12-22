@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(2026|2027|speakers|sponsors|support|news|about|about-ted)", "destination": "/index.html" }
   ],
   "headers": [
     {

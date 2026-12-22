@@ -2,18 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCw } from "lucide-react";
 import { createWater, type Water } from "./water";
 import { TicketAlertsLink } from "./TicketAlertsLink";
+import { LETTERS } from "./letters";
 import { prefersReducedMotion } from "./reveal";
 import water from "../../assets/converge/water.webp";
 import wordmark from "../../assets/converge/wordmark.webp";
 import blurLeft from "../../assets/converge/blur-left.webp";
 import blurRight from "../../assets/converge/blur-right.webp";
-
-// The wordmark cut into its eight letters, for the opening only.
-const LETTERS = Object.entries(
-  import.meta.glob<string>("../../assets/converge/letter-*.webp", { eager: true, import: "default" }),
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, src]) => src);
 
 const SKIP_EVENTS = ["wheel", "keydown", "pointerdown", "touchmove"] as const;
 /** If the opening's files take longer than this, show the finished hero. */

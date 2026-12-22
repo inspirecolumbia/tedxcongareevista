@@ -12,12 +12,13 @@ import { AboutTEDPage } from "./components/AboutTEDPage";
 import { Footer } from "./components/FooterPage";
 import { ConvergeFooter } from "./components/converge/ConvergeFooter";
 import { ConvergeNav } from "./components/converge/ConvergeNav";
+import { NotFoundPage } from "./components/converge/ErrorPages";
 import { ConvergePage } from "./components/converge/ConvergePage";
 
 const SITE_TITLE = "TEDxCongaree Vista";
 
 const PAGE_TITLES: Record<string, string> = {
-  home: "",
+  "": "",
   speakers: "Speakers",
   sponsors: "Sponsors",
   support: "Support",
@@ -31,12 +32,12 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const currentPage = location.pathname.split("/")[1] || "home";
-  const isHome = currentPage === "home";
+  const currentPage = location.pathname.replace(/^\/|\/$/g, "");
+  const isHome = currentPage === "";
 
   // Update document title on navigation
   useEffect(() => {
-    const pageTitle = PAGE_TITLES[currentPage] ?? "";
+    const pageTitle = PAGE_TITLES[currentPage] ?? "Page not found";
     document.title = pageTitle ? `${pageTitle} | ${SITE_TITLE}` : SITE_TITLE;
   }, [currentPage]);
 
@@ -77,7 +78,7 @@ export default function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/about-ted" element={<AboutTEDPage />} />
               <Route path="/2027" element={<Navigate to="/" replace />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </motion.div>
         </AnimatePresence>

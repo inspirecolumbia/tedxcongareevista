@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react-swc';
+import { copyFileSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -69,12 +70,24 @@ function youtubeViewsDev(apiKey: string): Plugin {
   };
 }
 
+// Vercel answers unknown addresses with 404.html and a real 404 status. The app
+// then shows its own not found page. New routes also go in vercel.json.
+function notFoundPage(): Plugin {
+  return {
+    name: 'not-found-page',
+    apply: 'build',
+    closeBundle() {
+      copyFileSync(path.resolve(__dirname, 'dist/index.html'), path.resolve(__dirname, 'dist/404.html'));
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // Read the (server-only) key from .env; only passed to the dev middleware,
   // never into the client bundle.
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [react(), youtubeViewsDev(env.YT_API_KEY)],
+    plugins: [react(), youtubeViewsDev(env.YT_API_KEY), notFoundPage()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
