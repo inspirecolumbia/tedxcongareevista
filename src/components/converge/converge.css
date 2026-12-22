@@ -526,7 +526,7 @@ body:has(.cv) .vm-player-fallback-play {
   grid-template-columns: 7fr 5fr;
   gap: 28px clamp(32px, 5vw, 88px);
   align-items: end;
-  padding: clamp(36px, 4vw, 60px) var(--g) 0;
+  padding: clamp(72px, 8vw, 130px) var(--g) 0;
 }
 :where(.cv) .speakers h2 {
   font-size: clamp(36px, 5.6vw, 84px);
@@ -898,7 +898,7 @@ body:has(.cv) .vm-player-fallback-play {
     grid-template-columns: minmax(0, 1fr);
   }
   :where(.cv) .panel {
-    padding: 40px 0 28px;
+    padding: 56px 0 40px;
     gap: 28px;
   }
   :where(.cv) .panel .txt {
