@@ -67,18 +67,21 @@
   opacity: 1;
 }
 
+/* Covers the round TEDx badge printed in every YouTube thumbnail, which sits
+   at the same spot on all of them. Percentages keep it there at any size. */
 .mq-play {
   position: absolute;
-  left: 0.65rem;
-  bottom: 0.65rem;
+  left: 10.15%;
+  top: 83%;
+  translate: -50% -50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 13.5%;
+  aspect-ratio: 1;
   border-radius: 999px;
   color: #fff;
-  background: rgba(230, 43, 30, 0.95);
+  background: #e62b1e;
   box-shadow: 0 10px 18px rgba(230, 43, 30, 0.25);
 }
 
