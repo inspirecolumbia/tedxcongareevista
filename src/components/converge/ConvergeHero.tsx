@@ -1,0 +1,159 @@
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { createWater, type Water } from "./water";
+import { TicketAlertsLink } from "./TicketAlertsLink";
+import { prefersReducedMotion } from "./reveal";
+import water from "../../assets/converge/water.webp";
+import wordmark from "../../assets/converge/wordmark.webp";
+import blurLeft from "../../assets/converge/blur-left.webp";
+import blurRight from "../../assets/converge/blur-right.webp";
+
+// The wordmark cut into its eight letters, for the opening only.
+const LETTERS = Object.entries(
+  import.meta.glob<string>("../../assets/converge/letter-*.webp", { eager: true, import: "default" }),
+)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, src]) => src);
+
+const SEEN_KEY = "converge-opening-seen";
+const SKIP_EVENTS = ["wheel", "keydown", "pointerdown", "touchmove"] as const;
+/** If the opening's files take longer than this, show the finished hero. */
+const LOAD_LIMIT_MS = 1500;
+const OPENING_MS = 3300;
+
+// Storage can be blocked, in which case the opening simply plays again.
+function openingSeen() {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+function rememberOpening() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    /* nothing to do */
+  }
+}
+
+/** Whole days from today to April 17, 2027, in the visitor's time zone. */
+function daysUntilEvent() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((new Date(2027, 3, 17).getTime() - today.getTime()) / 86_400_000);
+}
+
+function countdown(days: number) {
+  if (days < 0) return null;
+  if (days === 0) return "TEDxCongaree Vista is today";
+  return `${days} ${days === 1 ? "day" : "days"} until TEDxCongaree Vista`;
+}
+
+type ConvergeHeroProps = {
+  playing: boolean;
+  onPlayingChange: (playing: boolean) => void;
+};
+
+export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const waterRef = useRef<Water | null>(null);
+  // The opening plays once per visit: "pre" while its files load, then "open".
+  const [phase, setPhase] = useState<"pre" | "open" | "done">(() =>
+    prefersReducedMotion() || openingSeen() ? "done" : "pre",
+  );
+  const opens = useRef(phase === "pre").current;
+
+  useEffect(() => {
+    const sea = createWater(canvasRef.current!, water, opens);
+    waterRef.current = sea;
+    if (!opens) return () => sea.destroy();
+
+    let over = false;
+    let timer = 0;
+    const listeners = new AbortController();
+    const finish = () => {
+      over = true;
+      window.clearTimeout(timer);
+      listeners.abort();
+      rememberOpening();
+      sea.finish();
+      setPhase("done");
+    };
+    for (const name of SKIP_EVENTS) {
+      window.addEventListener(name, finish, { passive: true, signal: listeners.signal });
+    }
+    const letters = [...titleRef.current!.querySelectorAll<HTMLImageElement>(".wm img")];
+    const loaded = Promise.all([sea.ready, ...letters.map((img) => img.decode().catch(() => {}))]);
+    const late = new Promise<"late">((resolve) => window.setTimeout(() => resolve("late"), LOAD_LIMIT_MS));
+    Promise.race([loaded, late]).then((result) => {
+      if (over) return;
+      if (result === "late") return finish();
+      // Tell the water where the ribbon closes, so the ripple starts there.
+      const hero = heroRef.current!.getBoundingClientRect();
+      const title = titleRef.current!.getBoundingClientRect();
+      sea.begin(
+        (title.left + title.width * 0.405 - hero.left) / hero.width,
+        1 - (title.top + title.height / 2 - hero.top) / hero.height,
+      );
+      setPhase("open");
+      timer = window.setTimeout(finish, OPENING_MS);
+    });
+    return () => {
+      over = true;
+      window.clearTimeout(timer);
+      listeners.abort();
+      sea.destroy();
+    };
+  }, [opens]);
+
+  useEffect(() => waterRef.current?.setPlaying(playing), [playing]);
+
+  const count = countdown(daysUntilEvent());
+
+  return (
+    <section className={`hero ${phase === "done" ? "" : phase}`} ref={heroRef}>
+      <div className="still" aria-hidden="true" />
+      <canvas className="sea" ref={canvasRef} aria-hidden="true" />
+      <div className="lead">
+        <h1 ref={titleRef}>
+          <img src={wordmark} alt="Converge: TEDxCongaree Vista 2027" width={2624} height={276} />
+          {phase !== "done" && (
+            <span className="wm" aria-hidden="true">
+              <img className="wr" src={blurRight} alt="" />
+              <img className="wl" src={blurLeft} alt="" />
+              {LETTERS.map((src, i) => (
+                <img key={src} className={`w${i}`} src={src} alt="" />
+              ))}
+            </span>
+          )}
+        </h1>
+        <p className="what">A day of live TEDx talks in Columbia, South Carolina</p>
+        <p className="when">Saturday, April 17, 2027</p>
+        <p className="where">Central Energy</p>
+        <div className="acts">
+          <TicketAlertsLink className="btn" />
+        </div>
+        {count && (
+          <p className="count">
+            <b>{count}</b>
+          </p>
+        )}
+      </div>
+      <button
+        type="button"
+        className="pause"
+        onClick={() => onPlayingChange(!playing)}
+        aria-label={playing ? "Pause background motion" : "Play background motion"}
+      >
+        {playing ? (
+          <Pause size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+        ) : (
+          <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+        )}
+      </button>
+    </section>
+  );
+}

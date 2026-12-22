@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { Navigation } from "./components/Navigation";
 import { HomePage } from "./components/HomePage";
 import { SpeakersPage } from "./components/SpeakersPage";
@@ -9,8 +9,10 @@ import { SupportPage } from "./components/SupportPage";
 import { NewsPage } from "./components/NewsPage";
 import { AboutPage } from "./components/AboutPage";
 import { AboutTEDPage } from "./components/AboutTEDPage";
-import { Coming2027Page } from "./components/Coming2027Page";
 import { Footer } from "./components/FooterPage";
+import { ConvergeFooter } from "./components/converge/ConvergeFooter";
+import { ConvergeNav } from "./components/converge/ConvergeNav";
+import { ConvergePage } from "./components/converge/ConvergePage";
 
 const SITE_TITLE = "TEDxCongaree Vista";
 
@@ -22,7 +24,7 @@ const PAGE_TITLES: Record<string, string> = {
   news: "News",
   about: "About",
   "about-ted": "About TED",
-  "2027": "2027",
+  "2026": "2026",
 };
 
 export default function App() {
@@ -30,6 +32,7 @@ export default function App() {
   const navigate = useNavigate();
 
   const currentPage = location.pathname.split("/")[1] || "home";
+  const isHome = currentPage === "home";
 
   // Update document title on navigation
   useEffect(() => {
@@ -52,34 +55,36 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-black via-black/80 to-black">
-      <Navigation />
+      {isHome ? <ConvergeNav /> : <Navigation />}
 
       <main className="flex-1">
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 20 }}
+            // The homepage has its own opening
+            initial={isHome ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
           >
             <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<ConvergePage />} />
+              <Route path="/2026" element={<HomePage />} />
               <Route path="/speakers" element={<SpeakersPage />} />
               <Route path="/sponsors" element={<SponsorsPage />} />
               <Route path="/support" element={<SupportPage />} />
               <Route path="/news" element={<NewsPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/about-ted" element={<AboutTEDPage />} />
-              <Route path="/2027" element={<Coming2027Page />} />
-              <Route path="*" element={<HomePage />} />
+              <Route path="/2027" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </motion.div>
         </AnimatePresence>
       </main>
 
       {/* Footer lives outside AnimatePresence to avoid being clipped during transitions */}
-      <Footer />
+      {isHome ? <ConvergeFooter /> : <Footer />}
     </div>
   );
 }
