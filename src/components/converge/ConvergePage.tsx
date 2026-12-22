@@ -5,6 +5,7 @@ import { ConvergeHero } from "./ConvergeHero";
 import { PhotoRow } from "./PhotoRow";
 import { SignUpForm } from "./SignUpForm";
 import { TalkRow } from "./TalkRow";
+import { ScribbleArrow } from "./ScribbleArrow";
 import { TICKETS_EMAIL_ID, TICKETS_ID } from "./TicketAlertsLink";
 import { prefersReducedMotion, useReveal } from "./reveal";
 import stage from "../../assets/converge/stage.webp";
@@ -139,7 +140,7 @@ export function ConvergePage() {
               <a {...newTab(href)}>
                 <b>{title}</b>
                 <span>{text}</span>
-                <i aria-hidden="true">→</i>
+                <ScribbleArrow />
               </a>
             </li>
           ))}

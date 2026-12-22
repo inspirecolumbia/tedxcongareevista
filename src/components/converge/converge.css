@@ -659,7 +659,7 @@ body:has(.cv) .vm-player-fallback-play {
 }
 :where(.cv) .involved a {
   display: grid;
-  grid-template-columns: 7fr 5fr auto;
+  grid-template-columns: minmax(min(41vw, 600px), 7fr) minmax(0, 5fr) auto;
   gap: 8px 32px;
   align-items: center;
   padding: clamp(22px, 2.6vw, 38px) clamp(22px, 3vw, 44px);
@@ -674,18 +674,50 @@ body:has(.cv) .vm-player-fallback-play {
   font-stretch: 112%;
   letter-spacing: -.03em;
 }
-:where(.cv) .involved i {
-  font-style: normal;
-  font-size: 32px;
-  line-height: 1;
-  transition: transform .2s;
+/* The box has spare room on the right for the head to swing out into, so it is
+   nudged over to keep the resting tip on the edge. */
+:where(.cv) .scribble {
+  width: clamp(110px, 20vw - 108px, 200px);
+  translate: 8% 0;
+  stroke-width: 5;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 55%);
+  mask: linear-gradient(90deg, transparent, #000 55%);
+}
+/* At rest only the straight first stretch shows, moved over to the right edge.
+   All three parts share one timing, so the head stays on the end of the line. */
+:where(.cv) .scribble :is(g, .line, .head) {
+  transition: 1s cubic-bezier(.4, 0, .3, 1);
+  transition-property: transform, stroke-dashoffset, offset-distance;
+}
+:where(.cv) .scribble g {
+  transform: translateX(184px);
+}
+:where(.cv) .scribble .line {
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 87.7;
+}
+:where(.cv) .scribble .head {
+  offset-distance: 12.3%;
+}
+:where(.cv) .involved a:is(:hover, :focus-visible) .scribble :is(g, .line, .head) {
+  transform: none;
+  stroke-dashoffset: 0;
+  offset-distance: 100%;
+  transition-duration: 2s;
+}
+/* Touch screens have no hover, so there it unravels as it scrolls into view. */
+@media (hover: none) {
+  :where(.cv) .involved li:not(.rise:not(.in)) .scribble :is(g, .line, .head) {
+    transform: none;
+    stroke-dashoffset: 0;
+    offset-distance: 100%;
+    transition-duration: 2s;
+    transition-delay: .25s;
+  }
 }
 :where(.cv) .involved a:hover,
 :where(.cv) .involved a:focus-visible {
   background: var(--red);
-}
-:where(.cv) .involved a:hover i {
-  transform: translateX(8px);
 }
 :where(.cv) .alerts {
   background: var(--red);
@@ -907,9 +939,18 @@ body:has(.cv) .vm-player-fallback-play {
     grid-column: 1/-1;
     font-size: 17px;
     overflow-wrap: anywhere;
-  }
   :where(.cv) .involved b {
     font-size: clamp(24px, 7vw, 32px);
+  }
+}
+/* Below this the title, the text and the arrow no longer fit on one line. */
+@media (max-width: 1240px) {
+  }
+}
+@media (max-width: 600px) {
+  :where(.cv) .scribble {
+    width: 88px;
+    stroke-width: 7;
   }
 }
 :where(.cv) .rise {
@@ -1061,6 +1102,9 @@ body:has(.cv) .vm-player-fallback-play {
     scroll-behavior: auto !important;
   }
 }
+  :where(.cv) .scribble :is(g, .line, .head) {
+    transition: none !important;
+  }
 @keyframes cv-fade {
   from {
     opacity: 0;
