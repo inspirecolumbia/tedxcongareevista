@@ -19,14 +19,7 @@ export function ConvergeFooter() {
             This independent TEDx event is operated under license from <a href="https://www.ted.com/">TED</a>.
             <br />© 2027 TEDxCongaree Vista Organizing Team
           </p>
-          <p className="soc">
-            {PAGES.map(([label, to]) => (
-              <Link key={to} to={to}>
-                {label}
-              </Link>
-            ))}
-          </p>
-          <p className="soc icons">
+          <p className="icons">
             {socials.map(({ Icon, href, label }) => (
               <a
                 key={href}
@@ -37,6 +30,13 @@ export function ConvergeFooter() {
               >
                 <Icon size={24} aria-hidden="true" />
               </a>
+            ))}
+          </p>
+          <p className="pages">
+            {PAGES.map(([label, to]) => (
+              <Link key={to} to={to}>
+                {label}
+              </Link>
             ))}
           </p>
           <p className="cred">

@@ -699,40 +699,36 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) footer {
   background: #050405 url(../../assets/converge/water-red.webp) center 80%/cover;
   color: #fff;
-  position: relative;
-  padding: clamp(80px, 11vw, 180px) var(--g) 48px;
-  isolation: isolate;
+  padding-top: clamp(64px, 9vw, 150px);
 }
 :where(.cv) footer > img {
-  width: 100%;
+  width: min(100% - 2*var(--g), 1080px);
+  margin: 0 auto clamp(56px, 7vw, 110px);
 }
 :where(.cv) footer > div {
-  margin-top: 56px;
   background: #050405;
-  margin-inline: calc(var(--g)*-1);
-  margin-bottom: -48px;
-  padding: 32px var(--g) 40px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 60px;
-  justify-content: space-between;
+  padding: 44px var(--g) 48px;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+  text-wrap: balance;
   font-size: 16px;
 }
-:where(.cv) .soc {
+:where(.cv) .icons,
+:where(.cv) .pages {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  justify-content: center;
 }
-:where(.cv) .soc.icons {
-  display: flex;
+:where(.cv) .icons {
   gap: 4px;
-  margin: -10px;
 }
 :where(.cv) .icons a {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 99px;
   transition: background .18s;
 }
@@ -741,8 +737,18 @@ body:has(.cv) .vm-player-fallback-play {
     background: var(--red);
   }
 }
+:where(.cv) .pages {
+  gap: 0 24px;
+}
+:where(.cv) .pages a {
+  padding-block: 10px;
+  text-decoration-color: transparent;
+}
+:where(.cv) .pages a:hover {
+  text-decoration-color: var(--red);
+}
 :where(.cv) .cred {
-  font-size: 16px;
+  font-size: 14px;
 }
 :where(.cv) {
   --tedx-red:var(--red);
@@ -904,12 +910,6 @@ body:has(.cv) .vm-player-fallback-play {
   }
   :where(.cv) .involved b {
     font-size: clamp(24px, 7vw, 32px);
-  }
-  :where(.cv) .soc {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 12px 28px;
   }
 }
 :where(.cv) .rise {
