@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, RotateCw } from "lucide-react";
 import { createWater, type Water } from "./water";
 import { TicketAlertsLink } from "./TicketAlertsLink";
 import { prefersReducedMotion } from "./reveal";
@@ -15,27 +15,14 @@ const LETTERS = Object.entries(
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, src]) => src);
 
-const SEEN_KEY = "converge-opening-seen";
 const SKIP_EVENTS = ["wheel", "keydown", "pointerdown", "touchmove"] as const;
 /** If the opening's files take longer than this, show the finished hero. */
 const LOAD_LIMIT_MS = 1500;
 const OPENING_MS = 3300;
 
-// Storage can be blocked, in which case the opening simply plays again.
-function openingSeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) !== null;
-  } catch {
-    return false;
-  }
-}
-function rememberOpening() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    /* nothing to do */
-  }
-}
+// Lasts until the page is reloaded, so coming back from another page of the site
+// skips the opening and a reload plays it again.
+let openingPlayed = false;
 
 /** Whole days from today to April 17, 2027, in the visitor's time zone. */
 function daysUntilEvent() {
@@ -60,17 +47,23 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const waterRef = useRef<Water | null>(null);
-  // The opening plays once per visit: "pre" while its files load, then "open".
+  // "pre" while the opening's files load, then "open".
   const [phase, setPhase] = useState<"pre" | "open" | "done">(() =>
-    prefersReducedMotion() || openingSeen() ? "done" : "pre",
+    prefersReducedMotion() || openingPlayed ? "done" : "pre",
   );
-  const opens = useRef(phase === "pre").current;
+  // Goes up by one for every showing of the opening. Zero means none yet.
+  const [showing, setShowing] = useState(phase === "pre" ? 1 : 0);
+  const opensFirst = useRef(showing > 0).current;
 
   useEffect(() => {
-    const sea = createWater(canvasRef.current!, water, opens);
+    const sea = createWater(canvasRef.current!, water, opensFirst);
     waterRef.current = sea;
-    if (!opens) return () => sea.destroy();
+    return () => sea.destroy();
+  }, [opensFirst]);
 
+  useEffect(() => {
+    if (showing === 0) return;
+    const sea = waterRef.current!;
     let over = false;
     let timer = 0;
     const listeners = new AbortController();
@@ -78,7 +71,7 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
       over = true;
       window.clearTimeout(timer);
       listeners.abort();
-      rememberOpening();
+      openingPlayed = true;
       sea.finish();
       setPhase("done");
     };
@@ -105,11 +98,17 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
       over = true;
       window.clearTimeout(timer);
       listeners.abort();
-      sea.destroy();
     };
-  }, [opens]);
+  }, [showing]);
 
   useEffect(() => waterRef.current?.setPlaying(playing), [playing]);
+
+  const replay = () => {
+    window.scrollTo({ top: 0 });
+    onPlayingChange(true);
+    setPhase("pre");
+    setShowing((n) => n + 1);
+  };
 
   const count = countdown(daysUntilEvent());
 
@@ -142,18 +141,22 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
           </p>
         )}
       </div>
-      <button
-        type="button"
-        className="pause"
-        onClick={() => onPlayingChange(!playing)}
-        aria-label={playing ? "Pause background motion" : "Play background motion"}
-      >
-        {playing ? (
-          <Pause size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-        ) : (
-          <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-        )}
-      </button>
+      <div className="controls">
+        <button
+          type="button"
+          onClick={() => onPlayingChange(!playing)}
+          aria-label={playing ? "Pause background motion" : "Play background motion"}
+        >
+          {playing ? (
+            <Pause size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+          ) : (
+            <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+          )}
+        </button>
+        <button type="button" className="replay" onClick={replay} aria-label="Replay opening animation">
+          <RotateCw size={20} strokeWidth={2.5} aria-hidden="true" />
+        </button>
+      </div>
     </section>
   );
 }
