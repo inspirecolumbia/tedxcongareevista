@@ -16,8 +16,7 @@ const SPEAKER_APPLICATION_URL =
 const SPONSOR_EMAIL = "sponsorships@tedxcongareevista.com";
 const TEAM_APPLICATION_URL = "https://www.inspirecolumbia.org/positions/associate-2026";
 const CALENDAR_URL =
-  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=TEDxCongaree%20Vista%202027%3A%20Converge&dates=20270417/20270418&location=Central%20Energy%2C%20Columbia%2C%20SC";
-const DIRECTIONS_URL = "https://www.google.com/maps/search/?api=1&query=Central+Energy+Columbia+SC";
+  "https://calendar.google.com/calendar/render?action=TEMPLATE&text=TEDxCongaree%20Vista%202027%3A%20Converge&dates=20270417/20270418&location=Columbia%2C%20SC";
 const PLAYLIST_URL = "https://www.youtube.com/playlist?list=PL4tc6u_lEThgWNhC2UyfEtR5dPA-wCd1I";
 const PHOTOS_URL = "https://www.flickr.com/photos/inspirecolumbia/albums/72177720332590194";
 
@@ -52,7 +51,6 @@ export function ConvergePage() {
             <SignUpForm id={TICKETS_EMAIL_ID} hint="We'll email you the day they go on sale." buttonClass="btn" />
             <p className="lnk">
               <a {...newTab(CALENDAR_URL)}>Add to calendar</a>
-              <a {...newTab(DIRECTIONS_URL)}>Get directions</a>
             </p>
           </div>
           <figure>

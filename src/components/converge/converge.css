@@ -278,11 +278,6 @@ body:has(.cv) .vm-player-fallback-play {
   letter-spacing: -.025em;
   margin-top: 26px;
 }
-:where(.cv) .where {
-  font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 400;
-  margin-top: 8px;
-}
 :where(.cv) .acts {
   margin-top: 30px;
 }
@@ -728,6 +723,24 @@ body:has(.cv) .vm-player-fallback-play {
   flex-wrap: wrap;
   gap: 8px 24px;
 }
+:where(.cv) .soc.icons {
+  display: flex;
+  gap: 4px;
+  margin: -10px;
+}
+:where(.cv) .icons a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  transition: background .18s;
+}
+@media (hover: hover) {
+  :where(.cv) .icons a:hover {
+    background: var(--red);
+  }
+}
 :where(.cv) .cred {
   font-size: 16px;
 }
@@ -936,10 +949,25 @@ body:has(.cv) .vm-player-fallback-play {
   max-width: none;
   height: 100%;
 }
+/* The hero waits in black, and the water fades up from it as the opening starts. */
 :where(.cv) .pre .lead > *,
+:where(.cv) .pre .controls,
+:where(.cv) .pre .sea,
+:where(.cv) .pre .still,
+:where(.cv) .open .still,
 :where(.cv) .open h1 > img,
 :where(.cv) .pre .wm {
   opacity: 0;
+}
+:where(.cv) .pre :is(.lead > *, .controls, .sea, .still) {
+  transition: opacity .25s;
+}
+:where(.cv) .open .sea,
+:where(.cv) .hero:not(.pre, .open) :is(.lead > *, .sea, .still) {
+  transition: opacity .5s;
+}
+:where(.cv) .nav {
+  animation: cv-fade .5s both;
 }
 :where(.cv) .open .wm img {
   animation: cv-carry 1.25s linear both;
@@ -1014,9 +1042,6 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .what {
   --l:.93s;
 }
-:where(.cv) .where {
-  --l:.95s;
-}
 :where(.cv) .acts {
   --l:1s;
 }
@@ -1034,6 +1059,11 @@ body:has(.cv) .vm-player-fallback-play {
   :where(.cv) * {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+@keyframes cv-fade {
+  from {
+    opacity: 0;
   }
 }
 @keyframes cv-carry {

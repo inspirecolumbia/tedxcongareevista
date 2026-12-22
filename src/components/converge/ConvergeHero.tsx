@@ -19,6 +19,8 @@ const SKIP_EVENTS = ["wheel", "keydown", "pointerdown", "touchmove"] as const;
 /** If the opening's files take longer than this, show the finished hero. */
 const LOAD_LIMIT_MS = 1500;
 const OPENING_MS = 3300;
+/** Matches the fade to black in converge.css. */
+const FADE_MS = 250;
 
 // Lasts until the page is reloaded, so coming back from another page of the site
 // skips the opening and a reload plays it again.
@@ -79,7 +81,9 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
       window.addEventListener(name, finish, { passive: true, signal: listeners.signal });
     }
     const letters = [...titleRef.current!.querySelectorAll<HTMLImageElement>(".wm img")];
-    const loaded = Promise.all([sea.ready, ...letters.map((img) => img.decode().catch(() => {}))]);
+    // On a replay, let the finished hero fade to black first.
+    const faded = new Promise((resolve) => window.setTimeout(resolve, showing > 1 || !opensFirst ? FADE_MS : 0));
+    const loaded = Promise.all([faded, sea.ready, ...letters.map((img) => img.decode().catch(() => {}))]);
     const late = new Promise<"late">((resolve) => window.setTimeout(() => resolve("late"), LOAD_LIMIT_MS));
     Promise.race([loaded, late]).then((result) => {
       if (over) return;
@@ -99,7 +103,7 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
       window.clearTimeout(timer);
       listeners.abort();
     };
-  }, [showing]);
+  }, [showing, opensFirst]);
 
   useEffect(() => waterRef.current?.setPlaying(playing), [playing]);
 
@@ -131,7 +135,6 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
         </h1>
         <p className="what">A day of live TEDx talks in Columbia, South Carolina</p>
         <p className="when">Saturday, April 17, 2027</p>
-        <p className="where">Central Energy</p>
         <div className="acts">
           <TicketAlertsLink className="btn" />
         </div>

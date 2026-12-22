@@ -164,7 +164,8 @@ export function createWater(canvas: HTMLCanvasElement, src: string, waitForOpeni
       running = false;
       return;
     }
-    const elapsed = (now - last) / 1000;
+    // A frame can be stamped slightly before the moment run() or begin() was called.
+    const elapsed = Math.max(0, now - last) / 1000;
     const dt = Math.min(0.05, elapsed);
     last = now;
     // Drop the resolution when the device cannot keep up.
@@ -261,6 +262,7 @@ export function createWater(canvas: HTMLCanvasElement, src: string, waitForOpeni
       run();
       resolve();
     };
+    image.fetchPriority = "high";
     image.src = src;
     inView.observe(canvas);
     resized.observe(canvas);
