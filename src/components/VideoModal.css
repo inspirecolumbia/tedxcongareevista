@@ -99,6 +99,50 @@
   display: block;
 }
 
+/* ---------- Shown until the video is playing ---------- */
+/* Clicks go through to the player. */
+.vm-cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #000;
+  transition: opacity 0.35s ease;
+}
+
+.vm-cover--off {
+  opacity: 0;
+}
+
+.vm-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.5);
+}
+
+.vm-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 999px;
+  animation: vm-spin 0.9s linear infinite;
+}
+
+.vm-cover--off .vm-spinner {
+  animation-play-state: paused;
+}
+
+@keyframes vm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* ---------- Fallback when the embed can't load ---------- */
 .vm-player-fallback {
   position: absolute;

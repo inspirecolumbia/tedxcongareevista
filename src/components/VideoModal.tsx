@@ -22,6 +22,11 @@ const thumb = (url: string) => {
     blocked (CSP, network, embedding disabled) and show the thumbnail fallback. */
 const EMBED_TIMEOUT_MS = 5000;
 
+const YOUTUBE = "https://www.youtube.com";
+/** Uncover the player this long after it loads even if it never reports that it
+    is playing, for example when the browser blocks autoplay. */
+const COVER_LIMIT_MS = 4000;
+
 export function VideoModal({ speakers, activeIndex, onSelect, onClose }: VideoModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const activeItemRef = useRef<HTMLLIElement>(null);
@@ -32,11 +37,18 @@ export function VideoModal({ speakers, activeIndex, onSelect, onClose }: VideoMo
   // Whether the current video's embed failed to load (falls back to thumbnail).
   const [embedFailed, setEmbedFailed] = useState(false);
 
+  // The talk whose video has started. Until it matches, the thumbnail and a
+  // spinner cover YouTube's own black loading screen.
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [startedIndex, setStartedIndex] = useState<number | null>(null);
+  const [embedLoaded, setEmbedLoaded] = useState(false);
+
   // A successful iframe `load` cancels the pending timeout so the fallback can
   // never appear over a working video.
   const handleEmbedLoad = () => {
     if (failTimer.current !== null) window.clearTimeout(failTimer.current);
     setEmbedFailed(false);
+    setEmbedLoaded(true);
   };
 
   // Step up/down the fixed playlist order (with wrap-around), like YouTube's
@@ -46,8 +58,37 @@ export function VideoModal({ speakers, activeIndex, onSelect, onClose }: VideoMo
     onSelect((activeIndex + delta + count) % count);
   };
 
-  // Reset the fallback state and arm a load-timeout each time the talk changes.
+  // Ask the loaded player to report its state, and wait for it to play. YouTube
+  // starts answering a little after `load`, so keep asking until it does.
   useEffect(() => {
+    if (activeIndex === null || !embedLoaded) return;
+    const start = () => setStartedIndex(activeIndex);
+    const ask = window.setInterval(() => {
+      iframeRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening" }), YOUTUBE);
+    }, 200);
+    const limit = window.setTimeout(start, COVER_LIMIT_MS);
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== YOUTUBE || e.source !== iframeRef.current?.contentWindow) return;
+      window.clearInterval(ask);
+      try {
+        // 1 is playing and 2 is paused.
+        if ([1, 2].includes(JSON.parse(e.data).info?.playerState)) start();
+      } catch {
+        // Not a player report.
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.clearInterval(ask);
+      window.clearTimeout(limit);
+      window.removeEventListener("message", onMessage);
+    };
+  }, [activeIndex, embedLoaded]);
+
+  // Reset the player state and arm a load-timeout each time the talk changes.
+  useEffect(() => {
+    setStartedIndex(null);
+    setEmbedLoaded(false);
     if (activeIndex === null) return;
     setEmbedFailed(false);
     failTimer.current = window.setTimeout(() => setEmbedFailed(true), EMBED_TIMEOUT_MS);
@@ -154,16 +195,27 @@ export function VideoModal({ speakers, activeIndex, onSelect, onClose }: VideoMo
                   </a>
                 ) : (
                   <iframe
+                    ref={iframeRef}
                     key={activeIndex}
-                    src={`https://www.youtube.com/embed/${getYouTubeId(
+                    src={`${YOUTUBE}/embed/${getYouTubeId(
                       speakers[activeIndex].youtubeUrl,
-                    )}?autoplay=1&rel=0`}
+                    )}?autoplay=1&rel=0&enablejsapi=1`}
                     title={speakers[activeIndex].title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     onLoad={handleEmbedLoad}
                     onError={() => setEmbedFailed(true)}
                   />
+                )}
+                {!embedFailed && (
+                  <div
+                    className={`vm-cover${startedIndex === activeIndex ? " vm-cover--off" : ""}`}
+                    key={`cover-${activeIndex}`}
+                    aria-hidden="true"
+                  >
+                    <img src={thumb(speakers[activeIndex].youtubeUrl)} alt="" />
+                    <span className="vm-spinner" />
+                  </div>
                 )}
                 <button
                   type="button"
