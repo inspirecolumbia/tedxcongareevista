@@ -3,7 +3,8 @@ import { newTab, TEAM_APPLICATION_URL } from "./links";
 import { PageFrame } from "./PageFrame";
 import photo from "../../assets/converge/top-about.webp";
 import volunteers from "../../assets/events/marquee1055.webp";
-import guests from "../../assets/events/marquee1145.webp";
+import left from "../../assets/events/marquee0246.webp";
+import right from "../../assets/events/marquee1145.webp";
 
 export function About() {
   return (
@@ -13,9 +14,19 @@ export function About() {
       photo={photo}
       alt="The organizing team applauding on stage"
     >
-      <section className="sec split photo-first">
+      <section className="sec split">
+        <figure className="meet">
+          <img src={left} alt="Two guests in suits joking over a name badge" width={600} height={600} />
+          <img src={right} alt="Two guests laughing together between talks" width={600} height={600} />
+          <figcaption>Photos from our 2026 event</figcaption>
+        </figure>
         <div>
           <h2>What we're here for</h2>
+          <p>
+            Our 2027 theme is Converge. <Link to="/#theme">See where it comes from</Link>
+          </p>
+        </div>
+        <div>
           <p className="lede">
             We bring together thinkers from many fields, and make room for real conversation between speakers, the
             audience and neighbors.
@@ -24,20 +35,7 @@ export function About() {
             Our name comes from the Congaree Vista, at the cultural and geographic heart of Columbia, South Carolina.
             The ideas are local, and we want their impact to last.
           </p>
-          <p>
-            Our 2027 theme is Converge. <Link to="/#theme">See where it comes from</Link>
-          </p>
         </div>
-        <figure>
-          <img
-            src={guests}
-            alt="Two guests laughing together between talks"
-            width={600}
-            height={600}
-            loading="lazy"
-          />
-          <figcaption>Photo from our 2026 event</figcaption>
-        </figure>
       </section>
       <section className="sec mist split">
         <div>

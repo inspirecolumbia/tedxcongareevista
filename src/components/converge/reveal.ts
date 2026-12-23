@@ -33,12 +33,12 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
     const early = watch(ahead);
     // The parts that slide in from both sides and meet have to be seen doing it.
     const onScreen = watch("-15%");
-    const halfShown = watch("0px", 0.5);
+    const halfShown = watch("-12%", 0.5);
     for (const selector of REVEAL) {
       root.current!.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
         el.classList.add("rise");
         el.style.setProperty("--d", `${(i % 4) * 50}ms`);
-        (el.matches(".rivers svg") ? halfShown : el.matches(".speakers h2") ? onScreen : early).observe(el);
+        (el.matches(".rivers svg,.meet") ? halfShown : el.matches(".speakers h2") ? onScreen : early).observe(el);
       });
     }
     return () => {

@@ -2,7 +2,7 @@ import { ActionList } from "./ActionList";
 import { DONATE_URL, INSTAGRAM_URL, SPONSOR_EMAIL, TEAM_APPLICATION_URL, TEAM_EMAIL } from "./links";
 import { PageFrame } from "./PageFrame";
 import photo from "../../assets/converge/top-support.webp";
-import volunteer from "../../assets/events/marquee1249.webp";
+import volunteer from "../../assets/events/marquee1549.webp";
 
 const WAYS = [
   {

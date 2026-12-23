@@ -528,7 +528,7 @@ body:has(.cv) .vm-player-fallback-play {
 }
 :where(.cv) .last {
   background: var(--mist);
-  padding: clamp(72px, 8vw, 130px) 0;
+  padding: clamp(52px, 6.8vw, 112px) 0;
 }
 :where(.cv) .head,
 :where(.cv) .views,
@@ -646,7 +646,7 @@ body:has(.cv) .vm-player-fallback-play {
   grid-template-columns: var(--cols);
   gap: var(--gap);
   align-items: center;
-  padding: clamp(72px, 8vw, 130px) var(--g);
+  padding: clamp(52px, 6.8vw, 112px) var(--g);
 }
 :where(.cv) .tedx img {
   width: 100%;
@@ -669,7 +669,7 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .involved {
   background: var(--ink);
   color: #fff;
-  padding: clamp(72px, 8vw, 120px) var(--g);
+  padding: clamp(52px, 6.8vw, 104px) var(--g);
 }
 :where(.cv) .involved ul {
   list-style: none;
@@ -743,7 +743,7 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .alerts {
   background: var(--red);
   color: #fff;
-  padding: clamp(56px, 5vw, 84px) var(--g);
+  padding: clamp(48px, 5vw, 84px) var(--g);
   display: grid;
   grid-template-columns: var(--cols);
   gap: 32px var(--gap);
@@ -752,18 +752,18 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) footer {
   background: #050405 url(../../assets/converge/water-red.webp) center 80%/cover;
   color: #fff;
-  padding-top: clamp(64px, 9vw, 150px);
+  padding-top: clamp(56px, 7.5vw, 126px);
 }
 :where(.cv) footer > img {
   width: min(100% - 2*var(--g), 1080px);
-  margin: 0 auto clamp(56px, 7vw, 110px);
+  margin: 0 auto clamp(48px, 5.8vw, 92px);
 }
 :where(.cv) footer > div {
   background: #050405;
-  padding: 44px var(--g) 48px;
+  padding: 36px var(--g) 40px;
   display: grid;
   justify-items: center;
-  gap: 24px;
+  gap: 16px;
   text-align: center;
   text-wrap: balance;
   font-size: 16px;
@@ -1361,7 +1361,7 @@ body:has(.lost) nav {
   text-decoration-color: var(--red);
 }
 :where(.cv) .sec {
-  padding: clamp(72px, 8vw, 130px) var(--g);
+  padding: clamp(52px, 6.8vw, 112px) var(--g);
 }
 :where(.cv) .mist {
   background: var(--mist);
@@ -1377,7 +1377,7 @@ body:has(.lost) nav {
   top: 110px;
   align-self: start;
 }
-:where(.cv) .split h2 + .lede {
+:where(.cv) .split h2 + p {
   margin-top: 28px;
 }
 :where(.cv) .split p {
@@ -1407,11 +1407,11 @@ body:has(.lost) nav {
 }
 /* Long text runs in two columns under its heading, so no side is left empty. */
 @media (min-width: 861px) {
-  :where(.cv) .split:has(figure) {
+  :where(.cv) .split:has(> div + figure) {
     padding-block: clamp(56px, 6vw, 88px);
     align-items: center;
   }
-  :where(.cv) .split:has(figure) > :first-child {
+  :where(.cv) .split:has(> div + figure) > :first-child {
     position: static;
     align-self: center;
   }
@@ -1451,7 +1451,7 @@ body:has(.lost) nav {
 :where(.cv) .rivers .txt {
   display: grid;
   gap: 28px;
-  padding: clamp(72px, 8vw, 130px) 0 clamp(72px, 8vw, 130px) var(--g);
+  padding: clamp(52px, 6.8vw, 112px) 0 clamp(52px, 6.8vw, 112px) var(--g);
 }
 :where(.cv) .rivers svg {
   display: block;
@@ -1542,7 +1542,7 @@ body:has(.lost) nav {
   --logo-h:96px;
 }
 :where(.cv) .tier + .tier {
-  margin-top: clamp(36px, 4vw, 56px);
+  margin-top: clamp(32px, 3.2vw, 46px);
 }
 :where(.cv) .tier h3 {
   font-size: 22px;
@@ -1556,7 +1556,7 @@ body:has(.lost) nav {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 32px 48px;
+  gap: 20px 48px;
 }
 :where(.cv) .tier :is(li, a) {
   display: flex;
@@ -1653,7 +1653,7 @@ body:has(.lost) nav {
     grid-template-columns: minmax(0, 1fr);
   }
   :where(.cv) .rivers .txt {
-    padding: 64px var(--g) 32px;
+    padding: 44px var(--g) 28px;
   }
   :where(.cv) .rivers svg {
     height: auto;
@@ -1704,12 +1704,6 @@ body:has(.lost) nav {
   :where(.cv) .tier .wide-logo {
     max-width: 270px;
   }
-  :where(.cv) .photo-first {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-  :where(.cv) .photo-first figure {
-    order: -1;
-  }
 }
 /* Six logos break into four and two, not five and one. */
 @media (min-width: 861px) {
@@ -1745,6 +1739,8 @@ body:has(.lost) nav {
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
+  /* Taken in the dark, behind the scenes. */
+  filter: brightness(1.7);
   -webkit-mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
   mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
 }
@@ -1781,8 +1777,8 @@ body:has(.lost) nav {
     width: 100%;
     height: 100%;
     object-position: 50% 0;
-    -webkit-mask: linear-gradient(#0003, #000 22%, #000 52%, #0002 86%);
-    mask: linear-gradient(#0003, #000 22%, #000 52%, #0002 86%);
+    -webkit-mask: linear-gradient(#0003, #000 22%, #000 48%, #0001 80%);
+    mask: linear-gradient(#0003, #000 22%, #000 48%, #0001 80%);
   }
 }
 @media (max-width: 860px) {
@@ -1824,4 +1820,68 @@ body:has(.lost) nav {
   :where(.cv) .nav img {
     height: 34px;
   }
+}
+/* Two conversations come in from opposite sides and meet along a slant, like the
+   two halves of the wordmark. */
+:where(.cv) .split .meet {
+  --slant: clamp(28px, 8vw, 130px);
+  grid-column: 1/-1;
+  position: relative;
+  top: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: clamp(12px, 2.4vw, 36px);
+}
+:where(.cv) .split .meet img {
+  width: calc(50% + var(--slant) / 2 - 4px);
+  aspect-ratio: auto;
+  height: clamp(210px, 35vw, 560px);
+  object-position: 50% 8%;
+  border-radius: 20px 0 0 20px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+:where(.cv) .split .meet img + img {
+  margin-left: calc(8px - var(--slant));
+  border-radius: 0 20px 20px 0;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+:where(.cv) .split .meet figcaption {
+  width: 100%;
+}
+:where(.cv) .meet.rise {
+  opacity: 1;
+  translate: 0 0;
+}
+:where(.cv) .meet.rise img {
+  opacity: 0;
+  translate: -24vw 0;
+}
+:where(.cv) .meet.rise img + img {
+  translate: 24vw 0;
+}
+:where(.cv) .meet.rise.in img {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity .5s ease-out, translate 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+/* The page clips the photos while they are still off to the sides. */
+:where(.cv) .sec:has(.meet) {
+  overflow-x: clip;
+}
+@media (max-width: 860px) {
+  :where(.cv) .tall > img {
+    margin-top: 0;
+    aspect-ratio: 4/5;
+    object-position: 22% 0;
+    -webkit-mask: linear-gradient(#0003, #000 20%, #000 50%, #0002 82%, #0000);
+    mask: linear-gradient(#0003, #000 20%, #000 50%, #0002 82%, #0000);
+  }
+  :where(.cv) .tall > div {
+    margin-top: -140px;
+  }
+}
+/* Keeps the small lines readable where a bright wave runs behind them. */
+:where(.cv) .hero :is(.what, .when) {
+  text-shadow: 0 0 6px #000a, 0 0 28px #000;
 }
