@@ -395,25 +395,11 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .panel figure img {
   width: 100%;
   height: auto;
-  -webkit-mask: linear-gradient(#0000, #000 22%);
-  mask: linear-gradient(#0000, #000 22%);
-}
-:where(.cv) .panel figure::before,
-:where(.cv) .panel figure::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 16%;
-  background:
-    linear-gradient(
-      90deg,
-      #020202 12%,
-      #02020200);
-}
-:where(.cv) .panel figure::after {
-  inset: 0 0 0 auto;
-  width: 14%;
-  transform: scaleX(-1);
+  --side: 14%;
+  -webkit-mask: linear-gradient(#0000, #000 22%), linear-gradient(90deg, #0000, #000 var(--side), #000 calc(100% - var(--side)), #0000);
+  mask: linear-gradient(#0000, #000 22%), linear-gradient(90deg, #0000, #000 var(--side), #000 calc(100% - var(--side)), #0000);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 :where(.cv) .panel figcaption {
   position: relative;
@@ -932,9 +918,8 @@ body:has(.cv) .vm-player-fallback-play {
     --w: 420px;
     padding: 0 var(--g);
   }
-  :where(.cv) .panel figure::before,
-  :where(.cv) .panel figure::after {
-    width: 6%;
+  :where(.cv) .panel figure img {
+    --side: 6%;
   }
   :where(.cv) .panel figcaption {
     text-align: left;

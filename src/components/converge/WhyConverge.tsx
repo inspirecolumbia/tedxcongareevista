@@ -36,7 +36,7 @@ export function WhyConverge() {
           </g>
         ))}
         <text x="560" y="130">Broad</text>
-        <text x="254" y="222">Saluda</text>
+        <text x="364" y="222" textAnchor="end">Saluda</text>
         <text x="566" y="552" textAnchor="end">
           Congaree
         </text>
