@@ -110,9 +110,11 @@ export function ConvergePage() {
           <span>total views across our talks on YouTube</span>
         </p>
         <TalkRow />
-        <PhotoRow playing={playing} />
         <p className="more">
           <a {...newTab(PLAYLIST_URL)}>Watch the full playlist</a>
+        </p>
+        <PhotoRow playing={playing} />
+        <p className="more">
           <a {...newTab(PHOTOS_URL)}>See every photo</a>
           <Link to="/2026">Visit the 2026 site</Link>
         </p>

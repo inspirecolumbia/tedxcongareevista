@@ -562,11 +562,20 @@ body:has(.cv) .vm-player-fallback-play {
   align-items: end;
   gap: 20px 60px;
 }
-:where(.cv) .head h2 {
+:where(.cv) .head h2,
+:where(.cv) .tedx h2 {
   font-size: clamp(34px, 3.4vw, 50px);
 }
 :where(.cv) .head p {
   max-width: 36ch;
+}
+/* The same two columns as the speakers section above it. */
+@media (min-width: 861px) {
+  :where(.cv) .head {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    column-gap: clamp(32px, 5vw, 88px);
+  }
 }
 :where(.cv) .views {
   margin: 44px 0 52px;
@@ -607,7 +616,7 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .photo-row {
   gap: 14px;
 }
-:where(.cv) .talks + .bar {
+:where(.cv) .talks ~ .bar {
   margin-top: 56px;
 }
 :where(.cv) .photos {
@@ -628,10 +637,19 @@ body:has(.cv) .vm-player-fallback-play {
   grid-column: span 2;
 }
 :where(.cv) .more {
-  margin-top: 40px;
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
   gap: 14px 40px;
+}
+/* A taller area to tap than the line of text. */
+:where(.cv) .more a {
+  position: relative;
+}
+:where(.cv) .more a::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
 }
 :where(.cv) .tedx {
   display: grid;
@@ -928,6 +946,9 @@ body:has(.cv) .vm-player-fallback-play {
     padding: 56px 0 40px;
     gap: 28px;
   }
+  :where(.cv) .panel h2 {
+    font-size: 40px;
+  }
   :where(.cv) .panel .txt {
     --w: 420px;
     padding: 0 var(--g);
@@ -947,7 +968,8 @@ body:has(.cv) .vm-player-fallback-play {
     margin: 32px 0 40px;
   }
   :where(.cv) .views strong {
-    font-size: 15.4vw;
+    /* shortcut: fits six digits, make this smaller when the count nears a million */
+    font-size: calc((100vw - 2 * var(--g)) / 5.45);
     line-height: .95;
   }
   :where(.cv) .sign div {
@@ -986,14 +1008,6 @@ body:has(.cv) .vm-player-fallback-play {
   }
   :where(.cv) .when {
     margin-top: 18px;
-  }
-  :where(.cv) .more {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-  }
-  :where(.cv) .more a {
-    margin-block: 10px;
   }
   :where(.cv) .tedx img {
     aspect-ratio: 16/9;
