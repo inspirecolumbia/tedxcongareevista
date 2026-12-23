@@ -1542,7 +1542,7 @@ body:has(.lost) nav {
   --logo-h:96px;
 }
 :where(.cv) .tier + .tier {
-  margin-top: clamp(32px, 3.2vw, 46px);
+  margin-top: clamp(36px, 4.2vw, 62px);
 }
 :where(.cv) .tier h3 {
   font-size: 24px;
@@ -1711,7 +1711,7 @@ body:has(.lost) nav {
     max-width: 800px;
   }
 }
-/* A photo in the first action, fading into its red on both sides. */
+/* A photo in the first action, fading into its red. */
 :where(.cv) .involved a:has(img) {
   position: relative;
   overflow: hidden;
@@ -1734,13 +1734,13 @@ body:has(.lost) nav {
 }
 :where(.cv) .involved a img {
   position: absolute;
-  inset: 0 8% 0 auto;
-  width: 44%;
+  inset: 0 0 0 auto;
+  width: 50%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 14%;
-  -webkit-mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
-  mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
+  -webkit-mask: linear-gradient(90deg, #0000, #000 34%, #000 62%, #0001 86%);
+  mask: linear-gradient(90deg, #0000, #000 34%, #000 62%, #0001 86%);
 }
 @media (min-width: 861px) {
   :where(.cv) .involved a:has(img) {
@@ -1883,13 +1883,31 @@ body:has(.lost) nav {
 :where(.cv) .hero :is(.what, .when) {
   text-shadow: 0 0 6px #000a, 0 0 28px #000;
 }
-/* Too narrow for four people, so each side keeps the one facing in. */
+/* Too narrow for four people, so each side keeps one, and the photos trade
+   places so that the two face each other. */
 @media (max-width: 600px) {
   :where(.cv) .split .meet img {
+    order: 1;
     height: 290px;
     object-position: 100% 0;
+    margin-left: calc(8px - var(--slant));
+    border-radius: 0 20px 20px 0;
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
   }
   :where(.cv) .split .meet img + img {
+    order: 0;
     object-position: 0 0;
+    margin-left: 0;
+    border-radius: 20px 0 0 20px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+  :where(.cv) .split .meet figcaption {
+    order: 2;
+  }
+  :where(.cv) .meet.rise:not(.in) img {
+    translate: 24vw 0;
+  }
+  :where(.cv) .meet.rise:not(.in) img + img {
+    translate: -24vw 0;
   }
 }

@@ -104,7 +104,7 @@ export function ConvergePage() {
       <section className="last" id="last-year">
         <div className="head">
           <h2>From last year's event</h2>
-          <p>Sixteen speakers took the stage in March 2026. Their talks have kept travelling since.</p>
+          <p>Sixteen speakers took the stage in March 2026. Their talks have kept traveling since.</p>
         </div>
         <p className="views">
           <TotalViews />{" "}
