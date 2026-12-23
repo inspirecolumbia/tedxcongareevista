@@ -12,7 +12,8 @@ export function Sponsors() {
       title="Sponsor our 2027 event"
       text="Sponsors help bring Converge to the stage. Our 2027 sponsors will be thanked here."
       photo={photo}
-      alt="The volunteer team lined up on the TEDxCongaree Vista stage"
+      alt="Three organizers on the TEDxCongaree Vista stage, seen from the audience"
+      fade="40%"
       action={
         <a className="btn" {...newTab(`mailto:${SPONSOR_EMAIL}`)}>
           Become a sponsor
@@ -22,12 +23,12 @@ export function Sponsors() {
       <section className="sec sponsors">
         <img src={logo} alt="TEDxCongaree Vista" width={2000} height={438} />
         <h2>Thank you to our 2026 sponsors</h2>
-        {SPONSORS_2026.map(({ tier, sponsors }) => (
-          <div className="tier" key={tier}>
+        {SPONSORS_2026.map(({ tier, sponsors }, i) => (
+          <div className={i < 2 ? "tier top-tier" : i < 4 ? "tier mid-tier" : "tier"} key={tier}>
             <h3>{tier}</h3>
             <ul>
-              {sponsors.map(({ name, logo, href, zoom }) => {
-                const img = <img src={logo} alt={name} loading="lazy" style={zoom ? { transform: `scale(${zoom})` } : undefined} />;
+              {sponsors.map(({ name, logo, trimmed, href }) => {
+                const img = <img src={trimmed ?? logo} alt={name} loading="lazy" />;
                 return <li key={name}>{href ? <a {...newTab(href)}>{img}</a> : img}</li>;
               })}
             </ul>

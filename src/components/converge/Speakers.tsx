@@ -10,7 +10,8 @@ export function Speakers() {
       title="2027 speakers announced soon"
       text="Meet the lineup here as speakers are announced. Have an idea worth sharing? Applications are open."
       photo={photo}
-      alt="A speaker on stage, seen from the side with the audience in shadow"
+      alt="A speaker in red glasses talking with a volunteer at the event"
+      fade="42%"
       action={
         <a className="btn" {...newTab(SPEAKER_APPLICATION_URL)}>
           Apply to speak
