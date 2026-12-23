@@ -21,12 +21,14 @@ export function AboutTedx() {
       alt="Three organizers on stage in front of the large red TEDx letters"
     >
       <section className="sec split">
-        <h2>What is TEDx?</h2>
         <div>
+          <h2>What is TEDx?</h2>
           <p className="lede">
             In the spirit of discovering and spreading ideas, TEDx is a program of local, self-organized events that
             bring people together to share a TED-like experience.
           </p>
+        </div>
+        <div>
           <p>
             At a TEDx event, TED Talks video and live speakers combine to spark deep discussion and connection. These
             local, self-organized events are branded TEDx, where x&nbsp;=&nbsp;independently organized TED&nbsp;event.
@@ -37,13 +39,15 @@ export function AboutTedx() {
           </p>
         </div>
       </section>
-      <section className="sec mist split">
-        <h2>What is TED?</h2>
+      <section className="sec mist split long">
         <div>
+          <h2>What is TED?</h2>
           <p className="lede">
             TED is a nonprofit, nonpartisan organization dedicated to discovering, debating and spreading ideas that
             spark conversation, deepen understanding and drive meaningful change.
           </p>
+        </div>
+        <div className="flow">
           <p>
             It is devoted to curiosity, reason, wonder and the pursuit of knowledge, without an agenda. TED welcomes
             people from every discipline and culture who seek a deeper understanding of the world and connection with

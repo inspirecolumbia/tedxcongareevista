@@ -11,7 +11,7 @@ const REVEAL = [
   ".tedx>picture,.tedx>div>*",
   ".involved h2,.involved li",
   ".alerts>*",
-  ".sec>*,.rivers .txt>*",
+  ".sec>*,.rivers .txt>*,.rivers svg",
 ];
 
 /** Lifts each part of the page into place the first time it scrolls into view. */
@@ -38,7 +38,7 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
       root.current!.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
         el.classList.add("rise");
         el.style.setProperty("--d", `${(i % 4) * 50}ms`);
-        (el.matches(".meet span, .speakers h2") ? onScreen : early).observe(el);
+        (el.matches(".meet span, .speakers h2, .rivers svg") ? onScreen : early).observe(el);
       });
     }
     return () => {

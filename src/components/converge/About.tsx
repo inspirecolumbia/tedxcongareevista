@@ -3,6 +3,7 @@ import { newTab, TEAM_APPLICATION_URL } from "./links";
 import { PageFrame } from "./PageFrame";
 import { WhyConverge } from "./WhyConverge";
 import photo from "../../assets/converge/top-about.webp";
+import volunteers from "../../assets/events/marquee1055.webp";
 
 export function About() {
   return (
@@ -14,11 +15,13 @@ export function About() {
     >
       <WhyConverge />
       <section className="sec split">
-        <h2>What we're here for</h2>
         <div>
+          <h2>What we're here for</h2>
           <p className="lede">
             Our name comes from the Congaree Vista, at the cultural and geographic heart of Columbia, South Carolina.
           </p>
+        </div>
+        <div>
           <p>
             We bring together thinkers from many fields, and make room for real conversation between speakers, the
             audience and neighbors. The ideas are local, and we want their impact to last.
@@ -29,8 +32,8 @@ export function About() {
         </div>
       </section>
       <section className="sec mist split">
-        <h2>Run by volunteers</h2>
         <div>
+          <h2>Run by volunteers</h2>
           <p className="lede">
             TEDxCongaree Vista is operated by Inspire Columbia, a South Carolina 501(c)(3) nonprofit where everyone is a
             volunteer.
@@ -39,6 +42,16 @@ export function About() {
             <a {...newTab(TEAM_APPLICATION_URL)}>Join the team</a>
           </p>
         </div>
+        <figure>
+          <img
+            src={volunteers}
+            alt="Two volunteers in event T-shirts and staff badges, smiling"
+            width={600}
+            height={600}
+            loading="lazy"
+          />
+          <figcaption>Photo from our 2026 event</figcaption>
+        </figure>
       </section>
     </PageFrame>
   );

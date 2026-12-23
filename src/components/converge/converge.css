@@ -42,6 +42,9 @@ body:has(.cv) .vm-player-fallback-play {
   --paper:#fff;
   --mist:#efedee;
   --g:clamp(18px,4vw,64px);
+  /* The two columns every split section shares, so their right sides line up. */
+  --cols:minmax(0,7fr) minmax(0,5fr);
+  --gap:clamp(32px,5vw,88px);
   color-scheme: light;
   background: var(--paper);
   color: var(--ink);
@@ -176,7 +179,12 @@ body:has(.cv) .vm-player-fallback-play {
   transition:
     background .25s,
     color .25s,
+    padding .25s,
     transform .3s;
+}
+/* With no pill behind it, the menu lines up with the page. */
+:where(.cv) .nav:not(.on) {
+  padding-inline: 0;
 }
 :where(.cv) .nav.off:not(:focus-within) {
   transform: translateY(-110px);
@@ -385,6 +393,8 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .panel figure img {
   width: 100%;
   height: auto;
+  -webkit-mask: linear-gradient(#0000, #000 22%);
+  mask: linear-gradient(#0000, #000 22%);
 }
 :where(.cv) .panel figure::before,
 :where(.cv) .panel figure::after {
@@ -426,7 +436,7 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .sign div {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 16px 10px;
 }
 :where(.cv) .sign input {
   flex: 1 1 220px;
@@ -543,8 +553,8 @@ body:has(.cv) .vm-player-fallback-play {
 }
 :where(.cv) .speakers .txt {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 28px clamp(32px, 5vw, 88px);
+  grid-template-columns: var(--cols);
+  gap: 28px var(--gap);
   align-items: end;
   padding: clamp(72px, 8vw, 130px) var(--g) 0;
 }
@@ -586,8 +596,8 @@ body:has(.cv) .vm-player-fallback-play {
 @media (min-width: 861px) {
   :where(.cv) .head {
     display: grid;
-    grid-template-columns: 7fr 5fr;
-    column-gap: clamp(32px, 5vw, 88px);
+    grid-template-columns: var(--cols);
+    column-gap: var(--gap);
   }
 }
 :where(.cv) .views {
@@ -602,8 +612,8 @@ body:has(.cv) .vm-player-fallback-play {
 @media (min-width: 861px) {
   :where(.cv) .views {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(32px, 5vw, 88px);
+    grid-template-columns: var(--cols);
+    column-gap: var(--gap);
   }
   :where(.cv) .views strong {
     justify-self: start;
@@ -676,8 +686,8 @@ body:has(.cv) .vm-player-fallback-play {
 }
 :where(.cv) .tedx {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 6vw, 104px);
+  grid-template-columns: var(--cols);
+  gap: var(--gap);
   align-items: center;
   padding: clamp(72px, 8vw, 130px) var(--g);
 }
@@ -778,8 +788,8 @@ body:has(.cv) .vm-player-fallback-play {
   color: #fff;
   padding: clamp(56px, 5vw, 84px) var(--g);
   display: grid;
-  grid-template-columns: 7fr 6fr;
-  gap: 32px 80px;
+  grid-template-columns: var(--cols);
+  gap: 32px var(--gap);
   align-items: center;
 }
 :where(.cv) footer {
@@ -827,7 +837,7 @@ body:has(.cv) .vm-player-fallback-play {
   }
 }
 :where(.cv) .pages {
-  gap: 0 24px;
+  gap: 0 clamp(18px, 5vw, 24px);
 }
 :where(.cv) .pages a {
   padding-block: 10px;
@@ -1011,6 +1021,10 @@ body:has(.cv) .vm-player-fallback-play {
   :where(.cv) .involved b {
     font-size: clamp(19px, 5.4vw, 28px);
   }
+}
+:where(.cv) .involved a span {
+  font-size: 20px;
+  line-height: 1.4;
 }
 /* Below this the title, the text and the arrow no longer fit on one line. */
 @media (max-width: 1240px) {
@@ -1366,8 +1380,8 @@ body:has(.lost) nav {
 :where(.cv) .top > div {
   position: relative;
   z-index: 2;
-  max-width: 50%;
-  padding: 150px 0 clamp(48px, 6vw, 96px) var(--g);
+  max-width: 60%;
+  padding: 150px 0 clamp(78px, 6vw, 96px) var(--g);
 }
 :where(.cv) .top h1 {
   font: 750 clamp(42px, 5.6vw, 88px)/1 Archivo, sans-serif;
@@ -1388,10 +1402,9 @@ body:has(.lost) nav {
 :where(.cv) .top small {
   position: absolute;
   z-index: 2;
-  right: var(--g);
-  bottom: 18px;
+  left: var(--g);
+  bottom: 22px;
   font-size: 14px;
-  text-shadow: 0 0 6px #000, 0 0 2px #000;
 }
 :where(.cv) .nav [aria-current] {
   text-decoration-color: var(--red);
@@ -1404,14 +1417,17 @@ body:has(.lost) nav {
 }
 :where(.cv) .split {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 28px clamp(32px, 5vw, 88px);
+  grid-template-columns: var(--cols);
+  gap: 28px var(--gap);
 }
 /* Stays beside the text while a long column scrolls past. */
-:where(.cv) .split h2 {
+:where(.cv) .split > :first-child {
   position: sticky;
   top: 110px;
   align-self: start;
+}
+:where(.cv) .split h2 + .lede {
+  margin-top: 28px;
 }
 :where(.cv) .split p {
   text-wrap: pretty;
@@ -1419,36 +1435,105 @@ body:has(.lost) nav {
 :where(.cv) .split p + p {
   margin-top: 20px;
 }
-/* The slanted meeting of the homepage's speakers section, with room for text. */
+:where(.cv) .split figure {
+  margin: 0;
+}
+:where(.cv) .split figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+:where(.cv) .split figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+}
+/* Long text runs in two columns under its heading, so no side is left empty. */
+@media (min-width: 861px) {
+  :where(.cv) .split:has(figure) {
+    align-items: center;
+  }
+  :where(.cv) .split:has(figure) > :first-child {
+    position: static;
+    align-self: center;
+  }
+  :where(.cv) .long {
+    --cols:minmax(0,1fr) minmax(0,1fr);
+  }
+  :where(.cv) .long > * {
+    grid-column: 1/-1;
+  }
+  :where(.cv) .long > :first-child {
+    position: static;
+  }
+  :where(.cv) .long .lede {
+    max-width: 36em;
+    font-size: clamp(24px, 2vw, 30px);
+    line-height: 1.35;
+  }
+  :where(.cv) .flow {
+    margin-top: 28px;
+    columns: 2;
+    column-gap: var(--gap);
+  }
+  :where(.cv) .flow p {
+    break-inside: avoid;
+  }
+}
+/* The theme on the left, the two rivers running together on the right and off the page. */
 :where(.cv) .rivers {
-  position: relative;
   display: grid;
-  align-items: end;
-  min-height: clamp(520px, 46vw, 760px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: clip;
   background: #020202;
   color: #fff;
 }
-:where(.cv) .rivers .meet {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-:where(.cv) .rivers .meet i {
-  animation: none;
-}
-:where(.cv) .rivers .meet::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(75deg, #020202e6 15%, #02020200 70%);
-}
 :where(.cv) .rivers .txt {
-  position: relative;
   display: grid;
-  gap: 24px;
-  max-width: calc(620px + var(--g));
-  padding: clamp(72px, 8vw, 130px) 0 clamp(56px, 6vw, 96px) var(--g);
+  gap: 28px;
+  padding: clamp(72px, 8vw, 130px) 0 clamp(72px, 8vw, 130px) var(--g);
+}
+:where(.cv) .rivers svg {
+  display: block;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 12%);
+  mask: linear-gradient(90deg, #0000, #000 12%);
+}
+:where(.cv) .rivers mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 100;
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 1.8s cubic-bezier(.45, 0, .25, 1) .15s;
+}
+:where(.cv) .rivers mask path[stroke] {
+  stroke: url(#river-fade);
+}
+:where(.cv) .rivers svg.rise:not(.in) mask path {
+  stroke-dashoffset: 1;
+}
+:where(.cv) .rivers image {
+  mix-blend-mode: screen;
+  filter: brightness(1.35);
+}
+:where(.cv) .rivers text {
+  fill: #fff;
+  font: 700 30px Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.02em;
+}
+:where(.cv) .rivers .lede {
+  max-width: 21em;
+  font-size: clamp(26px, 3vw, 46px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+:where(.cv) .rivers .lede + p {
+  max-width: 52ch;
 }
 @media (max-width: 860px) {
   :where(.cv) .top {
@@ -1466,6 +1551,9 @@ body:has(.lost) nav {
     max-width: none;
     padding: 8px var(--g) 28px;
   }
+  :where(.cv) .top h1 {
+    font-size: min(40px, 10.2vw);
+  }
   :where(.cv) .top p {
     margin-top: 16px;
     font-size: 20px;
@@ -1477,13 +1565,21 @@ body:has(.lost) nav {
   :where(.cv) .split {
     grid-template-columns: minmax(0, 1fr);
   }
-  :where(.cv) .split h2 {
+  :where(.cv) .split > :first-child {
     position: static;
   }
-  :where(.cv) .rivers .txt {
-    padding-right: var(--g);
+  :where(.cv) .rivers {
+    grid-template-columns: minmax(0, 1fr);
   }
-  :where(.cv) .rivers .meet::before {
-    background: #0202028c;
+  :where(.cv) .rivers .txt {
+    padding: 72px var(--g) 40px;
+  }
+  :where(.cv) .rivers svg {
+    height: auto;
+    -webkit-mask: linear-gradient(#0000, #000 28%);
+    mask: linear-gradient(#0000, #000 28%);
+  }
+  :where(.cv) .rivers text {
+    font-size: 40px;
   }
 }
