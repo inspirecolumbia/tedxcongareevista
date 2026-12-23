@@ -11,6 +11,7 @@ const REVEAL = [
   ".tedx>picture,.tedx>div>*",
   ".involved h2,.involved li",
   ".alerts>*",
+  ".sec>*,.rivers .txt>*",
 ];
 
 /** Lifts each part of the page into place the first time it scrolls into view. */

@@ -32,7 +32,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col items-center text-center">
           {/* Logo */}
-          <Link to="/">
+          <Link to="/2026">
             <img
               src={footerLogo}
               alt="TEDxCongaree Vista Footer Logo"
@@ -79,21 +79,21 @@ export function Footer() {
           {/* Links */}
           <div className="mt-4 flex items-center justify-center gap-6 text-sm text-black">
             <Link
-              to="/about-ted"
+              to="/2026/about-ted"
               className="underline underline-offset-4 hover:text-gray-200"
             >
               About TED
             </Link>
             <span className="text-gray-500">•</span>
             <Link
-              to="/about"
+              to="/2026/about"
               className="underline underline-offset-4 hover:text-gray-200"
             >
               About Us
             </Link>
             <span className="text-gray-500">•</span>
             <Link
-              to="/support"
+              to="/2026/support"
               className="underline underline-offset-4 hover:text-gray-200"
             >
               Contact Us

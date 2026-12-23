@@ -4,10 +4,9 @@ import logo from "../../assets/longlogo-white.webp";
 import wordmark from "../../assets/converge/wordmark.webp";
 
 const PAGES = [
+  ["Speakers", "/speakers"],
   ["About us", "/about"],
   ["About TEDx", "/about-ted"],
-  ["News", "/news"],
-  ["Sponsors", "/sponsors"],
   ["Contact", "/support"],
 ];
 

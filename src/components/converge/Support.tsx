@@ -1,0 +1,39 @@
+import { ActionList } from "./ActionList";
+import { DONATE_URL, INSTAGRAM_URL, SPONSOR_EMAIL, TEAM_APPLICATION_URL, TEAM_EMAIL } from "./links";
+import { PageFrame } from "./PageFrame";
+import photo from "../../assets/converge/top-support.webp";
+
+const WAYS = [
+  { title: "Donate", text: "A gift to Inspire Columbia, the nonprofit behind the event.", href: DONATE_URL },
+  { title: "Join the team", text: "Marketing, production, finance, web and more.", href: TEAM_APPLICATION_URL },
+  { title: "Become a sponsor", text: SPONSOR_EMAIL, href: `mailto:${SPONSOR_EMAIL}` },
+  { title: "Spread the word", text: "Follow us on Instagram and share the event.", href: INSTAGRAM_URL },
+];
+
+export function Support() {
+  return (
+    <PageFrame
+      title="Help make it happen"
+      text="TEDxCongaree Vista is run entirely by volunteers. There's a place for you in it."
+      photo={photo}
+      alt="Two team members laughing over coffee on event day"
+    >
+      <ActionList title="Ways to help" actions={WAYS} />
+      <section className="sec split">
+        <h2>Contact us</h2>
+        <div>
+          <p>
+            Questions about the event
+            <br />
+            <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>
+          </p>
+          <p>
+            Sponsorship
+            <br />
+            <a href={`mailto:${SPONSOR_EMAIL}`}>{SPONSOR_EMAIL}</a>
+          </p>
+        </div>
+      </section>
+    </PageFrame>
+  );
+}

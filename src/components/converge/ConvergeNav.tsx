@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { TicketAlertsLink } from "./TicketAlertsLink";
 import logoWhite from "../../assets/longlogo-white.webp";
 import logoBlack from "../../assets/longlogo-black.webp";
@@ -29,8 +29,8 @@ export function ConvergeNav() {
 
   return (
     <div className="cv">
-      <a className="skip" href="#tickets">
-        Skip to event details
+      <a className="skip" href="#content">
+        Skip to content
       </a>
       <header className={`nav ${state}`}>
         <Link to="/" className="logo" onClick={() => window.scrollTo({ top: 0 })}>
@@ -38,12 +38,10 @@ export function ConvergeNav() {
           <img className="lb" src={logoBlack} alt="TEDxCongaree Vista" />
         </Link>
         <nav id="converge-links" aria-label="Main" onClick={() => setOpen(false)}>
-          <a href="#speakers-2027">Speakers</a>
-          <Link to="/sponsors">Sponsors</Link>
-          <Link to="/support">Support</Link>
-          <Link to="/news">News</Link>
-          <Link to="/about">About</Link>
-          <Link to="/2026">2026</Link>
+          <NavLink to="/speakers">Speakers</NavLink>
+          <NavLink to="/support">Support</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/about-ted">About TEDx</NavLink>
           <TicketAlertsLink className="btn inmenu" />
         </nav>
         <TicketAlertsLink className="btn small" />

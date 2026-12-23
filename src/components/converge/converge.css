@@ -1334,3 +1334,156 @@ body:has(.lost) nav {
     translate: 0 26px;
   }
 }
+
+/* The pages other than the homepage */
+:where(.cv) .top {
+  position: relative;
+  min-height: min(76svh, 720px);
+  display: grid;
+  align-items: end;
+  background: #020202;
+  color: #fff;
+  overflow: hidden;
+}
+:where(.cv) .top > img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 55%);
+  mask: linear-gradient(90deg, #0000, #000 55%);
+}
+/* Keeps the menu readable over a bright photo. */
+:where(.cv) .top::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 170px;
+  background: linear-gradient(#020202d9, #02020200);
+}
+:where(.cv) .top > div {
+  position: relative;
+  z-index: 2;
+  max-width: 50%;
+  padding: 150px 0 clamp(48px, 6vw, 96px) var(--g);
+}
+:where(.cv) .top h1 {
+  font: 750 clamp(42px, 5.6vw, 88px)/1 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+:where(.cv) .top p {
+  margin-top: 24px;
+  max-width: 34ch;
+  font-size: 22px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+:where(.cv) .top .btn {
+  margin-top: 30px;
+}
+:where(.cv) .top small {
+  position: absolute;
+  z-index: 2;
+  right: var(--g);
+  bottom: 18px;
+  font-size: 14px;
+  text-shadow: 0 0 6px #000, 0 0 2px #000;
+}
+:where(.cv) .nav [aria-current] {
+  text-decoration-color: var(--red);
+}
+:where(.cv) .sec {
+  padding: clamp(72px, 8vw, 130px) var(--g);
+}
+:where(.cv) .mist {
+  background: var(--mist);
+}
+:where(.cv) .split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px clamp(32px, 5vw, 88px);
+}
+/* Stays beside the text while a long column scrolls past. */
+:where(.cv) .split h2 {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+}
+:where(.cv) .split p {
+  text-wrap: pretty;
+}
+:where(.cv) .split p + p {
+  margin-top: 20px;
+}
+/* The slanted meeting of the homepage's speakers section, with room for text. */
+:where(.cv) .rivers {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(520px, 46vw, 760px);
+  background: #020202;
+  color: #fff;
+}
+:where(.cv) .rivers .meet {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+:where(.cv) .rivers .meet i {
+  animation: none;
+}
+:where(.cv) .rivers .meet::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(75deg, #020202e6 15%, #02020200 70%);
+}
+:where(.cv) .rivers .txt {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  max-width: calc(620px + var(--g));
+  padding: clamp(72px, 8vw, 130px) 0 clamp(56px, 6vw, 96px) var(--g);
+}
+@media (max-width: 860px) {
+  :where(.cv) .top {
+    min-height: 0;
+  }
+  :where(.cv) .top > img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    -webkit-mask: linear-gradient(#000 60%, #0000);
+    mask: linear-gradient(#000 60%, #0000);
+  }
+  :where(.cv) .top > div {
+    max-width: none;
+    padding: 8px var(--g) 28px;
+  }
+  :where(.cv) .top p {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  :where(.cv) .top small {
+    position: static;
+    padding: 0 var(--g) 40px;
+  }
+  :where(.cv) .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cv) .split h2 {
+    position: static;
+  }
+  :where(.cv) .rivers .txt {
+    padding-right: var(--g);
+  }
+  :where(.cv) .rivers .meet::before {
+    background: #0202028c;
+  }
+}

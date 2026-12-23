@@ -159,7 +159,7 @@ export function ConvergeHero({ playing, onPlayingChange }: ConvergeHeroProps) {
             </span>
           )}
         </h1>
-        <p className="what">A day of live TEDx talks in Columbia, South Carolina</p>
+        <p className="what">TEDxCongaree Vista: a day of live talks in South Carolina's capital</p>
         <p className="when">Saturday, April 17, 2027</p>
         <div className="acts">
           <TicketAlertsLink className="btn" />

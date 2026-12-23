@@ -1,8 +1,12 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/:page(sponsors|news)", "destination": "/2026/:page", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/(2026|2027|speakers|sponsors|support|news|about|about-ted)", "destination": "/index.html" }
+    { "source": "/(2026|2027|speakers|support|about|about-ted)", "destination": "/index.html" },
+    { "source": "/2026/(speakers|sponsors|support|news|about|about-ted)", "destination": "/index.html" }
   ],
   "headers": [
     {
