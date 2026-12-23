@@ -2,9 +2,15 @@ import { ActionList } from "./ActionList";
 import { DONATE_URL, INSTAGRAM_URL, SPONSOR_EMAIL, TEAM_APPLICATION_URL, TEAM_EMAIL } from "./links";
 import { PageFrame } from "./PageFrame";
 import photo from "../../assets/converge/top-support.webp";
+import volunteer from "../../assets/events/marquee1249.webp";
 
 const WAYS = [
-  { title: "Join the team", text: "Marketing, production, finance, web and more.", href: TEAM_APPLICATION_URL },
+  {
+    title: "Join the team",
+    text: "Marketing, production, finance, web and more.",
+    href: TEAM_APPLICATION_URL,
+    photo: volunteer,
+  },
   { title: "Donate", text: "A gift to Inspire Columbia, the nonprofit behind the event.", href: DONATE_URL },
   { title: "Become a sponsor", text: "Help bring Converge to the stage.", href: "/sponsors" },
   { title: "Spread the word", text: "Follow us on Instagram and share the event.", href: INSTAGRAM_URL },

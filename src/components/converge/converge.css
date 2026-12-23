@@ -1689,8 +1689,12 @@ body:has(.lost) nav {
   height: 100%;
   aspect-ratio: 1;
 }
+/* As tall as the two beside it and the gap between them. */
 :where(.cv) .trio :first-child {
   grid-row: span 2;
+  height: 0;
+  min-height: 100%;
+  aspect-ratio: auto;
 }
 :where(.cv) .trio figcaption {
   grid-column: 1/-1;
@@ -1711,5 +1715,113 @@ body:has(.lost) nav {
 @media (min-width: 861px) {
   :where(.cv) .tier ul:has(li:nth-child(6):last-child) {
     max-width: 800px;
+  }
+}
+/* A photo in the first action, fading into its red on both sides. */
+:where(.cv) .involved a:has(img) {
+  position: relative;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+/* The text goes under the title, clear of the photo. */
+:where(.cv) .involved a:has(img) b {
+  grid-area: 2/1;
+  align-self: end;
+}
+:where(.cv) .involved a:has(img) span {
+  grid-area: 3/1;
+  align-self: start;
+}
+:where(.cv) .involved a:has(img) .scribble {
+  grid-area: 2/2/span 2;
+}
+:where(.cv) .involved a > :not(img) {
+  z-index: 1;
+}
+:where(.cv) .involved a img {
+  position: absolute;
+  inset: 0 8% 0 auto;
+  width: 44%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
+  mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
+}
+@media (min-width: 861px) {
+  :where(.cv) .involved a:has(img) {
+    min-height: 300px;
+  }
+  /* The headline and the text share one low row, clear of the faces. */
+  :where(.cv) .tall > div {
+    max-width: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gap);
+    align-items: end;
+    padding-right: var(--g);
+  }
+  :where(.cv) .tall h1 {
+    grid-row: span 2;
+  }
+  :where(.cv) .tall p {
+    margin: 0;
+  }
+  :where(.cv) .tall .btn {
+    justify-self: start;
+    margin-top: 22px;
+  }
+  :where(.cv) .tall {
+    /* Never so short that the headline reaches the face. */
+    min-height: clamp(700px, 92svh, 900px);
+  }
+  :where(.cv) .tall > img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 50% 0;
+    -webkit-mask: linear-gradient(#0003, #000 22%, #000 52%, #0002 86%);
+    mask: linear-gradient(#0003, #000 22%, #000 52%, #0002 86%);
+  }
+}
+@media (max-width: 860px) {
+  :where(.cv) .involved a img {
+    position: static;
+    grid-column: 1/-1;
+    max-width: none;
+    width: calc(100% + 44px);
+    height: 210px;
+    margin: -26px -22px 8px;
+    -webkit-mask: linear-gradient(#000 60%, #0000);
+    mask: linear-gradient(#000 60%, #0000);
+  }
+  /* Long, thin logos take a row of their own, and the rest close up around them. */
+  :where(.cv) .tier ul {
+    grid-auto-flow: dense;
+  }
+  :where(.cv) .tier li:has(.wide-logo) {
+    grid-column: 1/-1;
+    min-height: 56px;
+  }
+  :where(.cv) .tier .wide-logo {
+    max-width: 270px;
+  }
+}
+/* Just above the phone menu, a scrollbar leaves too little room for the full spacing. */
+@media (min-width: 861px) and (max-width: 960px) {
+  :where(.cv) .nav,
+  :where(.cv) .nav nav {
+    gap: 14px;
+  }
+  :where(.cv) .nav :is(nav a, .btn) {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  :where(.cv) .nav .btn {
+    padding-inline: 16px;
+  }
+  :where(.cv) .nav img {
+    height: 34px;
   }
 }

@@ -12,19 +12,21 @@ type PageFrameProps = {
   alt: string;
   /** How far across the photo the dark edge beside the text reaches. */
   fade?: string;
+  /** A taller opening with the photo across the full width and the words low over it. */
+  tall?: boolean;
   /** A button under the opening text. */
   action?: ReactNode;
   children: ReactNode;
 };
 
 /** Every page but the homepage: a title beside a photo, the page itself, then the ticket sign-up. */
-export function PageFrame({ title, text, photo, alt, fade = "55%", action, children }: PageFrameProps) {
+export function PageFrame({ title, text, photo, alt, fade = "55%", tall, action, children }: PageFrameProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   useReveal(pageRef);
 
   return (
     <div className="cv" ref={pageRef}>
-      <section className="top" style={{ "--fade": fade } as CSSProperties}>
+      <section className={tall ? "top tall" : "top"} style={{ "--fade": fade } as CSSProperties}>
         <img src={photo} alt={alt} />
         <div>
           <h1>{title}</h1>

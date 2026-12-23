@@ -13,7 +13,7 @@ export function Speakers() {
       text="Meet the lineup here as speakers are announced. Have an idea worth sharing? Applications are open."
       photo={photo}
       alt="A speaker in red glasses talking with a volunteer at the event"
-      fade="42%"
+      tall
       action={
         <a className="btn" {...newTab(SPEAKER_APPLICATION_URL)}>
           Apply to speak
