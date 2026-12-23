@@ -1,12 +1,14 @@
-import silver from "../../assets/converge/water.webp";
-import red from "../../assets/converge/water-red.webp";
+import broad from "../../assets/converge/river-broad.webp";
+import saluda from "../../assets/converge/river-saluda.webp";
 
-// The two rivers as they lie on the map: the Broad from the north, the Saluda from
-// the west. Past the meeting point they run side by side as the Congaree.
-const BROAD = "M500 -60C410 70 590 130 512 240C468 306 510 352 590 384C710 430 750 520 900 602";
-const SALUDA = "M-60 290C70 190 160 370 286 322C392 282 428 408 532 460C652 506 692 596 842 678";
+// The middle of each river, from its source side to where it leaves the picture.
+// A stroke along it uncovers the river, so the water seems to run in.
+const RIVERS = [
+  { id: "saluda", src: saluda, path: "M-60 250C70 150 150 330 270 290C380 255 410 378 505 415C645 470 702 564 862 644" },
+  { id: "broad", src: broad, path: "M470 -60C380 50 530 110 456 205C420 262 462 300 540 330C680 385 740 480 900 560" },
+];
 
-/** The theme, drawn as the place it is named after. */
+/** The theme, drawn as the place it is named after: the Broad from the north, the Saluda from the west. */
 export function WhyConverge() {
   return (
     <section className="rivers">
@@ -24,29 +26,18 @@ export function WhyConverge() {
         role="img"
         aria-label="Map of the Broad River in silver and the Saluda River in red, meeting to become the Congaree River"
       >
-        <defs>
-          <linearGradient id="river-fade">
-            <stop offset=".1" stopColor="#000" />
-            <stop offset=".36" stopColor="#fff" />
-          </linearGradient>
-          <mask id="river-broad" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="620">
-            <path d={BROAD} pathLength={1} />
-          </mask>
-          <mask id="river-saluda" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="620">
-            <path d={SALUDA} pathLength={1} stroke="url(#river-fade)" />
-          </mask>
-        </defs>
-        <g mask="url(#river-saluda)">
-          <rect width="800" height="620" fill="#7d0016" />
-          <image href={red} x="-260" width="1800" height="1200" />
-        </g>
-        <g mask="url(#river-broad)">
-          <rect width="800" height="620" fill="#454247" />
-          <image href={silver} x="-420" width="1800" height="1200" />
-        </g>
-        <text x="622" y="204">Broad</text>
-        <text x="262" y="250">Saluda</text>
-        <text x="530" y="588" textAnchor="end">
+        {RIVERS.map(({ id, src, path }) => (
+          <g key={id}>
+            <mask id={`river-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="620">
+              <path d={path} pathLength={1} />
+            </mask>
+            {/* A little oversize, to push the soft edge of the picture out of view. */}
+            <image href={src} x="-6" y="-5" width="812" height="630" mask={`url(#river-${id})`} />
+          </g>
+        ))}
+        <text x="560" y="130">Broad</text>
+        <text x="254" y="222">Saluda</text>
+        <text x="566" y="552" textAnchor="end">
           Congaree
         </text>
       </svg>

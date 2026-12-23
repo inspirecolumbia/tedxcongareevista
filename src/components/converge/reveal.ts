@@ -4,7 +4,6 @@ export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-mo
 
 const REVEAL = [
   ".panel .txt>*",
-  ".meet span",
   ".speakers .txt>*",
   ".head>*,.views>*",
   ".talks,.mq",
@@ -20,7 +19,7 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
     if (prefersReducedMotion()) return;
     // A flick on a phone moves faster than the fade, so start before the part is on screen.
     const ahead = window.matchMedia("(hover: none)").matches ? "40%" : "0px";
-    const watch = (margin: string) =>
+    const watch = (margin: string, threshold = 0) =>
       new IntersectionObserver(
         (entries, observer) => {
           for (const entry of entries) {
@@ -29,21 +28,23 @@ export function useReveal(root: RefObject<HTMLElement | null>) {
             observer.unobserve(entry.target);
           }
         },
-        { rootMargin: `0px 0px ${margin} 0px` },
+        { rootMargin: `0px 0px ${margin} 0px`, threshold },
       );
     const early = watch(ahead);
     // The parts that slide in from both sides and meet have to be seen doing it.
     const onScreen = watch("-15%");
+    const halfShown = watch("0px", 0.5);
     for (const selector of REVEAL) {
       root.current!.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
         el.classList.add("rise");
         el.style.setProperty("--d", `${(i % 4) * 50}ms`);
-        (el.matches(".meet span, .speakers h2, .rivers svg") ? onScreen : early).observe(el);
+        (el.matches(".rivers svg") ? halfShown : el.matches(".speakers h2") ? onScreen : early).observe(el);
       });
     }
     return () => {
       early.disconnect();
       onScreen.disconnect();
+      halfShown.disconnect();
     };
   }, [root]);
 }

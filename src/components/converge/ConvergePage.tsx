@@ -8,6 +8,7 @@ import { PhotoRow } from "./PhotoRow";
 import { SignUpForm } from "./SignUpForm";
 import { TalkRow } from "./TalkRow";
 import { TICKETS_EMAIL_ID, TICKETS_ID } from "./TicketAlertsLink";
+import { WhyConverge } from "./WhyConverge";
 import { prefersReducedMotion, useReveal } from "./reveal";
 import stage from "../../assets/converge/stage.webp";
 import team from "../../assets/converge/team.webp";
@@ -53,8 +54,7 @@ export function ConvergePage() {
           <div className="txt">
             <h2>Tickets open early 2027</h2>
             <p>
-              Two rivers, the Broad and the Saluda, meet in Columbia and become a third, the Congaree. Converge brings
-              people together the same way.
+              Join us in Columbia for a day of live talks.
             </p>
             <SignUpForm id={TICKETS_EMAIL_ID} hint="We'll email you the day they go on sale." buttonClass="btn" />
             <p className="lnk">
@@ -73,19 +73,9 @@ export function ConvergePage() {
         </div>
       </section>
 
+      <WhyConverge />
+
       <section className="speakers" id="speakers-2027">
-        <div
-          className="meet"
-          role="img"
-          aria-label="Silver water from the left and red water from the right, running into each other on a slant"
-        >
-          <span>
-            <i />
-          </span>
-          <span>
-            <i />
-          </span>
-        </div>
         <div className="txt">
           <h2>
             <span>2027 speakers</span> <span>announced soon</span>

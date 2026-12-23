@@ -366,7 +366,7 @@ body:has(.cv) .vm-player-fallback-play {
   display: grid;
   grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
   align-items: center;
-  gap: 0;
+  gap: 0 40px;
   padding: clamp(24px, 4vw, 64px) 0 clamp(40px, 5vw, 80px) var(--g);
 }
 :where(.cv) .panel .txt {
@@ -388,6 +388,8 @@ body:has(.cv) .vm-player-fallback-play {
   margin: 0;
   position: relative;
   justify-self: end;
+  /* Holds the photo's place while it loads, so menu links land where they should. */
+  width: 100%;
   max-width: 1024px;
 }
 :where(.cv) .panel figure img {
@@ -405,7 +407,7 @@ body:has(.cv) .vm-player-fallback-play {
   background:
     linear-gradient(
       90deg,
-      #020202 8%,
+      #020202 12%,
       #02020200);
 }
 :where(.cv) .panel figure::after {
@@ -493,63 +495,6 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .speakers {
   overflow: clip;
   padding-bottom: clamp(72px, 8vw, 130px);
-}
-:where(.cv) .meet {
-  --b:clamp(70px,15vw,230px);
-  position: relative;
-  height: clamp(130px, 13vw, 200px);
-  background: #020202;
-  isolation: isolate;
-}
-:where(.cv) .meet span {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  mix-blend-mode: screen;
-  -webkit-mask:
-    linear-gradient(
-      135deg,
-      #000 calc(50% - var(--b)*.55),
-      #0000 calc(50% + var(--b)));
-  mask:
-    linear-gradient(
-      135deg,
-      #000 calc(50% - var(--b)*.55),
-      #0000 calc(50% + var(--b)));
-}
-:where(.cv) .meet span + span {
-  -webkit-mask:
-    linear-gradient(
-      135deg,
-      #0000 calc(50% - var(--b)),
-      #000 calc(50% + var(--b)*.55));
-  mask:
-    linear-gradient(
-      135deg,
-      #0000 calc(50% - var(--b)),
-      #000 calc(50% + var(--b)*.55));
-}
-:where(.cv) .meet i {
-  position: absolute;
-  inset: 0 -8%;
-  background: #020202 url(../../assets/converge/water.webp) 50% 22%/cover;
-  filter: brightness(.78);
-  animation: cv-tide 16s ease-in-out infinite alternate;
-}
-:where(.cv) .meet span + span i {
-  background-image: url(../../assets/converge/water-red.webp);
-  filter: brightness(1.15);
-  animation-direction: alternate-reverse;
-}
-:where(.cv) .meet::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 45%;
-  background: linear-gradient(#020202, #02020200);
-}
-:where(.cv) .stopped .meet i {
-  animation-play-state: paused;
 }
 :where(.cv) .speakers .txt {
   display: grid;
@@ -1090,18 +1035,6 @@ body:has(.cv) .vm-player-fallback-play {
   translate: 0 0;
   transition: translate 1.1s cubic-bezier(.2, .7, .2, 1);
 }
-:where(.cv) .meet .rise {
-  opacity: 1;
-  translate: -60% 0;
-}
-:where(.cv) .meet .rise:last-child {
-  translate: 60% 0;
-}
-:where(.cv) .meet .rise.in {
-  translate: 0 0;
-  transition: translate 1.7s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: 0s;
-}
 :where(.cv) .lead h1 {
   position: relative;
 }
@@ -1276,9 +1209,6 @@ body:has(.lost) nav {
   }
   :where(.cv) .controls .replay {
     display: none;
-  }
-  :where(.cv) .meet i {
-    animation: none;
   }
   :where(.cv) * {
     transition: none !important;
@@ -1498,25 +1428,18 @@ body:has(.lost) nav {
   align-self: stretch;
   width: 100%;
   height: 100%;
-  -webkit-mask: linear-gradient(90deg, #0000, #000 12%);
-  mask: linear-gradient(90deg, #0000, #000 12%);
+  -webkit-mask: linear-gradient(90deg, #0000, #000 8%);
+  mask: linear-gradient(90deg, #0000, #000 8%);
 }
 :where(.cv) .rivers mask path {
   fill: none;
   stroke: #fff;
-  stroke-width: 100;
+  stroke-width: 130;
   stroke-dasharray: 1 1;
   transition: stroke-dashoffset 1.8s cubic-bezier(.45, 0, .25, 1) .15s;
 }
-:where(.cv) .rivers mask path[stroke] {
-  stroke: url(#river-fade);
-}
 :where(.cv) .rivers svg.rise:not(.in) mask path {
   stroke-dashoffset: 1;
-}
-:where(.cv) .rivers image {
-  mix-blend-mode: screen;
-  filter: brightness(1.35);
 }
 :where(.cv) .rivers text {
   fill: #fff;
@@ -1526,7 +1449,7 @@ body:has(.lost) nav {
 }
 :where(.cv) .rivers .lede {
   max-width: 21em;
-  font-size: clamp(26px, 3vw, 46px);
+  font-size: clamp(26px, 2.5vw, 42px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -.02em;
@@ -1576,8 +1499,6 @@ body:has(.lost) nav {
   }
   :where(.cv) .rivers svg {
     height: auto;
-    -webkit-mask: linear-gradient(#0000, #000 28%);
-    mask: linear-gradient(#0000, #000 28%);
   }
   :where(.cv) .rivers text {
     font-size: 40px;
