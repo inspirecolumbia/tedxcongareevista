@@ -1,6 +1,7 @@
+import { Link } from "react-router-dom";
 import { newTab, SPEAKER_APPLICATION_URL } from "./links";
 import { PageFrame } from "./PageFrame";
-import { WhyConverge } from "./WhyConverge";
+import { RiverStrip } from "./WhyConverge";
 import photo from "../../assets/converge/top-speakers.webp";
 
 export function Speakers() {
@@ -16,7 +17,12 @@ export function Speakers() {
         </a>
       }
     >
-      <WhyConverge />
+      <RiverStrip title="Many ideas, one stage">
+        <p>Our 2027 theme is Converge: people from different places and backgrounds coming together.</p>
+        <p>
+          <Link to="/about">Where the theme comes from</Link>
+        </p>
+      </RiverStrip>
     </PageFrame>
   );
 }

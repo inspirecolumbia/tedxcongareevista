@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { SignUpForm } from "./SignUpForm";
 import { TICKETS_EMAIL_ID, TICKETS_ID } from "./TicketAlertsLink";
 import { useReveal } from "./reveal";
@@ -9,19 +9,21 @@ type PageFrameProps = {
   text: string;
   photo: string;
   alt: string;
+  /** How far across the photo the dark edge beside the text reaches. */
+  fade?: string;
   /** A button under the opening text. */
   action?: ReactNode;
   children: ReactNode;
 };
 
 /** Every page but the homepage: a title beside a photo, the page itself, then the ticket sign-up. */
-export function PageFrame({ title, text, photo, alt, action, children }: PageFrameProps) {
+export function PageFrame({ title, text, photo, alt, fade = "55%", action, children }: PageFrameProps) {
   const pageRef = useRef<HTMLDivElement>(null);
   useReveal(pageRef);
 
   return (
     <div className="cv" ref={pageRef}>
-      <section className="top">
+      <section className="top" style={{ "--fade": fade } as CSSProperties}>
         <img src={photo} alt={alt} />
         <div>
           <h1>{title}</h1>
@@ -35,7 +37,7 @@ export function PageFrame({ title, text, photo, alt, action, children }: PageFra
         <h2>Know when tickets open</h2>
         <SignUpForm
           id={TICKETS_EMAIL_ID}
-          hint="We'll write when tickets, speakers and the schedule go live."
+          hint="We'll email you when tickets, speakers and the schedule go live."
           buttonClass="btn inv"
         />
       </section>

@@ -1,16 +1,9 @@
-import { ActionList } from "./ActionList";
 import { newTab } from "./links";
 import { PageFrame } from "./PageFrame";
+import { RiverStrip } from "./WhyConverge";
 import photo from "../../assets/converge/top-about-tedx.webp";
 
 const out = (href: string, label: string) => <a {...newTab(href)}>{label}</a>;
-
-const EXPLORE = [
-  { title: "TED podcasts", text: "Original shows from the TED Audio Collective.", href: "https://audiocollective.ted.com/" },
-  { title: "TED-Ed", text: "Animated educational lessons.", href: "https://ed.ted.com/" },
-  { title: "TED series", text: "Short original videos.", href: "https://www.ted.com/series" },
-  { title: "All TED programs", text: "The full list of programs and initiatives.", href: "https://www.ted.com/about/programs-initiatives" },
-];
 
 export function AboutTedx() {
   return (
@@ -19,6 +12,7 @@ export function AboutTedx() {
       text="x = independently organized TED event"
       photo={photo}
       alt="Three organizers on stage in front of the large red TEDx letters"
+      fade="34%"
     >
       <section className="sec split">
         <div>
@@ -39,6 +33,12 @@ export function AboutTedx() {
           </p>
         </div>
       </section>
+      <RiverStrip title="TED began by converging">
+        <p>
+          In 1984, Technology, Entertainment and Design came together at one conference. In 2027, ideas converge here
+          in Columbia.
+        </p>
+      </RiverStrip>
       <section className="sec mist split long">
         <div>
           <h2>What is TED?</h2>
@@ -79,11 +79,11 @@ export function AboutTedx() {
             Follow TED on {out("https://www.facebook.com/TED", "Facebook")},{" "}
             {out("https://instagram.com/ted", "Instagram")},{" "}
             {out("https://www.linkedin.com/company/ted-conferences", "LinkedIn")},{" "}
-            {out("https://www.tiktok.com/@tedtoks?lang=en", "TikTok")} and {out("https://twitter.com/TEDTalks", "X")}.
+            {out("https://www.tiktok.com/@tedtoks?lang=en", "TikTok")} and {out("https://twitter.com/TEDTalks", "X")}, or see{" "}
+            {out("https://www.ted.com/about/programs-initiatives", "all TED programs")}.
           </p>
         </div>
       </section>
-      <ActionList title="Explore TED" actions={EXPLORE} />
     </PageFrame>
   );
 }

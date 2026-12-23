@@ -894,7 +894,7 @@ body:has(.cv) .vm-player-fallback-play {
     height: auto;
   }
   :where(.cv) .lead {
-    padding: 128px 18px 108px;
+    padding: 104px 18px 108px;
   }
   :where(.cv) .controls {
     left: 50%;
@@ -907,7 +907,7 @@ body:has(.cv) .vm-player-fallback-play {
     grid-template-columns: minmax(0, 1fr);
   }
   :where(.cv) .panel {
-    padding: 56px 0 40px;
+    padding: 56px 0 0;
     gap: 28px;
   }
   :where(.cv) .panel h2,
@@ -929,7 +929,7 @@ body:has(.cv) .vm-player-fallback-play {
     gap: 16px;
   }
   :where(.cv) .views {
-    margin: 32px 0 40px;
+    margin: 28px 0 24px;
   }
   :where(.cv) .views strong {
     /* shortcut: fits six digits, make this smaller when the count nears a million */
@@ -1276,21 +1276,15 @@ body:has(.lost) nav {
 }
 :where(.cv) .top > img {
   position: absolute;
-  inset: 0 0 0 auto;
+  /* Starts under the menu, so it covers no one's head. */
+  inset: 64px 0 0 auto;
   width: 64%;
-  height: 100%;
+  height: calc(100% - 64px);
   object-fit: cover;
-  -webkit-mask: linear-gradient(90deg, #0000, #000 55%);
-  mask: linear-gradient(90deg, #0000, #000 55%);
-}
-/* Keeps the menu readable over a bright photo. */
-:where(.cv) .top::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0 0 auto;
-  height: 170px;
-  background: linear-gradient(#020202d9, #02020200);
+  -webkit-mask: linear-gradient(90deg, #0000, #000 var(--fade)), linear-gradient(#0000, #000 16%);
+  mask: linear-gradient(90deg, #0000, #000 var(--fade)), linear-gradient(#0000, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 :where(.cv) .top > div {
   position: relative;
@@ -1350,12 +1344,19 @@ body:has(.lost) nav {
 :where(.cv) .split p + p {
   margin-top: 20px;
 }
+:where(.cv) .contacts a {
+  font-size: max(min(16px, 4.6vw), min(1.7vw, 24px));
+  overflow-wrap: anywhere;
+}
 :where(.cv) .split figure {
   margin: 0;
 }
 :where(.cv) .split figure img {
   width: 100%;
   height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: 50% 25%;
   border-radius: 20px;
 }
 :where(.cv) .split figcaption {
@@ -1365,6 +1366,7 @@ body:has(.lost) nav {
 /* Long text runs in two columns under its heading, so no side is left empty. */
 @media (min-width: 861px) {
   :where(.cv) .split:has(figure) {
+    padding-block: clamp(56px, 6vw, 88px);
     align-items: center;
   }
   :where(.cv) .split:has(figure) > :first-child {
@@ -1391,6 +1393,7 @@ body:has(.lost) nav {
     column-gap: var(--gap);
   }
   :where(.cv) .flow p {
+    font-size: 18px;
     break-inside: avoid;
   }
 }
@@ -1443,6 +1446,21 @@ body:has(.lost) nav {
 :where(.cv) .rivers .lede + p {
   max-width: 52ch;
 }
+:where(.cv) .strip .txt {
+  gap: 20px;
+  padding-block: clamp(56px, 6vw, 96px);
+}
+:where(.cv) .strip p {
+  max-width: 40ch;
+  font-size: 22px;
+  line-height: 1.45;
+}
+:where(.cv) .strip svg {
+  -webkit-mask: linear-gradient(90deg, #0000, #000 8%), linear-gradient(#0000, #000 30%);
+  mask: linear-gradient(90deg, #0000, #000 8%), linear-gradient(#0000, #000 30%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
 @media (max-width: 860px) {
   :where(.cv) .top {
     min-height: 0;
@@ -1451,9 +1469,10 @@ body:has(.lost) nav {
     position: static;
     width: 100%;
     height: auto;
+    margin-top: 60px;
     aspect-ratio: 4/3;
-    -webkit-mask: linear-gradient(#000 60%, #0000);
-    mask: linear-gradient(#000 60%, #0000);
+    -webkit-mask: linear-gradient(#0000, #000 14%, #000 60%, #0000);
+    mask: linear-gradient(#0000, #000 14%, #000 60%, #0000);
   }
   :where(.cv) .top > div {
     max-width: none;
@@ -1470,6 +1489,28 @@ body:has(.lost) nav {
     position: static;
     padding: 0 var(--g) 40px;
   }
+  :where(.cv) .top:has(+ .rivers) small {
+    padding-bottom: 0;
+  }
+  :where(.cv) .strip .txt {
+    padding-bottom: 8px;
+  }
+  :where(.cv) .strip p {
+    font-size: 20px;
+  }
+  :where(.cv) .flow p + p {
+    margin-top: 24px;
+  }
+  :where(.cv) .flow p {
+    line-height: 1.55;
+  }
+  :where(.cv) .alerts {
+    gap: 24px;
+  }
+  :where(.cv) footer > div {
+    padding-block: 32px 36px;
+    gap: 16px;
+  }
   :where(.cv) .split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1480,7 +1521,7 @@ body:has(.lost) nav {
     grid-template-columns: minmax(0, 1fr);
   }
   :where(.cv) .rivers .txt {
-    padding: 72px var(--g) 40px;
+    padding: 64px var(--g) 32px;
   }
   :where(.cv) .rivers svg {
     height: auto;

@@ -47,7 +47,7 @@ export function About() {
             src={volunteers}
             alt="Two volunteers in event T-shirts and staff badges, smiling"
             width={600}
-            height={600}
+            height={450}
             loading="lazy"
           />
           <figcaption>Photo from our 2026 event</figcaption>

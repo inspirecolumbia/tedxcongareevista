@@ -56,7 +56,7 @@ export function ConvergePage() {
             <p>
               Join us in Columbia for a day of live talks.
             </p>
-            <SignUpForm id={TICKETS_EMAIL_ID} hint="We'll email you the day they go on sale." buttonClass="btn" />
+            <SignUpForm id={TICKETS_EMAIL_ID} hint="We'll email you when tickets, speakers and the schedule go live." buttonClass="btn" />
             <p className="lnk">
               <a {...newTab(CALENDAR_URL)}>Add to calendar</a>
             </p>
@@ -143,7 +143,7 @@ export function ConvergePage() {
         <h2>Know when tickets open</h2>
         <SignUpForm
           id="alerts-email"
-          hint="We'll write when tickets, speakers and the schedule go live."
+          hint="We'll email you when tickets, speakers and the schedule go live."
           buttonClass="btn inv"
         />
       </section>
