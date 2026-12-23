@@ -6,7 +6,7 @@ import photo from "../../assets/converge/top-support.webp";
 const WAYS = [
   { title: "Donate", text: "A gift to Inspire Columbia, the nonprofit behind the event.", href: DONATE_URL },
   { title: "Join the team", text: "Marketing, production, finance, web and more.", href: TEAM_APPLICATION_URL },
-  { title: "Become a sponsor", text: SPONSOR_EMAIL, href: `mailto:${SPONSOR_EMAIL}` },
+  { title: "Become a sponsor", text: "Help bring Converge to the stage.", href: "/sponsors" },
   { title: "Spread the word", text: "Follow us on Instagram and share the event.", href: INSTAGRAM_URL },
 ];
 

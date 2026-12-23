@@ -3,13 +3,14 @@ import { Link, useLocation } from "react-router-dom";
 import { useTotalViews } from "../ViewCounter";
 import { ActionList } from "./ActionList";
 import { ConvergeHero } from "./ConvergeHero";
-import { newTab, SPEAKER_APPLICATION_URL, SPONSOR_EMAIL, TEAM_APPLICATION_URL } from "./links";
+import { newTab, DONATE_URL, SPEAKER_APPLICATION_URL, TEAM_APPLICATION_URL } from "./links";
 import { PhotoRow } from "./PhotoRow";
 import { SignUpForm } from "./SignUpForm";
 import { TalkRow } from "./TalkRow";
 import { TICKETS_EMAIL_ID, TICKETS_ID } from "./TicketAlertsLink";
 import { WhyConverge } from "./WhyConverge";
 import { prefersReducedMotion, useReveal } from "./reveal";
+import speaker from "../../assets/converge/speaker-wide.webp";
 import stage from "../../assets/converge/stage.webp";
 import team from "../../assets/converge/team.webp";
 import teamPhone from "../../assets/converge/team-phone.webp";
@@ -20,10 +21,12 @@ const CALENDAR_URL =
 const PLAYLIST_URL = "https://www.youtube.com/playlist?list=PL4tc6u_lEThgWNhC2UyfEtR5dPA-wCd1I";
 const PHOTOS_URL = "https://www.flickr.com/photos/inspirecolumbia/albums/72177720332590194";
 
+// TED's rules: no sponsor or partner may be named on the homepage.
 const INVOLVED = [
   { title: "Apply to speak", text: "Tell us the idea you'd bring to our stage.", href: SPEAKER_APPLICATION_URL },
-  { title: "Become a sponsor", text: SPONSOR_EMAIL, href: `mailto:${SPONSOR_EMAIL}` },
+  { title: "Become a sponsor", text: "Help bring Converge to the stage.", href: "/sponsors" },
   { title: "Join the team", text: "Marketing, production, finance, web and more.", href: TEAM_APPLICATION_URL },
+  { title: "Donate", text: "A gift to the nonprofit behind the event.", href: DONATE_URL },
 ];
 
 // On its own, so counting up redraws one number and not the whole page.
@@ -38,8 +41,8 @@ export function ConvergePage() {
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   useReveal(pageRef);
 
-  // Menu links name a section, such as /#get-involved. The key changes on every
-  // press, so pressing the same one twice still scrolls.
+  // The ticket link on a page without a form comes here as /#tickets. The key
+  // changes on every press, so pressing it twice still scrolls.
   const { hash, key } = useLocation();
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -75,7 +78,14 @@ export function ConvergePage() {
 
       <WhyConverge />
 
-      <section className="speakers" id="speakers-2027">
+      <section className="speakers">
+        <img
+          src={speaker}
+          alt="A speaker on stage, seen from the side with the audience in shadow"
+          width={1920}
+          height={922}
+          loading="lazy"
+        />
         <div className="txt">
           <h2>
             <span>2027 speakers</span> <span>announced soon</span>
@@ -88,6 +98,7 @@ export function ConvergePage() {
               Apply to speak
             </a>
           </div>
+          <small>Photo from our 2026 event</small>
         </div>
       </section>
 
@@ -112,7 +123,7 @@ export function ConvergePage() {
         </p>
       </section>
 
-      <section className="tedx" id="about-tedx">
+      <section className="tedx">
         <picture>
           <source media="(max-width: 600px)" srcSet={teamPhone} />
           <img
@@ -123,15 +134,18 @@ export function ConvergePage() {
         </picture>
         <div>
           <h2>What is TEDx?</h2>
+          {/* TED requires this wording and the link on every TEDx homepage. */}
           <p className="lede">
-            TEDx is a program of local, self-organized events that share a TED-like experience. Ours is TEDxCongaree
-            Vista, where x&nbsp;=&nbsp;independently organized TED&nbsp;event.
+            In the spirit of ideas worth spreading, TED has created a program called TEDx. TEDx is a program of local,
+            self-organized events that bring people together to share a TED-like experience.
           </p>
           <p>
-            TED Talks video and live speakers combine to spark deep discussion and connection. TED gives general
-            guidance, and each event organizes itself.
+            Our event is called TEDxCongaree Vista, where x&nbsp;=&nbsp;independently organized TED&nbsp;event. At our
+            TEDxCongaree Vista event, TED Talks video and live speakers will combine to spark deep discussion and
+            connection in a small group. The TED Conference provides general guidance for the TEDx program, but
+            individual TEDx events, including ours, are self-organized.
           </p>
-          <a {...newTab("https://www.ted.com/about/programs-initiatives/tedx-program")}>
+          <a {...newTab("https://www.ted.com/tedx")}>
             Learn more about the TEDx program
           </a>
         </div>

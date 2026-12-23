@@ -4,13 +4,13 @@ export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-mo
 
 const REVEAL = [
   ".panel .txt>*",
-  ".speakers .txt>*",
+  ".speakers .txt>*,.speakers>img",
   ".head>*,.views>*",
   ".talks,.mq",
   ".tedx>picture,.tedx>div>*",
   ".involved h2,.involved li",
   ".alerts>*",
-  ".sec>*,.rivers .txt>*,.rivers svg",
+  ".sec:not(.sponsors)>*,.sponsors>:not(.tier),.tier>*,.rivers .txt>*,.rivers svg",
 ];
 
 /** Lifts each part of the page into place the first time it scrolls into view. */

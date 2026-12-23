@@ -5,11 +5,13 @@ import photo from "../../assets/converge/top-about-tedx.webp";
 
 const out = (href: string, label: string) => <a {...newTab(href)}>{label}</a>;
 
+// The About TEDx and About TED text is required by TED, word for word. Do not
+// reword it, add to it or put headings inside it.
 export function AboutTedx() {
   return (
     <PageFrame
       title="About TEDx"
-      text="x = independently organized TED event"
+      text="x = independently organized event"
       photo={photo}
       alt="Three organizers on stage in front of the large red TEDx letters"
       fade="34%"
@@ -41,7 +43,7 @@ export function AboutTedx() {
       </RiverStrip>
       <section className="sec mist split long">
         <div>
-          <h2>What is TED?</h2>
+          <h2>About TED</h2>
           <p className="lede">
             TED is a nonprofit, nonpartisan organization dedicated to discovering, debating and spreading ideas that
             spark conversation, deepen understanding and drive meaningful change.
@@ -49,21 +51,19 @@ export function AboutTedx() {
         </div>
         <div className="flow">
           <p>
-            It is devoted to curiosity, reason, wonder and the pursuit of knowledge, without an agenda. TED welcomes
-            people from every discipline and culture who seek a deeper understanding of the world and connection with
-            others, and invites everyone to engage with ideas and activate them in their community.
+            Our organization is devoted to curiosity, reason, wonder and the pursuit of knowledge — without an agenda.
+            We welcome people from every discipline and culture who seek a deeper understanding of the world and
+            connection with others, and we invite everyone to engage with ideas and activate them in your community.
           </p>
-          <h3>How TED began</h3>
           <p>
             TED began in 1984 as a conference where Technology, Entertainment and Design converged, but today it spans a
             multitude of worldwide communities and initiatives exploring everything from science and business to
-            education, arts and global issues. In addition to the TED Talks curated from its annual conferences and
-            published on TED.com, TED produces {out("https://audiocollective.ted.com/", "original podcasts")},{" "}
+            education, arts and global issues. In addition to the TED Talks curated from our annual conferences and
+            published on TED.com, we produce {out("https://audiocollective.ted.com/", "original podcasts")},{" "}
             {out("https://www.ted.com/series", "short video series")},{" "}
             {out("https://ed.ted.com/", "animated educational lessons (TED-Ed)")} and TV programs that are translated
             into more than 100 languages and distributed via partnerships around the world.
           </p>
-          <h3>TED around the world</h3>
           <p>
             Each year, thousands of independently run{" "}
             {out("https://www.ted.com/about/programs-initiatives/tedx-program", "TEDx events")} bring people together to
@@ -75,14 +75,14 @@ export function AboutTedx() {
             In 2020, TED launched {out("https://countdown.ted.com/", "Countdown")}, an initiative to accelerate
             solutions to the climate crisis and mobilize a movement for a net-zero future, and in 2023 TED launched{" "}
             {out("https://www.ted.com/about/programs-initiatives/teddemocracy", "TED Democracy")} to spark a new kind of
-            conversation focused on realistic pathways towards a more vibrant and equitable future.
+            conversation focused on realistic pathways towards a more vibrant and equitable future. View a full list of{" "}
+            {out("https://www.ted.com/about/programs-initiatives", "TED’s many programs and initiatives")}.
           </p>
           <p>
             Follow TED on {out("https://www.facebook.com/TED", "Facebook")},{" "}
             {out("https://instagram.com/ted", "Instagram")},{" "}
             {out("https://www.linkedin.com/company/ted-conferences", "LinkedIn")},{" "}
-            {out("https://www.tiktok.com/@tedtoks?lang=en", "TikTok")} and {out("https://twitter.com/TEDTalks", "X")}, or see{" "}
-            {out("https://www.ted.com/about/programs-initiatives", "all TED programs")}.
+            {out("https://www.tiktok.com/@tedtoks?lang=en", "TikTok")}, and {out("https://twitter.com/TEDTalks", "X")}.
           </p>
         </div>
       </section>

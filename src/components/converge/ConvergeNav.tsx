@@ -38,11 +38,11 @@ export function ConvergeNav() {
           <img className="lb" src={logoBlack} alt="TEDxCongaree Vista" />
         </Link>
         <nav id="converge-links" aria-label="Main" onClick={() => setOpen(false)}>
-          {/* Sections of the homepage. Only what isn't there gets a page. */}
-          <Link to="/#speakers-2027">Speakers</Link>
-          <Link to="/#about-tedx">About TEDx</Link>
-          <Link to="/#get-involved">Get involved</Link>
+          <NavLink to="/speakers">Speakers</NavLink>
+          <NavLink to="/sponsors">Sponsors</NavLink>
+          <NavLink to="/support">Get involved</NavLink>
           <NavLink to="/about">About us</NavLink>
+          <NavLink to="/about-ted">About TEDx</NavLink>
           <TicketAlertsLink className="btn inmenu" />
         </nav>
         <TicketAlertsLink className="btn small" />

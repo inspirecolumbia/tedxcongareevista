@@ -23,9 +23,9 @@ export function About() {
           </p>
         </div>
         <div>
-          <p>The ideas are local, and we want their impact to last.</p>
           <p>
             Our name comes from the Congaree Vista, at the cultural and geographic heart of Columbia, South Carolina.
+            The ideas are local, and we want their impact to last.
           </p>
           <p>
             <Link to="/about-ted">What TEDx means</Link>

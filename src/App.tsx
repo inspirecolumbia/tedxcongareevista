@@ -17,6 +17,7 @@ import { ConvergeNav } from "./components/converge/ConvergeNav";
 import { ConvergePage } from "./components/converge/ConvergePage";
 import { NotFoundPage } from "./components/converge/ErrorPages";
 import { Speakers } from "./components/converge/Speakers";
+import { Sponsors } from "./components/converge/Sponsors";
 import { Support } from "./components/converge/Support";
 
 const SITE_TITLE = "TEDxCongaree Vista";
@@ -26,6 +27,7 @@ const SITE_TITLE = "TEDxCongaree Vista";
 const PAGE_TITLES: Record<string, string> = {
   "": "",
   speakers: "Speakers",
+  sponsors: "Sponsors",
   support: "Support",
   about: "About",
   "about-ted": "About TEDx",
@@ -60,7 +62,7 @@ export default function App() {
     if (!location.hash) return;
     const hashMap: Record<string, string> = {
       "#speakers": "/speakers",
-      "#sponsorships": "/2026/sponsors",
+      "#sponsorships": "/sponsors",
       "#support": "/support",
       "#about-us": "/about",
     };
@@ -85,6 +87,7 @@ export default function App() {
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<ConvergePage />} />
               <Route path="/speakers" element={<Speakers />} />
+              <Route path="/sponsors" element={<Sponsors />} />
               <Route path="/support" element={<Support />} />
               <Route path="/about" element={<About />} />
               <Route path="/about-ted" element={<AboutTedx />} />
