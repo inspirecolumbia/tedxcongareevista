@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTotalViews } from "../ViewCounter";
 import { ActionList } from "./ActionList";
 import { ConvergeHero } from "./ConvergeHero";
@@ -37,10 +37,12 @@ export function ConvergePage() {
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   useReveal(pageRef);
 
-  // Arriving from another page with a section in the address, such as /#tickets
+  // Menu links name a section, such as /#get-involved. The key changes on every
+  // press, so pressing the same one twice still scrolls.
+  const { hash, key } = useLocation();
   useEffect(() => {
-    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, []);
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, key]);
 
   return (
     <div className={playing ? "cv" : "cv stopped"} ref={pageRef}>
