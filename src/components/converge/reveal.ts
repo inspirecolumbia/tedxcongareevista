@@ -17,23 +17,32 @@ const REVEAL = [
 export function useReveal(root: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const seen = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("in");
-          seen.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px" },
-    );
+    // A flick on a phone moves faster than the fade, so start before the part is on screen.
+    const ahead = window.matchMedia("(hover: none)").matches ? "40%" : "0px";
+    const watch = (margin: string) =>
+      new IntersectionObserver(
+        (entries, observer) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        },
+        { rootMargin: `0px 0px ${margin} 0px` },
+      );
+    const early = watch(ahead);
+    // The parts that slide in from both sides and meet have to be seen doing it.
+    const onScreen = watch("-15%");
     for (const selector of REVEAL) {
       root.current!.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
         el.classList.add("rise");
-        el.style.setProperty("--d", `${(i % 4) * 80}ms`);
-        seen.observe(el);
+        el.style.setProperty("--d", `${(i % 4) * 50}ms`);
+        (el.matches(".meet span, .speakers h2") ? onScreen : early).observe(el);
       });
     }
-    return () => seen.disconnect();
+    return () => {
+      early.disconnect();
+      onScreen.disconnect();
+    };
   }, [root]);
 }

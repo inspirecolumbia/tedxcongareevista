@@ -23,7 +23,7 @@ const PHOTOS_URL = "https://www.flickr.com/photos/inspirecolumbia/albums/7217772
 
 const INVOLVED = [
   { title: "Apply to speak", text: "Tell us the idea you'd bring to our stage.", href: SPEAKER_APPLICATION_URL },
-  { title: "Become a sponsor", text: `Write to ${SPONSOR_EMAIL}.`, href: `mailto:${SPONSOR_EMAIL}` },
+  { title: "Become a sponsor", text: SPONSOR_EMAIL, href: `mailto:${SPONSOR_EMAIL}` },
   { title: "Join the team", text: "Marketing, production, finance, web and more.", href: TEAM_APPLICATION_URL },
 ];
 
@@ -85,7 +85,9 @@ export function ConvergePage() {
           </span>
         </div>
         <div className="txt">
-          <h2>2027 speakers announced soon</h2>
+          <h2>
+            <span>2027 speakers</span> <span>announced soon</span>
+          </h2>
           <div>
             <p>
               Meet the lineup here as speakers are announced. Have an idea worth sharing? Applications are open.
