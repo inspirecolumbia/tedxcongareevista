@@ -10,6 +10,7 @@ import { TICKETS_EMAIL_ID, TICKETS_ID } from "./TicketAlertsLink";
 import { prefersReducedMotion, useReveal } from "./reveal";
 import stage from "../../assets/converge/stage.webp";
 import team from "../../assets/converge/team.webp";
+import teamPhone from "../../assets/converge/team-phone.webp";
 import "./converge.css";
 
 const SPEAKER_APPLICATION_URL =
@@ -118,11 +119,14 @@ export function ConvergePage() {
       </section>
 
       <section className="tedx" id="about-tedx">
-        <img
-          src={team}
-          alt="A line of people in event T-shirts on the TEDxCongaree Vista stage, March 2026"
-          loading="lazy"
-        />
+        <picture>
+          <source media="(max-width: 600px)" srcSet={teamPhone} />
+          <img
+            src={team}
+            alt="A line of people in event T-shirts on the TEDxCongaree Vista stage, March 2026"
+            loading="lazy"
+          />
+        </picture>
         <div>
           <h2>What is TEDx?</h2>
           <p className="lede">

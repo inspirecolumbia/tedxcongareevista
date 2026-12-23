@@ -8,7 +8,7 @@ const REVEAL = [
   ".speakers .txt>*",
   ".head>*,.views>*",
   ".talks,.mq",
-  ".tedx>img,.tedx>div>*",
+  ".tedx>picture,.tedx>div>*",
   ".involved h2,.involved li",
   ".alerts>*",
 ];

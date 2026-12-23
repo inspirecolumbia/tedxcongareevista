@@ -321,7 +321,10 @@
 .vm-playlist-list {
   list-style: none;
   margin: 0;
-  padding: 0 0.35rem 0 0;
+  /* The last row fades out instead of being cut through. */
+  padding: 0 0.35rem 3rem 0;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent);
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
