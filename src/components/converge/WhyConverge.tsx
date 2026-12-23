@@ -48,15 +48,22 @@ export function WhyConverge() {
   );
 }
 
+type RiverStripProps = {
+  title: string;
+  /** Runs the rivers across the whole band, behind the text. */
+  wide?: boolean;
+  children: ReactNode;
+};
+
 /** A shorter band for pages that only touch on the theme: a line of text beside the meeting point. */
-export function RiverStrip({ title, children }: { title: string; children: ReactNode }) {
+export function RiverStrip({ title, wide = false, children }: RiverStripProps) {
   return (
-    <section className="rivers strip">
+    <section className={wide ? "rivers strip wide" : "rivers strip"}>
       <div className="txt">
         <h2>{title}</h2>
         {children}
       </div>
-      <svg viewBox="0 130 800 390" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <svg viewBox={wide ? "100 215 700 280" : "0 130 800 390"} preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
         {water}
       </svg>
     </section>

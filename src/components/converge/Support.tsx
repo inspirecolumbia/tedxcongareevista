@@ -17,7 +17,7 @@ export function Support() {
       text="TEDxCongaree Vista is run entirely by volunteers. There's a place for you in it."
       photo={photo}
       alt="Two team members laughing over coffee on event day"
-      fade="16%"
+      fade="24%"
     >
       <ActionList title="Ways to help" actions={WAYS} />
       <section className="sec split">

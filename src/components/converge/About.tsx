@@ -18,13 +18,14 @@ export function About() {
         <div>
           <h2>What we're here for</h2>
           <p className="lede">
-            Our name comes from the Congaree Vista, at the cultural and geographic heart of Columbia, South Carolina.
+            We bring together thinkers from many fields, and make room for real conversation between speakers, the
+            audience and neighbors.
           </p>
         </div>
         <div>
+          <p>The ideas are local, and we want their impact to last.</p>
           <p>
-            We bring together thinkers from many fields, and make room for real conversation between speakers, the
-            audience and neighbors. The ideas are local, and we want their impact to last.
+            Our name comes from the Congaree Vista, at the cultural and geographic heart of Columbia, South Carolina.
           </p>
           <p>
             <Link to="/about-ted">What TEDx means</Link>

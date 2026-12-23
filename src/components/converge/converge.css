@@ -1456,10 +1456,34 @@ body:has(.lost) nav {
   line-height: 1.45;
 }
 :where(.cv) .strip svg {
-  -webkit-mask: linear-gradient(90deg, #0000, #000 8%), linear-gradient(#0000, #000 30%);
-  mask: linear-gradient(90deg, #0000, #000 8%), linear-gradient(#0000, #000 30%);
+  --taper: 32%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 var(--taper)), linear-gradient(#0000, #000 30%);
+  mask: linear-gradient(90deg, #0000, #000 var(--taper)), linear-gradient(#0000, #000 30%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
+}
+@media (min-width: 861px) {
+  :where(.cv) .wide {
+    position: relative;
+  }
+  :where(.cv) .wide .txt {
+    position: relative;
+    z-index: 1;
+  }
+  :where(.cv) .wide svg {
+    --taper: 62%;
+    position: absolute;
+    inset: 0;
+  }
+}
+:where(.cv) .flow h3 {
+  margin: 28px 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  break-after: avoid;
+}
+:where(.cv) .flow h3 + p {
+  margin-top: 0;
 }
 @media (max-width: 860px) {
   :where(.cv) .top {
@@ -1506,6 +1530,9 @@ body:has(.lost) nav {
   }
   :where(.cv) .alerts {
     gap: 24px;
+  }
+  :where(.cv) .talks ~ .bar {
+    margin-top: 44px;
   }
   :where(.cv) footer > div {
     padding-block: 32px 36px;

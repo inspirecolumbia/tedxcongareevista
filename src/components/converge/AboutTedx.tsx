@@ -33,7 +33,7 @@ export function AboutTedx() {
           </p>
         </div>
       </section>
-      <RiverStrip title="TED began by converging">
+      <RiverStrip title="TED began by converging" wide>
         <p>
           In 1984, Technology, Entertainment and Design came together at one conference. In 2027, ideas converge here
           in Columbia.
@@ -53,6 +53,7 @@ export function AboutTedx() {
             people from every discipline and culture who seek a deeper understanding of the world and connection with
             others, and invites everyone to engage with ideas and activate them in their community.
           </p>
+          <h3>How TED began</h3>
           <p>
             TED began in 1984 as a conference where Technology, Entertainment and Design converged, but today it spans a
             multitude of worldwide communities and initiatives exploring everything from science and business to
@@ -62,6 +63,7 @@ export function AboutTedx() {
             {out("https://ed.ted.com/", "animated educational lessons (TED-Ed)")} and TV programs that are translated
             into more than 100 languages and distributed via partnerships around the world.
           </p>
+          <h3>TED around the world</h3>
           <p>
             Each year, thousands of independently run{" "}
             {out("https://www.ted.com/about/programs-initiatives/tedx-program", "TEDx events")} bring people together to
