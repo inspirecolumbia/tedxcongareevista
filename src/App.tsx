@@ -28,8 +28,8 @@ const PAGE_TITLES: Record<string, string> = {
   "": "",
   speakers: "Speakers",
   sponsors: "Sponsors",
-  support: "Support",
-  about: "About",
+  support: "Get involved",
+  about: "About us",
   "about-ted": "About TEDx",
 };
 

@@ -27,8 +27,8 @@ export function Sponsors() {
           <div className={i < 2 ? "tier top-tier" : i < 4 ? "tier mid-tier" : "tier"} key={tier}>
             <h3>{tier}</h3>
             <ul>
-              {sponsors.map(({ name, logo, trimmed, wide, href }) => {
-                const img = <img src={trimmed ?? logo} alt={name} className={wide ? "wide-logo" : undefined} loading="lazy" />;
+              {sponsors.map(({ name, logo, trimmed, wide, detailed, href }) => {
+                const img = <img src={trimmed ?? logo} alt={name} className={wide ? "wide-logo" : detailed ? "detailed" : undefined} loading="lazy" />;
                 return <li key={name}>{href ? <a {...newTab(href)}>{img}</a> : img}</li>;
               })}
             </ul>

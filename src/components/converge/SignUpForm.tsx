@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 
 // The same Kit form the newsletter uses. vercel.json allows this host in connect-src.
 const KIT_FORM_URL = "https://app.kit.com/forms/9933829/subscriptions";
@@ -11,6 +12,15 @@ export function SignUpForm({ id, hint, buttonClass }: SignUpFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   // Kit sometimes asks for a human check, or keeps its own page as the way in.
   const [finishUrl, setFinishUrl] = useState(NEWSLETTER_URL);
+
+  const done = status === "done";
+
+  // The confirmation takes over the field's id, so this finds whichever of the two is now showing.
+  const swapTo = (next: Status) => {
+    flushSync(() => setStatus(next));
+    // Leaves the focus alone if the visitor has already moved on to something else.
+    if (document.activeElement === document.body) document.getElementById(id)?.focus();
+  };
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,8 +41,7 @@ export function SignUpForm({ id, hint, buttonClass }: SignUpFormProps) {
       });
       const result = await response.json();
       if (response.ok && result.status === "success") {
-        form.reset();
-        setStatus("done");
+        swapTo("done");
         return;
       }
       const isKitPage = typeof result.url === "string" && /^https:\/\/([a-z]+\.)?(kit|convertkit)\.com\//.test(result.url);
@@ -47,28 +56,37 @@ export function SignUpForm({ id, hint, buttonClass }: SignUpFormProps) {
 
   return (
     <form className="sign" noValidate onSubmit={submit}>
-      <label htmlFor={id}>Email address</label>
-      <div>
-        <input
-          id={id}
-          name="email_address"
-          type="email"
-          autoComplete="email"
-          required
-          placeholder="you@example.com"
-          aria-describedby={`${id}-hint`}
-          aria-invalid={status === "invalid"}
-        />
-        <button className={buttonClass} aria-disabled={status === "sending"}>
-          {status === "sending" ? "Signing you up" : "Get ticket alerts"}
-        </button>
-      </div>
+      {!done && (
+        <>
+          <label htmlFor={id}>Email address</label>
+          <div>
+            <input
+              id={id}
+              name="email_address"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="you@example.com"
+              aria-describedby={`${id}-hint`}
+              aria-invalid={status === "invalid"}
+            />
+            <button className={buttonClass} aria-disabled={status === "sending"}>
+              {status === "sending" ? "Signing you up" : "Get ticket alerts"}
+            </button>
+          </div>
+        </>
+      )}
       <p
-        id={`${id}-hint`}
+        id={done ? id : `${id}-hint`}
         role="status"
-        className={status === "done" ? "done" : status === "invalid" || status === "failed" ? "bad" : undefined}
+        tabIndex={done ? -1 : undefined}
+        className={done ? "done" : status === "invalid" || status === "failed" ? "bad" : undefined}
       >
-        {status === "done" && "Thanks. Check your inbox to confirm."}
+        {done && (
+          <>
+            <strong>Check your inbox</strong> Thanks. Open our email to confirm your ticket alerts.
+          </>
+        )}
         {status === "invalid" && "Enter an email address like you@example.com."}
         {status === "failed" && (
           <span>
@@ -80,6 +98,11 @@ export function SignUpForm({ id, hint, buttonClass }: SignUpFormProps) {
         )}
         {(status === "idle" || status === "sending") && hint}
       </p>
+      {done && (
+        <button type="button" className="btn again" onClick={() => swapTo("idle")}>
+          Use another email
+        </button>
+      )}
     </form>
   );
 }

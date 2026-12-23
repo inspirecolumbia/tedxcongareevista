@@ -70,6 +70,8 @@ export type SponsorTier = {
     trimmed?: string;
     /** For long, thin logos, which read too faint at the usual width. */
     wide?: boolean;
+    /** For logos with small print, which get a row of their own on phones. */
+    detailed?: boolean;
     href: string;
   }[];
 };
@@ -88,14 +90,14 @@ export const SPONSORS_2026: SponsorTier[] = [
     sponsors: [
       { name: "The Design Studio", logo: theDesignStudio, trimmed: theDesignStudioTrimmed, href: "https://sc.edu/study/colleges_schools/artsandsciences/visual_art_and_design/study/undergraduate/studio_art/graphics/course_experience/design_studio/" },
       { name: "LFTED Marketing Management", logo: lfted, href: "https://getlfted.com/" },
-      { name: "Career Center USC", logo: careerCenter, href: "https://www.sc.edu/career" },
+      { name: "Career Center USC", logo: careerCenter, detailed: true, href: "https://www.sc.edu/career" },
       { name: "Grace", logo: grace, trimmed: graceTrimmed, href: "https://graceoutdoor.com/"},
     ],
   },
   {
     tier: "Platinum Sponsors",
     sponsors: [
-      { name: "Bethea Family Dentistry", logo: betheaFamilyDentistry, trimmed: betheaFamilyDentistryTrimmed, href: "https://betheafamilydentistry.com/" },
+      { name: "Bethea Family Dentistry", logo: betheaFamilyDentistry, trimmed: betheaFamilyDentistryTrimmed, detailed: true, href: "https://betheafamilydentistry.com/" },
       { name: "Dominion Energy", logo: dominionEnergy, trimmed: dominionEnergyTrimmed, href: "https://www.dominionenergy.com/south-carolina"},
       { name: "Carolinas AAPI Business Alliance", logo: caba, trimmed: cabaTrimmed, href: "https://www.cabausa.org/"},
     ],
@@ -115,8 +117,8 @@ export const SPONSORS_2026: SponsorTier[] = [
       { name: "Carolina Screen Printers", logo: carolinaScreenPrinters, trimmed: carolinaScreenPrintersTrimmed, href: "https://www.carolinascreenprinters.com/"},
       { name: "Cyberwoven", logo: cyberwoven, href: "https://www.cyberwoven.com/"},
       { name: "SC Tamil Sangam", logo: scTamilSangam, href: "https://www.sctamilsangam.org/"},
-      { name: "Colorectal Cancer Prevention Network", logo: colorectalCancer, href: "https://www.crcfacts.com/"},
-      { name: "QC Kinetix", logo: qcKinetix, href: "https://qckinetix.com/"},
+      { name: "Colorectal Cancer Prevention Network", logo: colorectalCancer, detailed: true, href: "https://www.crcfacts.com/"},
+      { name: "QC Kinetix", logo: qcKinetix, detailed: true, href: "https://qckinetix.com/"},
     ],
   },
   {
@@ -124,8 +126,8 @@ export const SPONSORS_2026: SponsorTier[] = [
     sponsors: [
       { name: "Villa Tronco", logo: villaTronco, href: "https://www.villatronco.com/"},
       { name: "Break Point", logo: breakPoint, trimmed: breakPointTrimmed, href: "https://www.breakpointcola.com/"},
-      { name: "Palmetto Proactive Healthcare", logo: palmettoProactive, href: "https://palmettoproactive.com/"},
-      { name: "Metro Ramji", logo: ramji, trimmed: ramjiTrimmed, href: "https://metrorealtyllc.com/"},
+      { name: "Palmetto Proactive Healthcare", logo: palmettoProactive, detailed: true, href: "https://palmettoproactive.com/"},
+      { name: "Metro Ramji", logo: ramji, trimmed: ramjiTrimmed, detailed: true, href: "https://metrorealtyllc.com/"},
       { name: "Sweetwaters Coffee & Tea", logo: sweetwaters, href: "https://www.sweetwaterscafe.com/sc-columbia-park-st/"},
     ],
   },
@@ -163,7 +165,7 @@ export const SPONSORS_2026: SponsorTier[] = [
     tier: "Promotional Partners",
     sponsors: [
       { name: "Columbia Connectors", logo: columbiaConnectors, href: "https://www.columbiaconnectors.com/"},
-      { name: "COR", logo: cor, trimmed: corTrimmed, href: "https://www.ourcor.org/"},
+      { name: "COR", logo: cor, trimmed: corTrimmed, detailed: true, href: "https://www.ourcor.org/"},
       { name: "Columbia Chamber", logo: columbiaChamber, href: "https://www.columbiachamber.com/"},
       { name: "South Carolina Humanities", logo: scHumanities, trimmed: scHumanitiesTrimmed, href: "https://schumanities.org/"},
       { name: "Cola Daily", logo: colaDaily, trimmed: colaDailyTrimmed, href: "https://www.coladaily.com/"},

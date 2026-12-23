@@ -16,7 +16,7 @@ export function About() {
       tall
     >
       <section className="sec split">
-        <figure className="meet">
+        <figure className="meet swap">
           <img src={left} alt="Two guests in suits joking over a name badge" width={600} height={600} />
           <img src={right} alt="Two guests laughing together between talks" width={600} height={600} />
           <figcaption>Photos from our 2026 event</figcaption>

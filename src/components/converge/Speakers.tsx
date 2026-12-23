@@ -2,9 +2,8 @@ import { Link } from "react-router-dom";
 import { newTab, SPEAKER_APPLICATION_URL } from "./links";
 import { PageFrame } from "./PageFrame";
 import photo from "../../assets/converge/top-speakers.webp";
-import first from "../../assets/events/marquee0594.webp";
-import second from "../../assets/events/marquee0477.webp";
-import third from "../../assets/events/marquee0396.webp";
+import left from "../../assets/events/marquee0396.webp";
+import right from "../../assets/converge/speaker-profile.webp";
 
 export function Speakers() {
   return (
@@ -28,10 +27,9 @@ export function Speakers() {
             <Link to="/#theme">Where the theme comes from</Link>
           </p>
         </div>
-        <figure className="trio">
-          <img src={first} alt="A speaker in a white sweater, hands open mid-sentence" width={600} height={600} />
-          <img src={second} alt="A speaker beside the large red TEDx letters" width={600} height={600} />
-          <img src={third} alt="A speaker in a gray suit making a point" width={600} height={600} />
+        <figure className="meet duo">
+          <img src={left} alt="A speaker in a gray suit making a point" width={600} height={600} />
+          <img src={right} alt="A speaker in a navy jacket smiling, hands together" width={620} height={620} />
           <figcaption>Photos from our 2026 event</figcaption>
         </figure>
       </section>

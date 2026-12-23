@@ -32,7 +32,7 @@ export function NotFoundPage() {
       </Link>
       <p className="others">
         <Link to="/speakers">Speakers</Link>
-        <Link to="/about">About</Link>
+        <Link to="/about">About us</Link>
         <Link to="/2026">2026 event</Link>
         <Link to="/support">Contact</Link>
       </p>
