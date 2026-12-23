@@ -5,9 +5,9 @@ import { ScribbleArrow } from "./ScribbleArrow";
 export type Action = { title: string; text: string; href: string };
 
 /** Large links on black, each with an arrow that unravels on hover. */
-export function ActionList({ title, actions }: { title: string; actions: Action[] }) {
+export function ActionList({ title, actions, leadFirst }: { title: string; actions: Action[]; leadFirst?: boolean }) {
   return (
-    <section className="involved">
+    <section className={leadFirst ? "involved lead-first" : "involved"}>
       <h2>{title}</h2>
       <ul>
         {actions.map(({ title, text, href }) => {

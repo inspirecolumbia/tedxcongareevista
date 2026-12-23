@@ -83,7 +83,7 @@ export function ConvergePage() {
           src={speaker}
           alt="A speaker on stage, seen from the side with the audience in shadow"
           width={1920}
-          height={922}
+          height={963}
           loading="lazy"
         />
         <div className="txt">

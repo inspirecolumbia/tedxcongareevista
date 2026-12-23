@@ -8,6 +8,7 @@ type PageFrameProps = {
   title: string;
   text: string;
   photo: string;
+  /** Empty for artwork, which also leaves out the photo caption. */
   alt: string;
   /** How far across the photo the dark edge beside the text reaches. */
   fade?: string;
@@ -30,7 +31,7 @@ export function PageFrame({ title, text, photo, alt, fade = "55%", action, child
           <p>{text}</p>
           {action}
         </div>
-        <small>Photo from our 2026 event</small>
+        {alt && <small>Photo from our 2026 event</small>}
       </section>
       {children}
       <section className="alerts" id={TICKETS_ID}>

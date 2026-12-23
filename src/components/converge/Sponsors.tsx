@@ -2,7 +2,7 @@ import { SPONSORS_2026 } from "../../data/sponsors";
 import { newTab, SPONSOR_EMAIL } from "./links";
 import { PageFrame } from "./PageFrame";
 import logo from "../../assets/longlogo-black.webp";
-import photo from "../../assets/converge/top-sponsors.webp";
+import rivers from "../../assets/converge/top-sponsors.webp";
 
 // TED's rules: sponsors get their own page, linked from the menu, and are never
 // named on the homepage. Their logos must stay smaller than the event's logo.
@@ -11,9 +11,9 @@ export function Sponsors() {
     <PageFrame
       title="Sponsor our 2027 event"
       text="Sponsors help bring Converge to the stage. Our 2027 sponsors will be thanked here."
-      photo={photo}
-      alt="Three organizers on the TEDxCongaree Vista stage, seen from the audience"
-      fade="40%"
+      photo={rivers}
+      alt=""
+      fade="30%"
       action={
         <a className="btn" {...newTab(`mailto:${SPONSOR_EMAIL}`)}>
           Become a sponsor

@@ -4,8 +4,8 @@ import { PageFrame } from "./PageFrame";
 import photo from "../../assets/converge/top-support.webp";
 
 const WAYS = [
-  { title: "Donate", text: "A gift to Inspire Columbia, the nonprofit behind the event.", href: DONATE_URL },
   { title: "Join the team", text: "Marketing, production, finance, web and more.", href: TEAM_APPLICATION_URL },
+  { title: "Donate", text: "A gift to Inspire Columbia, the nonprofit behind the event.", href: DONATE_URL },
   { title: "Become a sponsor", text: "Help bring Converge to the stage.", href: "/sponsors" },
   { title: "Spread the word", text: "Follow us on Instagram and share the event.", href: INSTAGRAM_URL },
 ];
@@ -19,7 +19,7 @@ export function Support() {
       alt="Two team members laughing over coffee on event day"
       fade="24%"
     >
-      <ActionList title="Ways to help" actions={WAYS} />
+      <ActionList title="Ways to help" actions={WAYS} leadFirst />
       <section className="sec split">
         <div>
           <h2>Contact us</h2>
