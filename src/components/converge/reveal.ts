@@ -7,7 +7,7 @@ const REVEAL = [
   ".speakers .txt>*,.speakers>img",
   ".head>*,.views>*",
   ".talks,.mq",
-  ".tedx>picture,.tedx>div>*",
+  ".tedx>img,.tedx>div>*",
   ".involved h2,.involved li",
   ".alerts>*",
   ".sec:not(.sponsors)>*,.sponsors>:not(.tier),.tier>*,.rivers .txt>*,.rivers svg",

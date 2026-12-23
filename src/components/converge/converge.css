@@ -1545,7 +1545,7 @@ body:has(.lost) nav {
   margin-top: clamp(32px, 3.2vw, 46px);
 }
 :where(.cv) .tier h3 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   /* Level with the first row of logos. */
   line-height: var(--logo-h);
@@ -1738,9 +1738,7 @@ body:has(.lost) nav {
   width: 44%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
-  /* Taken in the dark, behind the scenes. */
-  filter: brightness(1.7);
+  object-position: 50% 14%;
   -webkit-mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
   mask: linear-gradient(90deg, #0000, #000 30%, #000 72%, #0000);
 }
@@ -1787,7 +1785,7 @@ body:has(.lost) nav {
     grid-column: 1/-1;
     max-width: none;
     width: calc(100% + 44px);
-    height: 210px;
+    height: 250px;
     margin: -26px -22px 8px;
     -webkit-mask: linear-gradient(#000 60%, #0000);
     mask: linear-gradient(#000 60%, #0000);
@@ -1884,4 +1882,14 @@ body:has(.lost) nav {
 /* Keeps the small lines readable where a bright wave runs behind them. */
 :where(.cv) .hero :is(.what, .when) {
   text-shadow: 0 0 6px #000a, 0 0 28px #000;
+}
+/* Too narrow for four people, so each side keeps the one facing in. */
+@media (max-width: 600px) {
+  :where(.cv) .split .meet img {
+    height: 290px;
+    object-position: 100% 0;
+  }
+  :where(.cv) .split .meet img + img {
+    object-position: 0 0;
+  }
 }

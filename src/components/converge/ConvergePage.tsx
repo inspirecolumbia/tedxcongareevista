@@ -12,8 +12,7 @@ import { WhyConverge } from "./WhyConverge";
 import { prefersReducedMotion, useReveal } from "./reveal";
 import speaker from "../../assets/converge/speaker-wide.webp";
 import stage from "../../assets/converge/stage.webp";
-import team from "../../assets/converge/team.webp";
-import teamPhone from "../../assets/converge/team-phone.webp";
+import team from "../../assets/converge/team-phone.webp";
 import "./converge.css";
 
 const CALENDAR_URL =
@@ -124,14 +123,7 @@ export function ConvergePage() {
       </section>
 
       <section className="tedx">
-        <picture>
-          <source media="(max-width: 600px)" srcSet={teamPhone} />
-          <img
-            src={team}
-            alt="A line of people in event T-shirts on the TEDxCongaree Vista stage, March 2026"
-            loading="lazy"
-          />
-        </picture>
+        <img src={team} alt="Six organizers side by side on stage, March 2026" width={563} height={317} loading="lazy" />
         <div>
           <h2>What is TEDx?</h2>
           {/* TED requires this wording and the link on every TEDx homepage. */}

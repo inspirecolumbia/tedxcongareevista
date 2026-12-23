@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { newTab, TEAM_APPLICATION_URL } from "./links";
 import { PageFrame } from "./PageFrame";
 import photo from "../../assets/converge/top-about.webp";
-import volunteers from "../../assets/events/marquee1055.webp";
+import volunteer from "../../assets/events/marquee1249.webp";
 import left from "../../assets/events/marquee0246.webp";
 import right from "../../assets/events/marquee1145.webp";
 
@@ -13,6 +13,7 @@ export function About() {
       text="TEDxCongaree Vista is a volunteer-run event that brings our community together to share ideas worth spreading."
       photo={photo}
       alt="The organizing team applauding on stage"
+      tall
     >
       <section className="sec split">
         <figure className="meet">
@@ -22,18 +23,18 @@ export function About() {
         </figure>
         <div>
           <h2>What we're here for</h2>
-          <p>
-            Our 2027 theme is Converge. <Link to="/#theme">See where it comes from</Link>
-          </p>
-        </div>
-        <div>
           <p className="lede">
             We bring together thinkers from many fields, and make room for real conversation between speakers, the
             audience and neighbors.
           </p>
+        </div>
+        <div>
           <p>
             Our name comes from the Congaree Vista, at the cultural and geographic heart of Columbia, South Carolina.
             The ideas are local, and we want their impact to last.
+          </p>
+          <p>
+            Our 2027 theme is Converge. <Link to="/#theme">See where it comes from</Link>
           </p>
         </div>
       </section>
@@ -50,8 +51,8 @@ export function About() {
         </div>
         <figure>
           <img
-            src={volunteers}
-            alt="Two volunteers in event T-shirts and staff badges, smiling"
+            src={volunteer}
+            alt="A smiling volunteer in an event T-shirt, with a guest holding up a microphone"
             width={600}
             height={450}
             loading="lazy"
