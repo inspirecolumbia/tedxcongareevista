@@ -586,6 +586,16 @@ body:has(.cv) .vm-player-fallback-play {
   font-size: 24px;
   font-weight: 600;
 }
+@media (min-width: 861px) {
+  :where(.cv) .views {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(32px, 5vw, 88px);
+  }
+  :where(.cv) .views strong {
+    justify-self: start;
+  }
+}
 :where(.cv) .views strong {
   padding: .06em .1em .16em 0;
   margin-bottom: -.1em;
@@ -946,7 +956,8 @@ body:has(.cv) .vm-player-fallback-play {
     padding: 56px 0 40px;
     gap: 28px;
   }
-  :where(.cv) .panel h2 {
+  :where(.cv) .panel h2,
+  :where(.cv) .alerts h2 {
     font-size: 40px;
   }
   :where(.cv) .panel .txt {
