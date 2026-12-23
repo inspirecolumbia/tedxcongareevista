@@ -2,7 +2,7 @@ import { SPONSORS_2026 } from "../../data/sponsors";
 import { newTab, SPONSOR_EMAIL } from "./links";
 import { PageFrame } from "./PageFrame";
 import logo from "../../assets/longlogo-black.webp";
-import rivers from "../../assets/converge/top-sponsors.webp";
+import water from "../../assets/converge/top-sponsors.webp";
 
 // TED's rules: sponsors get their own page, linked from the menu, and are never
 // named on the homepage. Their logos must stay smaller than the event's logo.
@@ -11,9 +11,9 @@ export function Sponsors() {
     <PageFrame
       title="Sponsor our 2027 event"
       text="Sponsors help bring Converge to the stage. Our 2027 sponsors will be thanked here."
-      photo={rivers}
+      photo={water}
       alt=""
-      fade="30%"
+      fade="75%"
       action={
         <a className="btn" {...newTab(`mailto:${SPONSOR_EMAIL}`)}>
           Become a sponsor
@@ -27,8 +27,8 @@ export function Sponsors() {
           <div className={i < 2 ? "tier top-tier" : i < 4 ? "tier mid-tier" : "tier"} key={tier}>
             <h3>{tier}</h3>
             <ul>
-              {sponsors.map(({ name, logo, trimmed, href }) => {
-                const img = <img src={trimmed ?? logo} alt={name} loading="lazy" />;
+              {sponsors.map(({ name, logo, trimmed, wide, href }) => {
+                const img = <img src={trimmed ?? logo} alt={name} className={wide ? "wide-logo" : undefined} loading="lazy" />;
                 return <li key={name}>{href ? <a {...newTab(href)}>{img}</a> : img}</li>;
               })}
             </ul>

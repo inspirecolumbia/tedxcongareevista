@@ -35,7 +35,7 @@ export function AboutTedx() {
           </p>
         </div>
       </section>
-      <RiverStrip title="TED began by converging" wide>
+      <RiverStrip title="TED began by converging">
         <p>
           In 1984, Technology, Entertainment and Design came together at one conference. In 2027, ideas converge here
           in Columbia.

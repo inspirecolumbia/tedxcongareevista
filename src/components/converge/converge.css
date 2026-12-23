@@ -651,10 +651,6 @@ body:has(.cv) .vm-player-fallback-play {
 :where(.cv) .tedx img {
   width: 100%;
   height: auto;
-  /* Taller than the file, and left of the heads in the front row. */
-  aspect-ratio: 3/2;
-  object-fit: cover;
-  object-position: 3% 50%;
   border-radius: 20px;
 }
 :where(.cv) .tedx h2 {
@@ -1612,9 +1608,10 @@ body:has(.lost) nav {
   }
   /* The rivers cross below the words, which sit on their dark end. */
   :where(.cv) .wide svg {
-    height: 100%;
-    -webkit-mask: linear-gradient(#0000 calc(100% - 200px), #000 calc(100% - 90px));
-    mask: linear-gradient(#0000 calc(100% - 200px), #000 calc(100% - 90px));
+    inset: auto 0 0;
+    height: 230px;
+    -webkit-mask: linear-gradient(#0000, #000 30%);
+    mask: linear-gradient(#0000, #000 30%);
   }
   :where(.cv) .tier {
     grid-template-columns: minmax(0, 1fr);
@@ -1672,13 +1669,47 @@ body:has(.lost) nav {
   }
 }
 /* The first way to help stands out from the rest. */
-:where(.cv) .lead-first li:first-child a {
+:where(.cv) .involved li:first-child a {
   background: var(--red);
   padding-block: clamp(26px, 5vw, 76px);
 }
-:where(.cv) .lead-first li:first-child a:is(:hover, :focus-visible) {
+:where(.cv) .involved li:first-child a:is(:hover, :focus-visible) {
   background: #c40022;
 }
-:where(.cv) .lead-first li:first-child b {
+:where(.cv) .involved li:first-child b {
   font-size: clamp(28px, 4.4vw, 66px);
+}
+/* One large photo with two beside it. */
+:where(.cv) .trio {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+:where(.cv) .trio img {
+  height: 100%;
+  aspect-ratio: 1;
+}
+:where(.cv) .trio :first-child {
+  grid-row: span 2;
+}
+:where(.cv) .trio figcaption {
+  grid-column: 1/-1;
+  margin-top: 0;
+}
+@media (min-width: 861px) {
+  :where(.cv) .tier .wide-logo {
+    max-width: 270px;
+  }
+  :where(.cv) .photo-first {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  :where(.cv) .photo-first figure {
+    order: -1;
+  }
+}
+/* Six logos break into four and two, not five and one. */
+@media (min-width: 861px) {
+  :where(.cv) .tier ul:has(li:nth-child(6):last-child) {
+    max-width: 800px;
+  }
 }

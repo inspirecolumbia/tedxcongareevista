@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { newTab, TEAM_APPLICATION_URL } from "./links";
 import { PageFrame } from "./PageFrame";
-import { WhyConverge } from "./WhyConverge";
 import photo from "../../assets/converge/top-about.webp";
 import volunteers from "../../assets/events/marquee1055.webp";
+import guests from "../../assets/events/marquee1145.webp";
 
 export function About() {
   return (
@@ -13,24 +13,31 @@ export function About() {
       photo={photo}
       alt="The organizing team applauding on stage"
     >
-      <WhyConverge />
-      <section className="sec split">
+      <section className="sec split photo-first">
         <div>
           <h2>What we're here for</h2>
           <p className="lede">
             We bring together thinkers from many fields, and make room for real conversation between speakers, the
             audience and neighbors.
           </p>
-        </div>
-        <div>
           <p>
             Our name comes from the Congaree Vista, at the cultural and geographic heart of Columbia, South Carolina.
             The ideas are local, and we want their impact to last.
           </p>
           <p>
-            <Link to="/about-ted">What TEDx means</Link>
+            Our 2027 theme is Converge. <Link to="/#theme">See where it comes from</Link>
           </p>
         </div>
+        <figure>
+          <img
+            src={guests}
+            alt="Two guests laughing together between talks"
+            width={600}
+            height={600}
+            loading="lazy"
+          />
+          <figcaption>Photo from our 2026 event</figcaption>
+        </figure>
       </section>
       <section className="sec mist split">
         <div>

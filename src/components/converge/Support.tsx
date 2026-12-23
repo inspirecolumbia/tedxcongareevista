@@ -19,7 +19,7 @@ export function Support() {
       alt="Two team members laughing over coffee on event day"
       fade="24%"
     >
-      <ActionList title="Ways to help" actions={WAYS} leadFirst />
+      <ActionList title="Ways to help" actions={WAYS} />
       <section className="sec split">
         <div>
           <h2>Contact us</h2>

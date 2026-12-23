@@ -22,7 +22,7 @@ const water = RIVERS.map(({ id, src, path }) => (
 /** The theme, drawn as the place it is named after: the Broad from the north, the Saluda from the west. */
 export function WhyConverge() {
   return (
-    <section className="rivers">
+    <section className="rivers" id="theme">
       <div className="txt">
         <h2>Why Converge</h2>
         <p className="lede">In Columbia, the Broad and Saluda rivers meet and become the Congaree.</p>
@@ -48,22 +48,15 @@ export function WhyConverge() {
   );
 }
 
-type RiverStripProps = {
-  title: string;
-  /** Runs the rivers across the whole band, behind the text. */
-  wide?: boolean;
-  children: ReactNode;
-};
-
-/** A shorter band for pages that only touch on the theme: a line of text beside the meeting point. */
-export function RiverStrip({ title, wide = false, children }: RiverStripProps) {
+/** A shorter band for a page that only touches on the theme: the rivers run across it, behind the text. */
+export function RiverStrip({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className={wide ? "rivers strip wide" : "rivers strip"}>
+    <section className="rivers strip wide">
       <div className="txt">
         <h2>{title}</h2>
         {children}
       </div>
-      <svg viewBox={wide ? "100 215 700 280" : "0 130 800 390"} preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <svg viewBox="100 215 700 280" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
         {water}
       </svg>
     </section>

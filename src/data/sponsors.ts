@@ -64,7 +64,14 @@ export type SponsorTier = {
   tier: string;
   // Renders the logo on its own — no white card, centered in the row.
   bare?: boolean;
-  sponsors: { name: string; logo: string; trimmed?: string; href: string }[];
+  sponsors: {
+    name: string;
+    logo: string;
+    trimmed?: string;
+    /** For long, thin logos, which read too faint at the usual width. */
+    wide?: boolean;
+    href: string;
+  }[];
 };
 
 export const SPONSORS_2026: SponsorTier[] = [
@@ -126,7 +133,7 @@ export const SPONSORS_2026: SponsorTier[] = [
     tier: "Production Sponsors",
     sponsors: [
       { name: "Synergymill", logo: synergymill, trimmed: synergymillTrimmed, href: "https://www.synergymill.com/"},
-      { name: "Cinematic Technologies", logo: cinematictech, trimmed: cinematictechTrimmed, href: "https://www.cinematictechnologies.com/"},
+      { name: "Cinematic Technologies", logo: cinematictech, trimmed: cinematictechTrimmed, wide: true, href: "https://www.cinematictechnologies.com/"},
       { name: "Ambient Media", logo: ambientMedia, href: "https://ambientmediasc.com/"},
       { name: "Outsourced", logo: outsourced, href: "https://www.outsourcedscale.com/"},
       { name: "Noreta", logo: noreta, trimmed: noretaTrimmed, href: "https://www.noreta.com/"},
@@ -136,7 +143,7 @@ export const SPONSORS_2026: SponsorTier[] = [
   {
     tier: "Premium Partners",
     sponsors: [
-      { name: "Boyd Innovation", logo: boydInnovation, trimmed: boydInnovationTrimmed, href: "https://www.boydinnovation.org/"},
+      { name: "Boyd Innovation", logo: boydInnovation, trimmed: boydInnovationTrimmed, wide: true, href: "https://www.boydinnovation.org/"},
       { name: "Columbia OBO", logo: colaOBO, trimmed: colaOBOTrimmed, href: "https://www.obo.columbiasc.gov/"},
       {
         name: "ASME Columbia Section",
