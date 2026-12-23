@@ -39,8 +39,10 @@ export function ConvergeNav() {
         </Link>
         <nav id="converge-links" aria-label="Main" onClick={() => setOpen(false)}>
           <a href="#speakers-2027">Speakers</a>
-          <a href="#get-involved">Get involved</a>
-          <a href="#about-tedx">About</a>
+          <Link to="/sponsors">Sponsors</Link>
+          <Link to="/support">Support</Link>
+          <Link to="/news">News</Link>
+          <Link to="/about">About</Link>
           <Link to="/2026">2026</Link>
           <TicketAlertsLink className="btn inmenu" />
         </nav>

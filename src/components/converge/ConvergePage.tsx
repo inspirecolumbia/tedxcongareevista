@@ -112,6 +112,7 @@ export function ConvergePage() {
         <TalkRow />
         <p className="more">
           <a {...newTab(PLAYLIST_URL)}>Watch the full playlist</a>
+          <Link to="/speakers">Meet the 2026 speakers</Link>
         </p>
         <PhotoRow playing={playing} />
         <p className="more">

@@ -21,6 +21,10 @@ html:has(.cv) {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
 }
+/* The body keeps the 2026 pages' pale background, which shows while pages fade. */
+body:has(.cv) {
+  background: #050405;
+}
 /* The video player renders outside .cv, straight into the body. */
 body:has(.cv) .vm-backdrop {
   --tedx-red:#eb0028;
@@ -196,6 +200,15 @@ body:has(.cv) .vm-player-fallback-play {
   font-weight: 500;
   font-size: 18px;
   padding: 10px 0;
+}
+@media (max-width: 1100px) {
+  :where(.cv) .nav,
+  :where(.cv) .nav nav {
+    gap: 18px;
+  }
+  :where(.cv) .nav nav a {
+    font-size: 16px;
+  }
 }
 :where(.cv) .nav nav a:hover {
   text-decoration-color: var(--red);
@@ -1212,24 +1225,11 @@ body:has(.lost) nav {
 :where(.cv) .lost .lead {
   width: min(1100px, 100%);
 }
-:where(.cv) .apart {
-  position: relative;
-  aspect-ratio: 2624/276;
-  margin: 0 7% 44px;
-}
-:where(.cv) .apart img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-}
-:where(.cv) .apart span {
-  position: absolute;
-  inset: 0;
-  animation: cv-apart 4s ease-in-out infinite alternate;
-  --by: -7%;
-}
-:where(.cv) .apart span + span {
-  --by: 7%;
+:where(.cv) .code {
+  margin-bottom: 28px;
+  font: 900 clamp(120px, 19vw, 290px)/.8 Archivo, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -.05em;
 }
 :where(.cv) .lost h1 {
   font: 750 clamp(32px, 5vw, 66px)/1.05 Archivo, sans-serif;
@@ -1257,10 +1257,6 @@ body:has(.lost) nav {
   font-weight: 600;
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(.cv) .apart span {
-    animation: none;
-    transform: translateX(var(--by));
-  }
   :where(.cv) .scribble :is(g, .line, .head) {
     transition: none !important;
   }
@@ -1273,14 +1269,6 @@ body:has(.lost) nav {
   :where(.cv) * {
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-}
-@keyframes cv-apart {
-  from {
-    transform: translateX(var(--by));
-  }
-  to {
-    transform: translateX(calc(var(--by)*.35));
   }
 }
 @keyframes cv-fade {

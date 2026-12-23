@@ -5,6 +5,7 @@ import wordmark from "../../assets/converge/wordmark.webp";
 
 const PAGES = [
   ["About us", "/about"],
+  ["About TEDx", "/about-ted"],
   ["News", "/news"],
   ["Sponsors", "/sponsors"],
   ["Contact", "/support"],
