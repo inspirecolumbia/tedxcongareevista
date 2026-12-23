@@ -23,7 +23,6 @@ export function About() {
             We bring together thinkers from many fields, and make room for real conversation between speakers, the
             audience and neighbors. The ideas are local, and we want their impact to last.
           </p>
-          <p>TEDxCongaree Vista is not TEDxColumbia, which is a separate event that we also host.</p>
           <p>
             <Link to="/about-ted">What TEDx means</Link>
           </p>
