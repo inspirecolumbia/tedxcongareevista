@@ -34,6 +34,8 @@ export default function App() {
 
   const currentPage = location.pathname.replace(/^\/|\/$/g, "");
   const isHome = currentPage === "";
+  // The homepage and the not found page
+  const isDark = isHome || !(currentPage in PAGE_TITLES);
 
   // Update document title on navigation
   useEffect(() => {
@@ -62,8 +64,9 @@ export default function App() {
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div
             key={location.pathname}
-            // The homepage has its own opening
-            initial={isHome ? false : { opacity: 0, y: 20 }}
+            // The homepage has its own opening, and dark pages would fade in over
+            // a pale background
+            initial={isDark ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
@@ -85,7 +88,7 @@ export default function App() {
       </main>
 
       {/* Footer lives outside AnimatePresence to avoid being clipped during transitions */}
-      {isHome ? <ConvergeFooter /> : <Footer />}
+      {isDark ? <ConvergeFooter /> : <Footer />}
     </div>
   );
 }
