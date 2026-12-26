@@ -1971,3 +1971,255 @@ body:has(.lost) nav {
     translate: -24vw 0;
   }
 }
+/* The team, six across, then four, three and two. */
+:where(.cv) .team {
+  background: var(--ink);
+  color: #fff;
+}
+:where(.cv) .people {
+  list-style: none;
+  padding: 0;
+  --across: 6;
+  --row: 32px;
+  margin: 40px 0 calc(-1 * var(--row));
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  gap: 0 20px;
+}
+:where(.cv) .people li {
+  display: contents;
+  --line: round(down, var(--i) / var(--across), 1);
+}
+/* Odd grid rows hold the people and even ones their bios, so an open bio moves nobody. */
+:where(.cv) .people :is(button, .join) {
+  grid-row: calc(var(--line) * 2 + 1);
+  margin-bottom: var(--row);
+}
+:where(.cv) .people button {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  border-radius: 20px;
+}
+:where(.cv) .people button b {
+  font-size: 18px;
+  line-height: 1.25;
+}
+:where(.cv) .people button > span:last-child {
+  font-size: 16px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+:where(.cv) .people button b span {
+  white-space: nowrap;
+}
+:where(.cv) .people button svg {
+  display: inline;
+  width: 13px;
+  height: 17px;
+  margin-left: 7px;
+  vertical-align: -2px;
+  overflow: visible;
+  color: var(--red);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.cv) .people button path {
+  vector-effect: non-scaling-stroke;
+  transform-origin: 8px 2px;
+}
+:where(.cv) .people [aria-expanded=true] svg {
+  scale: 1 -1;
+}
+:where(.cv) .people button:focus-visible path:first-child {
+  scale: 1 1.35;
+}
+:where(.cv) .people button:focus-visible path:last-child {
+  translate: 0 5.25px;
+}
+@media (hover: hover) {
+  :where(.cv) .people button:hover path:first-child {
+    scale: 1 1.35;
+  }
+  :where(.cv) .people button:hover path:last-child {
+    translate: 0 5.25px;
+  }
+}
+:where(.cv) .people img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 20px;
+}
+/* The photo dims, never the name and role. */
+:where(.cv) .people:has([aria-expanded=true]) [aria-expanded=false]:not(:hover, :focus-visible) img {
+  opacity: .65;
+}
+:where(.cv) .bio {
+  grid-column: 1/-1;
+  grid-row: calc(var(--line) * 2 + 2);
+  height: 0;
+  overflow: hidden;
+  /* Also hides it from the keyboard and screen readers. */
+  visibility: hidden;
+  border-radius: 20px;
+  background: #201c1f;
+}
+:where(.cv) .bio.open {
+  height: auto;
+  margin-bottom: var(--row);
+  visibility: visible;
+}
+:where(.cv) .bio:not(.open) > div > div {
+  opacity: 0;
+}
+:where(.cv) .bio > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 16px var(--gap);
+  padding: clamp(22px, 3vw, 44px);
+}
+:where(.cv) .bio h3 {
+  margin: 0 0 8px;
+  font: 750 clamp(26px, 2.6vw, 38px)/1.05 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+:where(.cv) .bio p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+:where(.cv) .bio p + p {
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.cv) .people img {
+    transition: opacity .35s;
+  }
+  :where(.cv) .people button :is(svg, path) {
+    transition: scale .35s cubic-bezier(.22, .8, .24, 1), translate .35s cubic-bezier(.22, .8, .24, 1);
+  }
+}
+:where(.cv) .join {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--red);
+  text-decoration: none;
+  font-weight: 400;
+  transition: background .2s;
+}
+:where(.cv) .join:hover {
+  background: #c40022;
+}
+:where(.cv) .join b {
+  font: 750 28px/1.02 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+}
+:where(.cv) .join span {
+  font-size: 16px;
+  line-height: 1.35;
+}
+:where(.cv) .join .scribble {
+  justify-self: end;
+  translate: none;
+}
+:where(.cv) .join:is(:hover, :focus-visible) .scribble :is(g, .line, .head) {
+  transform: none;
+  stroke-dashoffset: 0;
+  offset-distance: 100%;
+  transition-duration: 2s;
+}
+@media (max-width: 1240px) {
+  :where(.cv) .people {
+    --across: 4;
+  }
+}
+@media (max-width: 860px) {
+  :where(.cv) .bio > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  :where(.cv) .people {
+    --across: 3;
+  }
+}
+@media (max-width: 600px) {
+  :where(.cv) .people {
+    --across: 2;
+    --row: 24px;
+    margin-top: 28px;
+    column-gap: 14px;
+  }
+  :where(.cv) .join {
+    padding: 16px;
+  }
+  :where(.cv) .join b {
+    font-size: 24px;
+  }
+}
+/* Room for the arrow beside the longest name. */
+@media (max-width: 370px) {
+  :where(.cv) .people button b {
+    font-size: 16px;
+  }
+}
+/* The photo on the left here, so that it does not repeat the section after it. */
+@media (min-width: 861px) {
+  :where(.cv) .split.flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  :where(.cv) .flip figure {
+    order: -1;
+  }
+}
+/* The day of the event: the photo runs off the right edge and fades into the black. */
+:where(.cv) .day {
+  min-height: 0;
+  align-items: center;
+}
+:where(.cv) .day > div {
+  padding-block: clamp(52px, 6.8vw, 112px);
+}
+:where(.cv) .day h2 {
+  max-width: 9.5em;
+}
+:where(.cv) .day .ask {
+  font-size: 18px;
+}
+@media (min-width: 861px) {
+  :where(.cv) .day > img {
+    inset: 0 0 0 auto;
+    width: 46%;
+    height: 100%;
+    object-position: 50% 30%;
+    -webkit-mask: linear-gradient(90deg, #0000, #000 45%);
+    mask: linear-gradient(90deg, #0000, #000 45%);
+  }
+  :where(.cv) .day > div {
+    max-width: 58%;
+  }
+  :where(.cv) .day small {
+    left: auto;
+    right: var(--g);
+  }
+}
+@media (max-width: 860px) {
+  :where(.cv) .day > img {
+    margin-top: 0;
+    object-position: 50% 30%;
+  }
+}

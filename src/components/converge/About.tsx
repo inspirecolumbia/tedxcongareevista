@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import { newTab, TEAM_APPLICATION_URL } from "./links";
+import { newTab, TEAM_EMAIL, VOLUNTEER_FORM_URL } from "./links";
 import { PageFrame } from "./PageFrame";
+import { TeamGrid } from "./TeamGrid";
 import photo from "../../assets/converge/top-about.webp";
 import volunteer from "../../assets/events/marquee1249.webp";
+import backstage from "../../assets/events/marquee1549.webp";
 import left from "../../assets/events/marquee0246.webp";
 import right from "../../assets/events/marquee1145.webp";
 
@@ -38,7 +40,11 @@ export function About() {
           </p>
         </div>
       </section>
-      <section className="sec mist split">
+      <section className="sec team">
+        <h2>Our organizing team</h2>
+        <TeamGrid />
+      </section>
+      <section className="sec mist split flip">
         <div>
           <h2>Run by volunteers</h2>
           <p className="lede">
@@ -46,7 +52,8 @@ export function About() {
             volunteer.
           </p>
           <p>
-            <a {...newTab(TEAM_APPLICATION_URL)}>Join the team</a>
+            Funds raised through sponsorships and ticket sales stay in the local community. They help cover printing,
+            signage, audio/visual needs, food and venue expenses.
           </p>
         </div>
         <figure>
@@ -59,6 +66,23 @@ export function About() {
           />
           <figcaption>Photo from our 2026 event</figcaption>
         </figure>
+      </section>
+      <section className="top day">
+        <img src={backstage} alt="A crew member with a headset, lit by the screens backstage" width={600} height={600} loading="lazy" />
+        <div>
+          <h2>Join us as a Volunteer or Emcee</h2>
+          <p>
+            We are looking for additional volunteers and emcees to join our team for the day of the event! If you are
+            interested in either of these, please fill out this form.
+          </p>
+          <a className="btn" {...newTab(VOLUNTEER_FORM_URL)}>
+            Volunteer / Emcee Form
+          </a>
+          <p className="ask">
+            Questions? <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>
+          </p>
+        </div>
+        <small>Photo from our 2026 event</small>
       </section>
     </PageFrame>
   );
