@@ -1,0 +1,2225 @@
+/* Converge, the 2027 homepage. Hand-written CSS (this project ships a pre-compiled Tailwind build).
+   Everything sits under :where(.cv), which adds no specificity and keeps the rest of the site untouched. */
+@font-face {
+  font-family: Archivo;
+  font-style: italic;
+  font-weight: 400 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  src: url(../../assets/converge/archivo-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Archivo;
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  src: url(../../assets/converge/archivo-normal.woff2) format("woff2");
+}
+html:has(.cv) {
+  /* Stops browsers that force a dark mode from recolouring the pages. */
+  color-scheme: only light;
+  background: #050405;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+/* The body keeps the 2026 pages' pale background, which shows while pages fade. */
+body:has(.cv) {
+  background: #050405;
+}
+/* The video player renders outside .cv, straight into the body. */
+body:has(.cv) .vm-backdrop {
+  --tedx-red:#eb0028;
+  font-family:
+    Archivo,
+    "Segoe UI",
+    sans-serif;
+}
+body:has(.cv) .vm-player-fallback-play {
+  background: var(--tedx-red);
+}
+:where(.cv) {
+  --red:#eb0028;
+  --ink:#0b0a0b;
+  --paper:#fff;
+  --mist:#efedee;
+  --g:clamp(18px,4vw,64px);
+  /* The two columns every split section shares, so their right sides line up. */
+  --cols:minmax(0,7fr) minmax(0,5fr);
+  --gap:clamp(32px,5vw,88px);
+  color-scheme: only light;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 18px/1.55 Archivo,
+    "Segoe UI",
+    sans-serif;
+  overflow-x: clip;
+}
+:where(.cv) * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:where(.cv) .controls {
+  position: absolute;
+  z-index: 4;
+  left: var(--g);
+  bottom: 26px;
+  display: flex;
+  gap: 10px;
+}
+:where(.cv) .controls button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: #0b0a0b;
+  color: #fff;
+  transition: background .18s;
+}
+/* Touch screens keep the hover style after a tap, so only a mouse gets it. */
+@media (hover: hover) {
+  :where(.cv) .controls button:hover {
+    background: var(--red);
+  }
+}
+:where(.cv) img {
+  max-width: 100%;
+  display: block;
+}
+:where(.cv) h1,
+:where(.cv) h2,
+:where(.cv) p,
+:where(.cv) ul {
+  margin: 0;
+}
+:where(.cv) h2,
+:where(.cv) .big {
+  font: 750 clamp(34px, 4.3vw, 64px)/1.02 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+:where(.cv) a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  font-weight: 600;
+}
+:where(.cv) a:hover {
+  text-decoration-thickness: 6px;
+}
+:where(.cv) :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+:where(.cv) button {
+  font: inherit;
+  cursor: pointer;
+}
+:where(.cv) .skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 60;
+  background: #fff;
+  padding: 12px 18px;
+}
+:where(.cv) .skip:focus {
+  top: 16px;
+}
+:where(.cv) .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 30px;
+  border-radius: 99px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  transition: transform .18s, background .18s;
+}
+:where(.cv) .btn:hover {
+  background: #c40021;
+  transform: translateY(-2px);
+}
+:where(.cv) .btn:active {
+  transform: scale(.97);
+}
+:where(.cv) .btn.small {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+:where(.cv) .btn.inv {
+  background: var(--ink);
+}
+:where(.cv) .btn.inv:hover {
+  background: #2c2629;
+}
+:where(.cv) .nav {
+  position: fixed;
+  z-index: 40;
+  top: 20px;
+  left: var(--g);
+  right: var(--g);
+  height: 66px;
+  padding: 0 12px 0 28px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #fff;
+  transition:
+    background .25s,
+    color .25s,
+    padding .25s,
+    transform .3s;
+}
+/* With no pill behind it, the menu lines up with the page. */
+:where(.cv) .nav:not(.on) {
+  padding-inline: 0;
+}
+:where(.cv) .nav.off:not(:focus-within) {
+  transform: translateY(-110px);
+}
+:where(.cv) .nav .logo {
+  margin-right: auto;
+}
+:where(.cv) .nav img {
+  height: 42px;
+  width: auto;
+}
+:where(.cv) .nav .lb {
+  display: none;
+}
+:where(.cv) .nav nav {
+  display: flex;
+  gap: 30px;
+}
+:where(.cv) .nav nav a {
+  text-decoration-color: transparent;
+  font-weight: 500;
+  font-size: 18px;
+  padding: 10px 0;
+}
+@media (max-width: 1100px) {
+  :where(.cv) .nav,
+  :where(.cv) .nav nav {
+    gap: 18px;
+  }
+  :where(.cv) .nav nav a {
+    font-size: 16px;
+  }
+}
+:where(.cv) .nav nav a:hover {
+  text-decoration-color: var(--red);
+}
+:where(.cv) .nav.on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 28px #0003;
+  /* Solid at once, so the logo and menu never sit straight on the page. */
+  transition: padding .25s, transform .3s;
+}
+:where(.cv) .nav.on .lw {
+  display: none;
+}
+:where(.cv) .nav.on .lb {
+  display: block;
+}
+:where(.cv) .nav nav .inmenu {
+  display: none;
+}
+:where(.cv) .menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 10px;
+}
+:where(.cv) .hero {
+  position: relative;
+  height: 100svh;
+  min-height: 680px;
+  max-height: 1100px;
+  overflow: hidden;
+  background: #050405;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+:where(.cv) .still,
+:where(.cv) .sea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Only for browsers that cannot draw the water. Painting it behind the canvas
+   would cost a dropped frame. */
+:where(.cv) .hero:has(.sea:not([hidden])) .still {
+  display: none;
+}
+:where(.cv) .still {
+  background: url(../../assets/converge/water.webp) center/cover;
+}
+:where(.cv) .still::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      104deg,
+      #fff 42%,
+      var(--red) 62%);
+  mix-blend-mode: multiply;
+}
+:where(.cv) .lead {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 78px var(--g) 0;
+  width: min(1440px, 100%, 150svh);
+}
+:where(.cv) .lead h1 img {
+  width: 100%;
+  height: auto;
+}
+:where(.cv) .what {
+  text-wrap: balance;
+  font-size: 22px;
+  font-weight: 400;
+  margin-top: 26px;
+}
+:where(.cv) .when {
+  font: 700 clamp(27px, 4.5vw, 66px)/1.05 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.025em;
+  margin-top: 26px;
+}
+:where(.cv) .acts {
+  margin-top: 30px;
+}
+:where(.cv) .count {
+  margin-top: 22px;
+  font-weight: 400;
+}
+:where(.cv) .lede {
+  font-size: 22px;
+  line-height: 1.45;
+  max-width: 36ch;
+}
+:where(.cv) .bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--g);
+  margin: 0 0 18px;
+}
+:where(.cv) .bar h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+:where(.cv) .bar p {
+  display: flex;
+  gap: 10px;
+}
+:where(.cv) .bar button {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  transition: background .18s, transform .18s;
+}
+:where(.cv) .bar button:hover {
+  background: var(--red);
+}
+:where(.cv) .bar button:active {
+  transform: scale(.94);
+}
+:where(.cv) .count b {
+  font-weight: 700;
+}
+:where(.cv) .count span {
+  display: block;
+  margin-top: 2px;
+}
+:where(.cv) .details {
+  background: #020202;
+  color: #fff;
+}
+:where(.cv) .panel {
+  max-width: 1560px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 40px;
+  padding: clamp(24px, 4vw, 64px) 0 clamp(24px, 2.8vw, 48px) var(--g);
+}
+:where(.cv) .panel .txt {
+  /* The width of the heading, shared by the text and the form under it. */
+  --w: calc(6.7 * clamp(34px, 4.7vw, 72px));
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  position: relative;
+  z-index: 1;
+}
+:where(.cv) .panel h2 {
+  font-size: clamp(34px, 4.7vw, 72px);
+}
+:where(.cv) .panel .txt > p:not(.lnk) {
+  max-width: var(--w);
+}
+:where(.cv) .panel figure {
+  margin: 0;
+  position: relative;
+  justify-self: end;
+  /* Holds the photo's place while it loads, so menu links land where they should. */
+  width: 100%;
+  max-width: 1024px;
+}
+:where(.cv) .panel figure img {
+  width: 100%;
+  height: auto;
+  --side: 14%;
+  -webkit-mask: linear-gradient(#0000, #000 22%), linear-gradient(90deg, #0000, #000 var(--side), #000 calc(100% - var(--side)), #0000);
+  mask: linear-gradient(#0000, #000 22%), linear-gradient(90deg, #0000, #000 var(--side), #000 calc(100% - var(--side)), #0000);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+:where(.cv) .panel figcaption {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  text-align: right;
+  padding: 12px var(--g) 0 0;
+}
+:where(.cv) .lnk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+:where(.cv) .sign {
+  width: 100%;
+}
+:where(.cv) .sign label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 10px;
+}
+:where(.cv) .sign div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 10px;
+}
+:where(.cv) .sign input {
+  flex: 1 1 220px;
+  min-height: 54px;
+  border: 0;
+  border-radius: 99px;
+  padding: 0 24px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+:where(.cv) .sign input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+:where(.cv) .sign p {
+  margin-top: 12px;
+  font-size: 16px;
+}
+:where(.cv) .sign p.bad {
+  font-weight: 700;
+}
+:where(.cv) .sign p.done {
+  margin: 0 0 20px;
+  font-size: 18px;
+  outline: 0;
+}
+:where(.cv) .sign .done strong {
+  display: block;
+  margin-bottom: 6px;
+  font: 750 28px/1.15 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.02em;
+}
+:where(.cv) .btn.again {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+:where(.cv) .btn.again:hover {
+  background: #fff;
+  color: var(--ink);
+}
+:where(.cv) .sign input[aria-invalid=true] {
+  box-shadow: inset 0 0 0 4px var(--red);
+}
+:where(.cv) .alerts .sign input[aria-invalid=true] {
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+:where(.cv) .sign p.bad {
+  display: flex;
+  align-items: flex-start;
+  text-wrap: wrap;
+}
+:where(.cv) .sign p.bad::before {
+  content: "!";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  background: #fff;
+  color: #b3001f;
+  font-weight: 800;
+  margin-right: 8px;
+}
+:where(.cv) .panel .sign {
+  max-width: var(--w);
+}
+:where(.cv) .panel .sign input {
+  flex-basis: 100%;
+}
+:where(.cv) .speakers {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  align-items: end;
+  min-height: clamp(520px, 50vw, 960px);
+  background: #020202;
+  color: #fff;
+}
+/* The stage fills the section and darkens under the words. */
+:where(.cv) .speakers > img {
+  position: absolute;
+  /* Moved over, so the handrail stays clear of the words. */
+  inset: 0 0 0 9%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 100%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 62%), linear-gradient(#0000, #000 24%);
+  mask: linear-gradient(90deg, #0000, #000 62%), linear-gradient(#0000, #000 24%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+:where(.cv) .speakers .txt {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  padding: 120px var(--g) 28px;
+}
+:where(.cv) .speakers small {
+  margin-top: 20px;
+  font-size: 14px;
+}
+:where(.cv) .speakers h2 {
+  font-size: clamp(34px, 4.4vw, 66px);
+}
+:where(.cv) .speakers h2 span {
+  display: block;
+}
+:where(.cv) .speakers p {
+  max-width: 34ch;
+  font-size: 22px;
+  line-height: 1.45;
+  margin-bottom: 28px;
+}
+:where(.cv) .last {
+  background: var(--mist);
+  padding: clamp(52px, 6.8vw, 112px) 0;
+}
+:where(.cv) .head,
+:where(.cv) .views,
+:where(.cv) .more {
+  padding-inline: var(--g);
+}
+:where(.cv) .head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px 60px;
+}
+:where(.cv) .head h2,
+:where(.cv) .tedx h2 {
+  font-size: clamp(34px, 3.4vw, 50px);
+}
+:where(.cv) .head p {
+  max-width: 36ch;
+}
+/* The same two columns as the sections below it. */
+@media (min-width: 861px) {
+  :where(.cv) .head {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--gap);
+  }
+}
+:where(.cv) .views {
+  margin: 44px 0 52px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  font-size: 24px;
+  font-weight: 600;
+}
+@media (min-width: 861px) {
+  :where(.cv) .views {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--gap);
+  }
+  :where(.cv) .views strong {
+    justify-self: start;
+  }
+}
+:where(.cv) .views strong {
+  padding: .06em .1em .16em 0;
+  margin-bottom: -.1em;
+  background: #0b0a0b url(../../assets/converge/water-meet.webp) center/cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: italic 900 clamp(60px, 10.6vw, 170px)/.85 Archivo, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -.05em;
+}
+:where(.cv) .views span {
+  max-width: 12em;
+  line-height: 1.25;
+}
+:where(.cv) .mq {
+  overflow-x: auto;
+  scrollbar-width: none;
+  display: flex;
+  gap: 18px;
+  padding-inline: var(--g);
+}
+:where(.cv) .set {
+  flex: none;
+  display: flex;
+  gap: 18px;
+}
+:where(.cv) .photo-row {
+  gap: 14px;
+}
+:where(.cv) .talks ~ .bar {
+  margin-top: 56px;
+}
+:where(.cv) .photos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, clamp(130px, 14vw, 200px));
+  grid-auto-columns: clamp(130px, 14vw, 200px);
+  gap: 14px;
+}
+:where(.cv) .photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+:where(.cv) .photos img:nth-child(5n+1) {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+:where(.cv) .more {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+}
+/* A taller area to tap than the line of text. */
+:where(.cv) .more a {
+  position: relative;
+}
+:where(.cv) .more a::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+:where(.cv) .tedx {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--gap);
+  align-items: center;
+  padding: clamp(52px, 6.8vw, 112px) var(--g);
+}
+:where(.cv) .tedx img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+:where(.cv) .tedx h2 {
+  margin-bottom: 24px;
+}
+:where(.cv) .tedx p {
+  max-width: 46ch;
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+:where(.cv) .involved span,
+:where(.cv) .speakers p,
+:where(.cv) .sign p {
+  text-wrap: balance;
+}
+:where(.cv) .involved {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(52px, 6.8vw, 104px) var(--g);
+}
+:where(.cv) .involved ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+  display: grid;
+}
+/* The rows under the first one join into a single block. */
+:where(.cv) .involved li:nth-child(2) {
+  margin-top: 12px;
+}
+:where(.cv) .involved li + li a {
+  border-radius: 0;
+}
+:where(.cv) .involved li + li + li a {
+  border-top: 1px solid #fff3;
+}
+:where(.cv) .involved li:nth-child(2) a {
+  border-radius: 20px 20px 0 0;
+}
+:where(.cv) .involved li + li:last-child a {
+  border-radius: 0 0 20px 20px;
+}
+/* Inside the row, where the next one cannot cover it. */
+:where(.cv) .involved li + li a:focus-visible {
+  outline-offset: -8px;
+}
+:where(.cv) .involved a {
+  display: grid;
+  grid-template-columns: minmax(min(41vw, 600px), 7fr) minmax(0, 5fr) auto;
+  gap: 8px 32px;
+  align-items: center;
+  padding: clamp(22px, 2.6vw, 38px) clamp(22px, 3vw, 44px);
+  border-radius: 20px;
+  background: #201c1f;
+  text-decoration: none;
+  font-weight: 400;
+  transition: background .2s;
+}
+:where(.cv) .involved b {
+  font: 750 clamp(28px, 3.1vw, 46px)/1.02 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+}
+/* The box has spare room on the right for the head to swing out into, so it is
+   nudged over to keep the resting tip on the edge. */
+:where(.cv) .scribble {
+  width: clamp(110px, 20vw - 108px, 200px);
+  translate: 8% 0;
+  stroke-width: 5;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 55%);
+  mask: linear-gradient(90deg, transparent, #000 55%);
+}
+/* At rest only the straight first stretch shows, moved over to the right edge.
+   All three parts share one timing, so the head stays on the end of the line. */
+:where(.cv) .scribble :is(g, .line, .head) {
+  transition: 1s cubic-bezier(.4, 0, .3, 1);
+  transition-property: transform, stroke-dashoffset, offset-distance;
+}
+:where(.cv) .scribble g {
+  transform: translateX(184px);
+}
+:where(.cv) .scribble .line {
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 87.7;
+}
+:where(.cv) .scribble .head {
+  offset-distance: 12.3%;
+}
+:where(.cv) .involved a:is(:hover, :focus-visible) .scribble :is(g, .line, .head) {
+  transform: none;
+  stroke-dashoffset: 0;
+  offset-distance: 100%;
+  transition-duration: 2s;
+}
+/* Touch screens have no hover, so there it unravels as it scrolls into view. */
+@media (hover: none) {
+  :where(.cv) .involved li:not(.rise:not(.in)) .scribble :is(g, .line, .head) {
+    transform: none;
+    stroke-dashoffset: 0;
+    offset-distance: 100%;
+    transition-duration: 2s;
+    transition-delay: .25s;
+  }
+}
+:where(.cv) .involved a:hover,
+:where(.cv) .involved a:focus-visible {
+  background: var(--red);
+}
+:where(.cv) .alerts {
+  background: var(--red);
+  color: #fff;
+  padding: clamp(48px, 5vw, 84px) var(--g);
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 32px var(--gap);
+  align-items: center;
+}
+:where(.cv) footer {
+  background: #050405 url(../../assets/converge/water-red.webp) center 80%/cover;
+  color: #fff;
+  padding-top: clamp(56px, 7.5vw, 126px);
+}
+:where(.cv) footer > img {
+  width: min(100% - 2*var(--g), 1080px);
+  margin: 0 auto clamp(48px, 5.8vw, 92px);
+}
+:where(.cv) footer > div {
+  background: #050405;
+  padding: 36px var(--g) 40px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 16px;
+}
+:where(.cv) .mark img {
+  width: min(300px, 70vw);
+}
+:where(.cv) .icons,
+:where(.cv) .pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+:where(.cv) .icons {
+  gap: 4px;
+}
+:where(.cv) .icons a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 99px;
+  transition: background .18s;
+}
+@media (hover: hover) {
+  :where(.cv) .icons a:hover {
+    background: var(--red);
+  }
+}
+:where(.cv) .pages {
+  gap: 0 clamp(18px, 5vw, 24px);
+}
+:where(.cv) .pages a {
+  padding-block: 10px;
+  text-decoration-color: transparent;
+}
+:where(.cv) .pages a:hover {
+  text-decoration-color: var(--red);
+}
+:where(.cv) .cred {
+  font-size: 14px;
+}
+:where(.cv) {
+  --tedx-red:var(--red);
+}
+:where(.cv) .talks .mq-track {
+  flex: none;
+  align-items: flex-start;
+}
+:where(.cv) .talks .mq-viewport {
+  display: flex;
+  gap: 1.25rem;
+  padding: 4px var(--g) 44px;
+  margin-bottom: -44px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--g);
+  --m:linear-gradient(
+      90deg,#0000,#000 var(--g),#000 calc(100% - var(--g)),#0000);
+  -webkit-mask-image: var(--m);
+  mask-image: var(--m);
+}
+:where(.cv) .talks .mq-tile {
+  scroll-snap-align: start;
+}
+:where(.cv) .photo-row {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+:where(.cv) .photo-row.grab {
+  cursor: grabbing;
+}
+:where(.cv) .talks .mq-caption {
+  order: 2;
+  margin-top: .15rem;
+  color: var(--ink);
+  font-size: 18px;
+  display: block;
+  text-wrap: balance;
+}
+:where(.cv) .talks .mq-tile:not(:hover, :focus-visible) .mq-thumb {
+  box-shadow: none;
+}
+/* The name comes first, so names line up however long the titles are. */
+:where(.cv) .talks .mq-tile {
+  display: flex;
+  flex-direction: column;
+}
+:where(.cv) .talks .mq-speaker {
+  order: 1;
+  margin-top: .6rem;
+  color: var(--ink);
+  font-size: 16px;
+}
+:where(.cv) .talks .mq-play,
+:where(.cv) .vm-player-fallback-play {
+  background: var(--red);
+}
+@media (max-width: 860px) {
+  :where(.cv) .lede,
+  :where(.cv) .speakers p {
+    font-size: 20px;
+  }
+  :where(.cv) .nav {
+    height: 60px;
+    top: 12px;
+    padding: 0 8px 0 18px;
+    gap: 8px;
+  }
+  :where(.cv) .nav img {
+    height: 34px;
+  }
+  :where(.cv) .nav nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 14px 24px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  :where(.cv) .nav.open nav {
+    display: flex;
+  }
+  :where(.cv) .nav.open {
+    box-shadow: 0 0 0 200vmax #050405d9;
+  }
+  :where(.cv) .menu {
+    display: block;
+  }
+  :where(.cv) .nav .btn {
+    display: none;
+  }
+  :where(.cv) .nav nav .inmenu {
+    display: inline-flex;
+    justify-content: center;
+    color: #fff;
+    padding: 0 22px;
+    margin: 10px 0 4px;
+    font-weight: 700;
+  }
+  :where(.cv) .when {
+    font-size: 7.3vw !important;
+    white-space: nowrap;
+  }
+  :where(.cv) .hero {
+    min-height: 560px;
+    height: auto;
+  }
+  :where(.cv) .lead {
+    padding: 104px 18px 108px;
+  }
+  :where(.cv) .hero:not(.lost) {
+    min-height: 0;
+  }
+  :where(.cv) .controls {
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+  }
+  :where(.cv) .panel,
+  :where(.cv) .tedx,
+  :where(.cv) .alerts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cv) .panel {
+    padding: 56px 0 12px;
+    gap: 28px;
+  }
+  :where(.cv) .panel h2,
+  :where(.cv) .alerts h2 {
+    font-size: 40px;
+  }
+  :where(.cv) .panel .txt {
+    --w: 420px;
+    padding: 0 var(--g);
+  }
+  :where(.cv) .panel figure img {
+    --side: 6%;
+  }
+  :where(.cv) .panel figcaption {
+    text-align: left;
+    padding-left: var(--g);
+  }
+  :where(.cv) .speakers {
+    min-height: 0;
+  }
+  :where(.cv) .speakers > img {
+    position: static;
+    height: auto;
+    aspect-ratio: 4/3;
+    -webkit-mask: linear-gradient(#0000, #000 14%, #000 60%, #0000);
+    mask: linear-gradient(#0000, #000 14%, #000 60%, #0000);
+  }
+  :where(.cv) .speakers .txt {
+    gap: 16px;
+    padding: 8px var(--g) 40px;
+  }
+  /* Straight under the photo it describes. */
+  :where(.cv) .speakers small {
+    order: -1;
+    margin: 0 0 8px;
+  }
+  :where(.cv) .views {
+    margin: 28px 0 24px;
+  }
+  :where(.cv) .views strong {
+    /* shortcut: fits six digits, make this smaller when the count nears a million */
+    font-size: calc((100vw - 2 * var(--g)) / 5.45);
+    line-height: .95;
+  }
+  :where(.cv) .sign div {
+    flex-direction: column;
+  }
+  :where(.cv) .sign input {
+    flex: none;
+  }
+  :where(.cv) .sign .btn {
+    justify-content: center;
+  }
+  :where(.cv) .involved ul {
+    margin-top: 28px;
+  }
+  :where(.cv) .involved b {
+    font-size: clamp(19px, 5.4vw, 28px);
+  }
+}
+:where(.cv) .involved a span {
+  font-size: 20px;
+  line-height: 1.4;
+}
+/* Below this the title, the text and the arrow no longer fit on one line. */
+@media (max-width: 1240px) {
+  :where(.cv) .involved a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+  :where(.cv) .involved a span {
+    grid-row: 2;
+    grid-column: 1/-1;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 600px) {
+  :where(.cv) .hero:not(.lost) .what {
+    font-size: 18px;
+    margin-top: 22px;
+  }
+  :where(.cv) .when {
+    margin-top: 18px;
+  }
+  :where(.cv) .tedx img {
+    aspect-ratio: 16/9;
+  }
+  :where(.cv) .lost {
+    min-height: 100svh;
+  }
+  :where(.cv) .lost .lead {
+    padding-top: 176px;
+  }
+  :where(.cv) .involved a {
+    padding-inline: 20px;
+    column-gap: 12px;
+  }
+  :where(.cv) .scribble {
+    width: 76px;
+    stroke-width: 8;
+  }
+}
+:where(.cv) .rise {
+  opacity: 0;
+  translate: 0 28px;
+}
+:where(.cv) .rise.in {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity .4s ease-out, translate .6s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--d,0ms);
+}
+/* The two lines of the heading come from opposite sides and meet, stopping short of the button. */
+:where(.cv) .speakers h2.rise {
+  opacity: 1;
+  translate: 0 0;
+}
+:where(.cv) .speakers h2.rise span {
+  translate: -14vw 0;
+}
+:where(.cv) .speakers h2.rise span + span {
+  translate: 14vw 0;
+}
+:where(.cv) .speakers h2.rise.in span {
+  translate: 0 0;
+  transition: translate 1.1s cubic-bezier(.2, .7, .2, 1);
+}
+:where(.cv) .lead h1 {
+  position: relative;
+}
+:where(.cv) .wm img {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+:where(.cv) .wm .wl,
+:where(.cv) .wm .wr {
+  left: -12.438%;
+  width: 124.876%;
+  max-width: none;
+  height: 100%;
+}
+/* The hero waits in black, and the water fades up from it as the opening starts. */
+:where(.cv) .pre .lead > *,
+:where(.cv) .pre .controls,
+:where(.cv) .pre .sea,
+:where(.cv) .pre .still,
+:where(.cv) .open .still {
+  opacity: 0;
+}
+/* Not quite zero, because browsers put off drawing what is fully invisible. This
+   way the water, letters and finished wordmark are ready before they are needed. */
+:where(.cv) .pre .lead > h1,
+:where(.cv) .pre .sea {
+  opacity: .001;
+}
+:where(.cv) .lead h1 > img {
+  will-change: opacity;
+}
+:where(.cv) .open h1 > img {
+  opacity: .001;
+}
+:where(.cv) .pre :is(.lead > *, .controls, .sea, .still) {
+  transition: opacity .25s;
+}
+:where(.cv) .open .sea,
+:where(.cv) .hero:not(.pre, .open) :is(.lead > *, .sea, .still) {
+  transition: opacity .5s;
+}
+:where(.cv) .nav {
+  animation: cv-fade .5s both;
+}
+:where(.cv) .open .wm img {
+  animation: cv-carry 1.25s linear both;
+}
+:where(.cv) .w0 {
+  --x:-40vw;
+  --g:-4.7vw;
+}
+:where(.cv) .w1,
+:where(.cv) .wl {
+  --x:-36vw;
+  --g:-4.5vw;
+}
+:where(.cv) .w2 {
+  --x:-34vw;
+  --g:-4.4vw;
+}
+:where(.cv) .w3 {
+  --x:44vw;
+  --g:4.4vw;
+}
+:where(.cv) .w4,
+:where(.cv) .wr {
+  --x:46vw;
+  --g:4.6vw;
+}
+:where(.cv) .w5 {
+  --x:49vw;
+  --g:4.6vw;
+}
+:where(.cv) .w6 {
+  --x:52vw;
+  --g:4.65vw;
+}
+:where(.cv) .w7 {
+  --x:55vw;
+  --g:4.7vw;
+}
+:where(.cv) .open .wm .w2 {
+  animation-name:
+    cv-carry,
+    cv-foldn,
+    cv-strike;
+}
+:where(.cv) .open .wm .w3 {
+  animation-name:
+    cv-carry,
+    cv-foldv,
+    cv-strike;
+}
+:where(.cv) .open .wm .wl,
+:where(.cv) .open .wm .wr {
+  animation-name: cv-carry, cv-rush;
+}
+:where(.cv) .open .lead > :not(h1),
+:where(.cv) .open .controls {
+  animation: cv-surface .27s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: var(--l);
+}
+:where(.cv) .when {
+  --l:.93s;
+  animation-duration: .21s !important;
+}
+:where(.cv) .what {
+  --l:.93s;
+}
+:where(.cv) .acts {
+  --l:1s;
+}
+:where(.cv) .count,
+:where(.cv) .controls {
+  --l:1.1s;
+}
+/* The not found and error screens */
+body:has(.lost) nav {
+  font-family: Archivo, sans-serif;
+  font-weight: 600;
+}
+:where(.cv) .lost .still {
+  opacity: .5;
+}
+/* Keeps the logo and links clear of the bright crests. */
+:where(.cv) .lost::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 160px;
+  background: linear-gradient(#050405 35%, #05040500);
+}
+:where(.cv) .lost .lead {
+  width: min(1100px, 100%);
+}
+:where(.cv) .code {
+  margin-bottom: 28px;
+  font: 900 clamp(120px, 19vw, 290px)/.8 Archivo, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -.05em;
+}
+:where(.cv) .lost h1 {
+  font: 750 clamp(32px, 5vw, 66px)/1.05 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+:where(.cv) .others {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-top: 28px;
+}
+@media (max-width: 600px) {
+  :where(.cv) .others {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+  }
+}
+:where(.cv) .others a {
+  padding: 8px 0;
+  color: #fff;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.cv) .scribble :is(g, .line, .head) {
+    transition: none !important;
+  }
+  :where(.cv) .controls .replay {
+    display: none;
+  }
+  :where(.cv) * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@keyframes cv-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* The halves rush in, hang for a breath, then close on the 72% mark. That is
+   0.9s in, HIT in water.ts. They stop where they meet, with no slide back. */
+@keyframes cv-carry {
+  0% {
+    transform: translateX(var(--x));
+    animation-timing-function: cubic-bezier(.15, .6, .3, 1);
+  }
+  44% {
+    transform: translateX(var(--g));
+    animation-timing-function: cubic-bezier(.55, 0, .9, .55);
+  }
+  72%, 100% {
+    transform: none;
+  }
+}
+@keyframes cv-strike {
+  0%, 72% {
+    filter: brightness(1) saturate(1);
+  }
+  76% {
+    filter: brightness(1.5) saturate(1.25);
+  }
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+}
+@keyframes cv-foldn {
+  0%, 40% {
+    clip-path: polygon(0 0, 50% 0, 35.2% 66%, 35.2% 100%, 0 100%);
+    animation-timing-function: ease-in;
+  }
+  72%, 100% {
+    clip-path: polygon(0 0, 90% 0, 35.2% 250%, 35.2% 100%, 0 100%);
+  }
+}
+@keyframes cv-foldv {
+  0%, 40% {
+    clip-path: polygon(100% 0, 100% 100%, 30% 100%, 30% 104%, 44.5% 38%, 44.5% 0);
+    animation-timing-function: ease-in;
+  }
+  72%, 100% {
+    clip-path: polygon(100% 0, 100% 100%, 30% 100%, 30% -5%, 44.5% -71%, 44.5% 0);
+  }
+}
+@keyframes cv-rush {
+  0% {
+    opacity: .95;
+  }
+  34%, 100% {
+    opacity: 0;
+  }
+}
+@keyframes cv-surface {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+/* The pages other than the homepage */
+:where(.cv) .top {
+  position: relative;
+  min-height: min(76svh, 720px);
+  display: grid;
+  align-items: end;
+  background: #020202;
+  color: #fff;
+  overflow: hidden;
+}
+:where(.cv) .top > img {
+  position: absolute;
+  /* Starts under the menu, so it covers no one's head. */
+  inset: 64px 0 0 auto;
+  width: 64%;
+  height: calc(100% - 64px);
+  object-fit: cover;
+  object-position: 50% 8%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 var(--fade)), linear-gradient(#0000, #000 16%);
+  mask: linear-gradient(90deg, #0000, #000 var(--fade)), linear-gradient(#0000, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+:where(.cv) .top > div {
+  position: relative;
+  z-index: 2;
+  max-width: 60%;
+  padding: 150px 0 clamp(78px, 6vw, 96px) var(--g);
+}
+:where(.cv) .top h1 {
+  /* Two lines at most, and clear of the people in the photo. */
+  max-width: 8.8em;
+  font: 750 clamp(42px, 5.6vw, 88px)/1 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+:where(.cv) .top p {
+  margin-top: 24px;
+  max-width: 34ch;
+  font-size: 22px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+:where(.cv) .top .btn {
+  margin-top: 30px;
+}
+:where(.cv) .top small {
+  position: absolute;
+  z-index: 2;
+  left: var(--g);
+  bottom: 22px;
+  font-size: 14px;
+}
+:where(.cv) .nav [aria-current] {
+  text-decoration-color: var(--red);
+}
+:where(.cv) .sec {
+  padding: clamp(52px, 6.8vw, 112px) var(--g);
+}
+:where(.cv) .mist {
+  background: var(--mist);
+}
+:where(.cv) .split {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 28px var(--gap);
+}
+/* Stays beside the text while a long column scrolls past. */
+:where(.cv) .split > :first-child {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+}
+:where(.cv) .split h2 + p {
+  margin-top: 28px;
+}
+:where(.cv) .split p {
+  text-wrap: pretty;
+}
+:where(.cv) .split p + p {
+  margin-top: 20px;
+}
+:where(.cv) .contacts a {
+  font-size: max(min(16px, 4.6vw), min(1.7vw, 24px));
+  overflow-wrap: anywhere;
+}
+:where(.cv) .split figure {
+  margin: 0;
+}
+:where(.cv) .split figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 20px;
+}
+:where(.cv) .split figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+}
+/* Long text runs in two columns under its heading, so no side is left empty. */
+@media (min-width: 861px) {
+  :where(.cv) .split:has(> div + figure) {
+    padding-block: clamp(56px, 6vw, 88px);
+    align-items: center;
+  }
+  :where(.cv) .split:has(> div + figure) > :first-child {
+    position: static;
+    align-self: center;
+  }
+  :where(.cv) .long {
+    --cols:minmax(0,1fr) minmax(0,1fr);
+  }
+  :where(.cv) .long > * {
+    grid-column: 1/-1;
+  }
+  :where(.cv) .long > :first-child {
+    position: static;
+  }
+  :where(.cv) .long .lede {
+    max-width: 36em;
+    font-size: clamp(24px, 2vw, 30px);
+    line-height: 1.35;
+  }
+  :where(.cv) .flow {
+    margin-top: 4px;
+    columns: 2;
+    column-gap: var(--gap);
+  }
+  :where(.cv) .flow p {
+    font-size: 18px;
+    break-inside: avoid;
+  }
+}
+/* The theme on the left, the two rivers running together on the right and off the page. */
+:where(.cv) .rivers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: clip;
+  background: #020202;
+  color: #fff;
+}
+:where(.cv) .rivers .txt {
+  display: grid;
+  gap: 28px;
+  padding: clamp(52px, 6.8vw, 112px) 0 clamp(52px, 6.8vw, 112px) var(--g);
+}
+:where(.cv) .rivers svg {
+  display: block;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 8%);
+  mask: linear-gradient(90deg, #0000, #000 8%);
+}
+:where(.cv) .rivers mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 130;
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 1.8s cubic-bezier(.45, 0, .25, 1) .15s;
+}
+:where(.cv) .rivers svg.rise:not(.in) mask path {
+  stroke-dashoffset: 1;
+}
+:where(.cv) .rivers text {
+  fill: #fff;
+  font: 700 30px Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.02em;
+}
+:where(.cv) .rivers .lede {
+  max-width: 21em;
+  font-size: clamp(26px, 2.5vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+:where(.cv) .rivers .lede + p {
+  max-width: 52ch;
+}
+:where(.cv) .strip .txt {
+  gap: 20px;
+  padding-block: clamp(56px, 6vw, 96px);
+}
+:where(.cv) .strip p {
+  max-width: 40ch;
+  font-size: 22px;
+  line-height: 1.45;
+}
+:where(.cv) .strip svg {
+  --taper: 32%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 var(--taper)), linear-gradient(#0000, #000 30%);
+  mask: linear-gradient(90deg, #0000, #000 var(--taper)), linear-gradient(#0000, #000 30%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+:where(.cv) .wide,
+:where(.cv) .wide .txt {
+  position: relative;
+}
+:where(.cv) .wide .txt {
+  z-index: 1;
+}
+:where(.cv) .wide svg {
+  --taper: 62%;
+  position: absolute;
+  inset: 0;
+}
+/* Last year's sponsors, straight on white. The event's logo leads and stays the largest. */
+:where(.cv) .sponsors > img {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+}
+:where(.cv) .sponsors h2 {
+  margin: 28px 0 clamp(40px, 5vw, 72px);
+}
+:where(.cv) .tier {
+  --logo-w:190px;
+  --logo-h:78px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  gap: 16px var(--gap);
+}
+/* Higher tiers get larger logos. */
+:where(.cv) .top-tier {
+  --logo-w:220px;
+  --logo-h:112px;
+}
+:where(.cv) .mid-tier {
+  --logo-w:210px;
+  --logo-h:96px;
+}
+:where(.cv) .tier + .tier {
+  margin-top: clamp(36px, 4.2vw, 62px);
+}
+:where(.cv) .tier h3 {
+  font-size: 24px;
+  font-weight: 700;
+  /* Level with the first row of logos. */
+  line-height: var(--logo-h);
+  white-space: nowrap;
+}
+:where(.cv) .tier ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+}
+:where(.cv) .tier :is(li, a) {
+  display: flex;
+  align-items: center;
+}
+:where(.cv) .tier li {
+  min-height: var(--logo-h);
+}
+:where(.cv) .tier li img {
+  max-width: var(--logo-w);
+  max-height: var(--logo-h);
+}
+@media (max-width: 860px) {
+  :where(.cv) .top {
+    min-height: 0;
+  }
+  :where(.cv) .top > img {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin-top: 60px;
+    aspect-ratio: 4/3;
+    -webkit-mask: linear-gradient(#0000, #000 14%, #000 60%, #0000);
+    mask: linear-gradient(#0000, #000 14%, #000 60%, #0000);
+  }
+  :where(.cv) .top > div {
+    max-width: none;
+    padding: 8px var(--g) 28px;
+  }
+  :where(.cv) .top h1 {
+    font-size: min(40px, 10.2vw);
+  }
+  :where(.cv) .top p {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  :where(.cv) .top small {
+    position: static;
+    padding: 0 var(--g) 40px;
+  }
+  :where(.cv) .top:has(+ .rivers) small {
+    padding-bottom: 0;
+  }
+  :where(.cv) .strip .txt {
+    padding-bottom: 8px;
+  }
+  :where(.cv) .strip p {
+    font-size: 20px;
+  }
+  /* The rivers cross below the words, which sit on their dark end. */
+  :where(.cv) .wide svg {
+    inset: auto 0 0;
+    height: 230px;
+    -webkit-mask: linear-gradient(#0000, #000 30%);
+    mask: linear-gradient(#0000, #000 30%);
+  }
+  :where(.cv) .tier {
+    --logo-h: 100px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cv) .top-tier {
+    --logo-h: 112px;
+  }
+  :where(.cv) .tier h3 {
+    line-height: 1.3;
+  }
+  :where(.cv) .tier ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 28px;
+  }
+  /* Each row is only as tall as its logos, so they all start the same distance under the label. */
+  :where(.cv) .tier li {
+    min-height: 0;
+  }
+  :where(.cv) .tier li img {
+    max-width: 100%;
+  }
+  :where(.cv) .flow p + p {
+    margin-top: 30px;
+  }
+  :where(.cv) .flow p {
+    line-height: 1.55;
+  }
+  :where(.cv) .alerts {
+    gap: 24px;
+  }
+  :where(.cv) .talks ~ .bar {
+    margin-top: 40px;
+  }
+  :where(.cv) footer > div {
+    padding-block: 32px 36px;
+    gap: 16px;
+  }
+  :where(.cv) .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cv) .split > :first-child {
+    position: static;
+  }
+  :where(.cv) .rivers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.cv) .rivers .txt {
+    padding: 44px var(--g) 28px;
+  }
+  :where(.cv) .rivers svg {
+    height: auto;
+  }
+  :where(.cv) .rivers text {
+    font-size: 40px;
+  }
+}
+/* After the phone rule for every river section, which it has to win over. */
+@media (max-width: 860px) {
+  :where(.cv) .wide .txt {
+    padding-bottom: 200px;
+  }
+}
+/* The first way to help stands out from the rest. */
+:where(.cv) .involved li:first-child a {
+  background: var(--red);
+  padding-block: clamp(26px, 5vw, 76px);
+}
+:where(.cv) .involved li:first-child a:is(:hover, :focus-visible) {
+  background: #c40022;
+}
+:where(.cv) .involved li:first-child b {
+  font-size: clamp(28px, 4.4vw, 66px);
+}
+@media (min-width: 861px) {
+  :where(.cv) .tier .wide-logo {
+    max-width: 270px;
+  }
+}
+/* Six logos break into four and two, not five and one. */
+@media (min-width: 861px) {
+  :where(.cv) .tier ul:has(li:nth-child(6):last-child) {
+    max-width: 800px;
+  }
+}
+/* A photo in the first action, fading into its red. */
+:where(.cv) .involved a:has(img) {
+  position: relative;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+/* The text goes under the title, clear of the photo. */
+:where(.cv) .involved a:has(img) b {
+  grid-area: 2/1;
+  align-self: end;
+}
+:where(.cv) .involved a:has(img) span {
+  grid-area: 3/1;
+  align-self: start;
+}
+:where(.cv) .involved a:has(img) .scribble {
+  grid-area: 2/2/span 2;
+}
+:where(.cv) .involved a > :not(img) {
+  z-index: 1;
+}
+:where(.cv) .involved a img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 34%, #000 62%, #0001 86%);
+  mask: linear-gradient(90deg, #0000, #000 34%, #000 62%, #0001 86%);
+}
+@media (min-width: 861px) {
+  :where(.cv) .involved a:has(img) {
+    min-height: 300px;
+  }
+  /* The headline and the text share one low row, clear of the faces. */
+  :where(.cv) .tall > div {
+    max-width: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gap);
+    align-items: end;
+    padding-right: var(--g);
+  }
+  :where(.cv) .tall h1 {
+    grid-row: span 2;
+  }
+  :where(.cv) .tall p {
+    margin: 0;
+  }
+  :where(.cv) .tall .btn {
+    justify-self: start;
+    margin-top: 22px;
+  }
+  :where(.cv) .tall {
+    /* Never so short that the headline reaches the face. */
+    min-height: clamp(700px, 92svh, 900px);
+  }
+  :where(.cv) .tall > img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 50% 0;
+    -webkit-mask: linear-gradient(#0003, #000 22%, #000 48%, #0001 80%);
+    mask: linear-gradient(#0003, #000 22%, #000 48%, #0001 80%);
+  }
+}
+@media (max-width: 860px) {
+  :where(.cv) .involved a img {
+    position: static;
+    grid-column: 1/-1;
+    max-width: none;
+    width: calc(100% + 44px);
+    height: 250px;
+    margin: -26px -22px 8px;
+    -webkit-mask: linear-gradient(#000 60%, #0000);
+    mask: linear-gradient(#000 60%, #0000);
+  }
+  /* Long, thin or finely printed logos take a row of their own, and the rest close up around them. */
+  :where(.cv) .tier ul {
+    grid-auto-flow: dense;
+  }
+  :where(.cv) .tier li:has(.wide-logo, .detailed) {
+    grid-column: 1/-1;
+  }
+  :where(.cv) .tier :is(.wide-logo, .detailed) {
+    max-width: 270px;
+  }
+}
+/* Just above the phone menu, a scrollbar leaves too little room for the full spacing. */
+@media (min-width: 861px) and (max-width: 960px) {
+  :where(.cv) .nav,
+  :where(.cv) .nav nav {
+    gap: 14px;
+  }
+  :where(.cv) .nav :is(nav a, .btn) {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  :where(.cv) .nav .btn {
+    padding-inline: 16px;
+  }
+  :where(.cv) .nav img {
+    height: 34px;
+  }
+}
+/* Two conversations come in from opposite sides and meet along a slant, like the
+   two halves of the wordmark. */
+:where(.cv) .split .meet {
+  --slant: clamp(28px, 8vw, 130px);
+  grid-column: 1/-1;
+  position: relative;
+  top: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: clamp(12px, 2.4vw, 36px);
+}
+:where(.cv) .split .meet img {
+  width: calc(50% + var(--slant) / 2 - 4px);
+  aspect-ratio: auto;
+  height: clamp(210px, 35vw, 560px);
+  object-position: 50% 8%;
+  border-radius: 20px 0 0 20px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+:where(.cv) .split .meet img + img {
+  margin-left: calc(8px - var(--slant));
+  border-radius: 0 20px 20px 0;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+:where(.cv) .split .meet figcaption {
+  width: 100%;
+}
+:where(.cv) .meet.rise {
+  opacity: 1;
+  translate: 0 0;
+}
+:where(.cv) .meet.rise img {
+  opacity: 0;
+  translate: -24vw 0;
+}
+:where(.cv) .meet.rise img + img {
+  translate: 24vw 0;
+}
+:where(.cv) .meet.rise.in img {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity .5s ease-out, translate 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+/* A smaller pair beside the text, which starts closer so that it stays off the words. */
+@media (min-width: 861px) {
+  :where(.cv) .split:has(> .duo) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  :where(.cv) .split .duo {
+    --slant: 6vw;
+    grid-column: auto;
+    margin-bottom: 0;
+  }
+  :where(.cv) .split .duo img {
+    height: 29vw;
+  }
+  :where(.cv) .duo.rise:not(.in) img {
+    translate: -5vw 0;
+  }
+  :where(.cv) .duo.rise:not(.in) img + img {
+    translate: 5vw 0;
+  }
+}
+/* The page clips the photos while they are still off to the sides. */
+:where(.cv) .sec:has(.meet) {
+  overflow-x: clip;
+}
+@media (max-width: 860px) {
+  :where(.cv) .tall > img {
+    margin-top: 0;
+    aspect-ratio: 4/5;
+    object-position: 22% 0;
+    -webkit-mask: linear-gradient(#0003, #000 20%, #000 50%, #0002 82%, #0000);
+    mask: linear-gradient(#0003, #000 20%, #000 50%, #0002 82%, #0000);
+  }
+  :where(.cv) .tall > div {
+    margin-top: -140px;
+  }
+}
+/* Keeps the small lines readable where a bright wave runs behind them. */
+:where(.cv) .hero :is(.what, .when) {
+  text-shadow: 0 0 6px #000a, 0 0 28px #000;
+}
+@media (max-width: 600px) {
+  :where(.cv) .split .meet img {
+    height: 290px;
+  }
+  :where(.cv) .split .duo img {
+    object-position: 42% 0;
+  }
+  :where(.cv) .split .duo img + img {
+    object-position: 60% 0;
+  }
+  /* Too narrow for four people, so each side keeps one, and the photos trade
+     places so that the two face each other. */
+  :where(.cv) .split .swap img {
+    order: 1;
+    object-position: 100% 0;
+    margin-left: calc(8px - var(--slant));
+    border-radius: 0 20px 20px 0;
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  :where(.cv) .split .swap img + img {
+    order: 0;
+    object-position: 0 0;
+    margin-left: 0;
+    border-radius: 20px 0 0 20px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+  :where(.cv) .split .swap figcaption {
+    order: 2;
+  }
+  :where(.cv) .swap.rise:not(.in) img {
+    translate: 24vw 0;
+  }
+  :where(.cv) .swap.rise:not(.in) img + img {
+    translate: -24vw 0;
+  }
+}
+/* The team, six across, then four, three and two. */
+:where(.cv) .team {
+  background: var(--ink);
+  color: #fff;
+}
+:where(.cv) .people {
+  list-style: none;
+  padding: 0;
+  --across: 6;
+  --row: 32px;
+  margin: 40px 0 calc(-1 * var(--row));
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  gap: 0 20px;
+}
+:where(.cv) .people li {
+  display: contents;
+  --line: round(down, var(--i) / var(--across), 1);
+}
+/* Odd grid rows hold the people and even ones their bios, so an open bio moves nobody. */
+:where(.cv) .people :is(button, .join) {
+  grid-row: calc(var(--line) * 2 + 1);
+  margin-bottom: var(--row);
+}
+:where(.cv) .people button {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  border-radius: 20px;
+}
+:where(.cv) .people button b {
+  font-size: 18px;
+  line-height: 1.25;
+}
+:where(.cv) .people button > span:last-child {
+  font-size: 16px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+:where(.cv) .people button b span {
+  white-space: nowrap;
+}
+:where(.cv) .people button svg {
+  display: inline;
+  width: 13px;
+  height: 17px;
+  margin-left: 7px;
+  vertical-align: -2px;
+  overflow: visible;
+  color: var(--red);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(.cv) .people button path {
+  vector-effect: non-scaling-stroke;
+  transform-origin: 8px 2px;
+}
+:where(.cv) .people [aria-expanded=true] svg {
+  scale: 1 -1;
+}
+:where(.cv) .people button:focus-visible path:first-child {
+  scale: 1 1.35;
+}
+:where(.cv) .people button:focus-visible path:last-child {
+  translate: 0 5.25px;
+}
+@media (hover: hover) {
+  :where(.cv) .people button:hover path:first-child {
+    scale: 1 1.35;
+  }
+  :where(.cv) .people button:hover path:last-child {
+    translate: 0 5.25px;
+  }
+}
+:where(.cv) .people img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 20px;
+}
+/* The photo dims, never the name and role. */
+:where(.cv) .people:has([aria-expanded=true]) [aria-expanded=false]:not(:hover, :focus-visible) img {
+  opacity: .65;
+}
+:where(.cv) .bio {
+  grid-column: 1/-1;
+  grid-row: calc(var(--line) * 2 + 2);
+  height: 0;
+  overflow: hidden;
+  /* Also hides it from the keyboard and screen readers. */
+  visibility: hidden;
+  border-radius: 20px;
+  background: #201c1f;
+}
+:where(.cv) .bio.open {
+  height: auto;
+  margin-bottom: var(--row);
+  visibility: visible;
+}
+:where(.cv) .bio:not(.open) > div > div {
+  opacity: 0;
+}
+:where(.cv) .bio > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 16px var(--gap);
+  padding: clamp(22px, 3vw, 44px);
+}
+:where(.cv) .bio h3 {
+  margin: 0 0 8px;
+  font: 750 clamp(26px, 2.6vw, 38px)/1.05 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+:where(.cv) .bio p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+:where(.cv) .bio p + p {
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.cv) .people img {
+    transition: opacity .35s;
+  }
+  :where(.cv) .people button :is(svg, path) {
+    transition: scale .35s cubic-bezier(.22, .8, .24, 1), translate .35s cubic-bezier(.22, .8, .24, 1);
+  }
+}
+:where(.cv) .join {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--red);
+  text-decoration: none;
+  font-weight: 400;
+  transition: background .2s;
+}
+:where(.cv) .join:hover {
+  background: #c40022;
+}
+:where(.cv) .join b {
+  font: 750 28px/1.02 Archivo, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: -.03em;
+}
+:where(.cv) .join span {
+  font-size: 16px;
+  line-height: 1.35;
+}
+:where(.cv) .join .scribble {
+  justify-self: end;
+  translate: none;
+}
+:where(.cv) .join:is(:hover, :focus-visible) .scribble :is(g, .line, .head) {
+  transform: none;
+  stroke-dashoffset: 0;
+  offset-distance: 100%;
+  transition-duration: 2s;
+}
+@media (max-width: 1240px) {
+  :where(.cv) .people {
+    --across: 4;
+  }
+}
+@media (max-width: 860px) {
+  :where(.cv) .bio > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  :where(.cv) .people {
+    --across: 3;
+  }
+}
+@media (max-width: 600px) {
+  :where(.cv) .people {
+    --across: 2;
+    --row: 24px;
+    margin-top: 28px;
+    column-gap: 14px;
+  }
+  :where(.cv) .join {
+    padding: 16px;
+  }
+  :where(.cv) .join b {
+    font-size: 24px;
+  }
+}
+/* Room for the arrow beside the longest name. */
+@media (max-width: 370px) {
+  :where(.cv) .people button b {
+    font-size: 16px;
+  }
+}
+/* The photo on the left here, so that it does not repeat the section after it. */
+@media (min-width: 861px) {
+  :where(.cv) .split.flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  :where(.cv) .flip figure {
+    order: -1;
+  }
+}
+/* The day of the event: the photo runs off the right edge and fades into the black. */
+:where(.cv) .day {
+  min-height: 0;
+  align-items: center;
+}
+:where(.cv) .day > div {
+  padding-block: clamp(52px, 6.8vw, 112px);
+}
+:where(.cv) .day h2 {
+  max-width: 9.5em;
+}
+:where(.cv) .day .ask {
+  font-size: 18px;
+}
+@media (min-width: 861px) {
+  :where(.cv) .day > img {
+    inset: 0 0 0 auto;
+    width: 46%;
+    height: 100%;
+    object-position: 50% 30%;
+    -webkit-mask: linear-gradient(90deg, #0000, #000 45%);
+    mask: linear-gradient(90deg, #0000, #000 45%);
+  }
+  :where(.cv) .day > div {
+    max-width: 58%;
+  }
+  :where(.cv) .day small {
+    left: auto;
+    right: var(--g);
+  }
+}
+@media (max-width: 860px) {
+  :where(.cv) .day > img {
+    margin-top: 0;
+    object-position: 50% 30%;
+  }
+}

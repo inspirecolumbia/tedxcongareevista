@@ -2,37 +2,37 @@ import { Instagram, Facebook, Linkedin, Youtube, Mail } from "lucide-react";
 import footerLogo from "../assets/longlogo-black.webp";
 import { Link } from "react-router-dom";
 
-export function Footer() {
-  const socials = [
-    {
-      Icon: Instagram,
-      href: "https://www.instagram.com/tedxcongareevista/",
-      label: "Instagram",
-    },
-    {
-      Icon: Facebook,
-      href: "https://www.facebook.com/TEDxCongareeVista",
-      label: "Facebook",
-    },
-    {
-      Icon: Linkedin,
-      href: "https://www.linkedin.com/company/tedxcongareevista/",
-      label: "LinkedIn",
-    },
-    {
-      Icon: Youtube,
-      href: "https://www.youtube.com/@tedxcongareevista",
-      label: "YouTube",
-    },
-    { Icon: Mail, href: "mailto:info@tedxcongareevista.org", label: "Email" },
-  ];
+export const socials = [
+  {
+    Icon: Instagram,
+    href: "https://www.instagram.com/tedxcongareevista/",
+    label: "Instagram",
+  },
+  {
+    Icon: Facebook,
+    href: "https://www.facebook.com/TEDxCongareeVista",
+    label: "Facebook",
+  },
+  {
+    Icon: Linkedin,
+    href: "https://www.linkedin.com/company/tedxcongareevista/",
+    label: "LinkedIn",
+  },
+  {
+    Icon: Youtube,
+    href: "https://www.youtube.com/@tedxcongareevista",
+    label: "YouTube",
+  },
+  { Icon: Mail, href: "mailto:info@tedxcongareevista.org", label: "Email" },
+];
 
+export function Footer() {
   return (
     <footer className="bg-white/10 text-white px-6 pt-10 pb-28 backdrop-blur-sm">
       <div className="mx-auto w-full max-w-6xl">
         <div className="flex flex-col items-center text-center">
           {/* Logo */}
-          <Link to="/">
+          <Link to="/2026">
             <img
               src={footerLogo}
               alt="TEDxCongaree Vista Footer Logo"
@@ -79,21 +79,21 @@ export function Footer() {
           {/* Links */}
           <div className="mt-4 flex items-center justify-center gap-6 text-sm text-black">
             <Link
-              to="/about-ted"
+              to="/2026/about-ted"
               className="underline underline-offset-4 hover:text-gray-200"
             >
               About TED
             </Link>
             <span className="text-gray-500">•</span>
             <Link
-              to="/about"
+              to="/2026/about"
               className="underline underline-offset-4 hover:text-gray-200"
             >
               About Us
             </Link>
             <span className="text-gray-500">•</span>
             <Link
-              to="/support"
+              to="/2026/support"
               className="underline underline-offset-4 hover:text-gray-200"
             >
               Contact Us

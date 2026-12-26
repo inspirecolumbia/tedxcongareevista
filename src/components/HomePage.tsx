@@ -109,10 +109,10 @@ export function HomePage() {
 
             <div className="home-hero-actions">
               <motion.a
-                href="/2027"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
-                  navigate("/2027");
+                  navigate("/");
                 }}
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}

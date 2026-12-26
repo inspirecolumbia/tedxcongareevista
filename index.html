@@ -6,22 +6,22 @@
     <title>TEDxCongaree Vista</title>
 
     <!-- SEO -->
-    <meta name="description" content="TEDxCongaree Vista — An independently organized TED event in Columbia, SC on March 14, 2026 at the Columbia Metropolitan Convention Center. 16 inspiring speakers. Ideas worth spreading." />
+    <meta name="description" content="TEDxCongaree Vista is a day of live talks in South Carolina's capital on Saturday, April 17, 2027. An independently organized TED event." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.tedxcongareevista.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TEDxCongaree Vista" />
-    <meta property="og:title" content="TEDxCongaree Vista — March 14, 2026 · Columbia, SC" />
-    <meta property="og:description" content="An independently organized TED event bringing 16 inspiring speakers and ideas worth spreading to Columbia, South Carolina." />
+    <meta property="og:title" content="TEDxCongaree Vista 2027: Converge · April 17 · Columbia, SC" />
+    <meta property="og:description" content="TEDxCongaree Vista is a day of live talks in South Carolina's capital on Saturday, April 17, 2027." />
     <meta property="og:url" content="https://www.tedxcongareevista.com/" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="TEDxCongaree Vista — March 14, 2026 · Columbia, SC" />
-    <meta name="twitter:description" content="An independently organized TED event bringing ideas worth spreading to Columbia, SC." />
+    <meta name="twitter:title" content="TEDxCongaree Vista 2027: Converge · April 17 · Columbia, SC" />
+    <meta name="twitter:description" content="TEDxCongaree Vista is a day of live talks in South Carolina's capital on Saturday, April 17, 2027." />
     <meta name="twitter:site" content="@tedxcongareevista" />
 
     <!-- Favicons -->
@@ -30,9 +30,20 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/favicon/android-chrome-192x192.png" />
     <link rel="apple-touch-icon" sizes="512x512" href="/favicon/android-chrome-512x512.png" />
+
+    <!-- Black until the app is on screen, so a reload never flashes white -->
+    <style>
+      html:has(#root:empty), body:has(#root:empty) { background: #050405 !important; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="position: fixed; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; color: #fff; font: 18px/1.5 sans-serif; text-align: center">
+        <strong style="font-size: 28px">TEDxCongaree Vista 2027</strong>
+        Saturday, April 17, 2027 in Columbia, South Carolina.<br />Please turn on JavaScript to see the rest of the site.
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

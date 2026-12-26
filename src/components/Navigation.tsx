@@ -8,12 +8,15 @@ import longLogoBlack from "../assets/longlogo-black.webp";
 import longLogoWhite from "../assets/longlogo-white.webp";
 import "./Navigation.css";
 
+// This is the menu of the 2026 site, which lives under /2026.
+const pathFor = (id: string) => (id === "home" ? "/2026" : `/2026/${id}`);
+
 export function Navigation() {
   const navigate = useNavigate();
   const location = useLocation();
 
   // Deduce the current page name from the URL pathname to style active link
-  const currentPathPage = location.pathname.split("/")[1] || "home";
+  const currentPathPage = location.pathname.split("/")[2] || "home";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -34,7 +37,6 @@ export function Navigation() {
     { id: "support", label: "Support" },
     { id: "news", label: "News" },
     { id: "about", label: "About" },
-    { id: "2027", label: "2027" },
   ];
 
   return (
@@ -55,7 +57,7 @@ export function Navigation() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
             className="flex-shrink-0 cursor-pointer flex items-center"
-            onClick={() => navigate("/")}
+            onClick={() => navigate("/2026")}
           >
             <div className="h-8 sm:h-10 overflow-hidden flex items-center min-w-[120px] sm:min-w-[180px]">
               <ImageWithFallback
@@ -79,7 +81,7 @@ export function Navigation() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * index }}
-                onClick={() => navigate(item.id === "home" ? "/" : `/${item.id}`)}
+                onClick={() => navigate(pathFor(item.id))}
                 className={`relative px-1 py-2 transition-colors cursor-pointer ${
                   currentPathPage === item.id
                     ? "text-[#E62B1E]"
@@ -124,7 +126,7 @@ export function Navigation() {
               <button
                 key={item.id}
                 onClick={() => {
-                  navigate(item.id === "home" ? "/" : `/${item.id}`);
+                  navigate(pathFor(item.id));
                   setMobileMenuOpen(false);
                 }}
                 className={`block w-full text-center px-4 py-3 rounded-lg cursor-pointer ${
